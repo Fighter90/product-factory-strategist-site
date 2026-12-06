@@ -365,7 +365,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
       <pre lang="en">$ git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 $ cd product-factory-strategist
 $ python3 -m tools.pfs doctor      # environment check
-$ python3 -m unittest discover -s tests          # 992 tests, optional
+$ python3 -m unittest discover -s tests          # 1000 tests, optional
 $ pfs new "Why is retention dropping" "the request verbatim"</pre>
       <div class="cmdrow"><code>git clone https://github.com/Fighter90/product-factory-strategist-agent.git</code><button class="copy" type="button" data-copy="0" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>cd product-factory-strategist-agent &amp;&amp; ./scripts/install.sh</code><button class="copy" type="button" data-copy="1" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>pfs doctor</code><button class="copy" type="button" data-copy="2" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>opencode</code><button class="copy" type="button" data-copy="3" data-ok="Copied">Copy</button></div>
       <p lang="en">Requirements: Python 3.9+ and any supported environment. No packages to install — standard library only. Secrets (Linear and other MCP keys) go to <code>.env</code> — it is git-ignored and not required for the basic loop.</p></div>
@@ -491,9 +491,9 @@ $ pfs new "Why is retention dropping" "the request verbatim"</pre>
       
       <p lang="en"><code>pfs export</code> assembles REPORT.md: summary, brief, situation, options and choice, both strategies, the validation plan, appendices (claim registry with grades and sources, cost log, Excel links). Edit only outputs/*.md by hand — REPORT rebuilds so nothing drifts. <code>pfs export --six-pager</code> — the committee format.</p></div>
 
-    <div class="faq rv" id="h-sixpager"><h3 lang="en">Six-pager: a strategy memo laid out to GOST 7.32</h3>
+    <div class="faq rv" id="h-sixpager"><h3 lang="en">Six-pager: the Gate 1 6 Pager</h3>
       
-      <p lang="en">New projects get the committee document as an Amazon-style narrative memo: connected prose, not slides. The layout follows GOST 7.32-2017: title page, abstract with keywords and volume, approvals traffic light, contents, introduction, 11 numbered sections (press release, goals, tenets, state of play, lessons, strategic priorities, traction model and economics, success metrics, risks, discussion points, next defence), conclusion, references per GOST 7.0.100 and appendices (FAQ, Excel models). Commands: <code>pfs export --six-pager</code> builds the slot skeleton, the <code>six-pager-writer</code> subagent writes the text, <code>pfs check --six-pager</code> checks structure, length, footnotes and number consistency, and <code>pfs finish</code> builds the GOST DOCX and PDF. The earlier FAQ-1…6 format stays for older projects and with <code>--format faq</code>.</p></div>
+      <p lang="en">New projects get the committee document in the "6 questions to defend a new project" form: a header (project, frontman, gate and review date, time since kickoff), an Executive Summary (purpose, the request to the review, a readiness traffic light), a Press Release and six FAQ questions, each with its template table: Segment | Needs | Value proposition; a three-year forecast excluding VAT; stakeholders and concerns; Risks | Blocking/Non blocking | Mitigation Plan; Hypothesis | Verification method | Success criteria with a timeline and the GATE2 date; requests and resources. References follow GOST 7.0.100, DOCX and PDF follow GOST 7.32. Commands: <code>pfs export --six-pager</code> builds the slot skeleton, the <code>six-pager-writer</code> subagent writes the text, <code>pfs check --six-pager</code> checks section order, template tables, Blocking marks, the Gate 2 date (60–120 days), footnotes and number consistency, and <code>pfs finish</code> builds DOCX and PDF in RU and EN. The GOST memo — <code>--format memo</code>, the legacy FAQ-1…6 — <code>--format faq</code>.</p></div>
 
     <div class="faq rv" id="h-calcs"><h3 lang="en">calcs.json — full parameter reference</h3>
       
@@ -531,7 +531,7 @@ $ pfs new "Why is retention dropping" "the request verbatim"</pre>
 
     <div class="faq rv" id="h-subagents"><h3 lang="en">Subagents (10)</h3>
       
-      <p lang="en">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the memo slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p></div>
+      <p lang="en">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the six-pager slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p></div>
 
     <div class="faq rv" id="h-hooks"><h3 lang="en">Hooks (6): events and actions</h3>
       

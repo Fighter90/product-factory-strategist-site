@@ -284,7 +284,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 <section id="sixpager"><div class="wrap">
   <h2 class="rv" lang="en">The committee six-pager</h2>
   
-  <p class="lead rv d1" lang="en">The final report of the Connection for Loved Ones run in the earlier FAQ-1…6 structure: the operator's market and product, segments and personas, 5 options with a red team, tactics for the "Warn before the outage" service, the pilot plan and metrics. New projects are assembled as a strategy memo laid out to GOST 7.32 — an example and a blank template are below.</p>
+  <p class="lead rv d1" lang="en">The final report of the Connection for Loved Ones run in the earlier FAQ-1…6 structure: the operator's market and product, segments and personas, 5 options with a red team, tactics for the "Warn before the outage" service, the pilot plan and metrics. New projects are assembled as a Gate 1 6 Pager — an example and a blank template are below.</p>
   <div class="split2 rv d2">
     <div class="pdf-card">
       <div class="pdf-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f472b6" stroke-width="1.6"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 13l2 2 4-4"/></svg></div>
@@ -319,19 +319,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 
 <section id="memo"><div class="wrap">
   
-  <h2 class="rv" lang="en">GOST 7.32 memo — the new six-pager format</h2>
+  <h2 class="rv" lang="en">Gate 1 6 Pager — the default six-pager format</h2>
   
-  <p class="lead rv d1" lang="en">From this version the agent assembles the committee document as a strategy memo in the Amazon narrative-memo tradition: connected prose instead of slides, laid out to GOST 7.32-2017 (title page, abstract, contents, introduction, numbered sections, conclusion, references per GOST 7.0.100, appendices). Times New Roman 12 pt, 1.5 spacing, 30/15/20/20 mm margins, citations like [1–3], "Table N — …" captions, and the actual page count in the abstract. The example below is in Russian.</p>
+  <p class="lead rv d1" lang="en">The agent assembles the committee document in the "6 questions to defend a new project" form: a header (project, frontman, gate and review date), an Executive Summary with the request to the review and a readiness traffic light, a Press Release and six FAQ questions. Each question has its own table: segments, needs and value proposition; a three-year forecast excluding VAT; stakeholders and their concerns; risks marked Blocking / Non blocking; hypotheses, method and success criteria with the Gate 2 date; requests and resources. References follow GOST 7.0.100, the DOCX and PDF layout follows GOST 7.32. The memo with an abstract and 11 sections stays available with <code>--format memo</code>.</p>
   <div class="split2 rv d2">
     <div class="pdf-card">
       <div class="pdf-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f472b6" stroke-width="1.6"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 13l2 2 4-4"/></svg></div>
       
       <h3 lang="en">Example: "Kids' online coding school — growth in 2027"</h3>
       
-      <p lang="en">A full 12-step run: 15 open sources, 6 options (subscription, selling to schools, Kazakhstan and Uzbekistan, new age groups, keep as is, sell the business to a strategic buyer); the choice is a subscription with a pause and a progress report. 2027 revenue of ₽331–341M against ₽319M with no change, a ₽6–8M pilot, review on 31.03.2027.</p>
-      <div class="pdf-meta"><span lang="en">RU · PDF 21 pp. · DOCX · MD · 16 tables · 15 sources</span></div>
+      <p lang="en">A Gate 1 defence of the "subscription instead of lesson packages" strategy: 15 open sources, segments and value, an impact forecast for 2027–2028, an honest sign-off status, seven risks, five hypotheses before Gate 2 (2027-03-31) and a request of about ₽2M. 2027 revenue of ₽331–341M against ₽319M with no change.</p>
+      <div class="pdf-meta"><span lang="en">RU and EN · PDF 12 pp. · DOCX · MD · 15 sources</span></div>
       <div class="pdf-btns">
-        <a href="../assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener" class="pbtn"><span lang="en">Open PDF</span></a>
+        <a href="../assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener" class="pbtn"><span lang="en">PDF (RU)</span></a>
+        <a href="../assets/docs/school/SIX_PAGER_EN.pdf" target="_blank" rel="noopener" class="pbtn"><span lang="en">PDF (EN)</span></a>
         <a href="../assets/docs/school/SIX_PAGER.docx" class="pbtn ghost2" download>DOCX</a>
         <a href="../assets/docs/school/SIX_PAGER.md" target="_blank" rel="noopener" class="pbtn ghost2">Markdown</a>
         <a href="../assets/docs/school/REPORT.md" target="_blank" rel="noopener" class="pbtn ghost2"><span lang="en">Full report</span></a>
@@ -340,9 +341,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
     <div class="pdf-card rv d1">
       <div class="pdf-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f472b6" stroke-width="1.6"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 13l2 2 4-4"/></svg></div>
       
-      <h3 lang="en">Blank memo template</h3>
+      <h3 lang="en">Blank Gate 1 6 Pager template</h3>
       
-      <p lang="en">The skeleton the agent builds with <code>pfs export --six-pager</code>: every GOST structural element, the 11 memo sections and a hint in each slot on what to write and where the data comes from. The approvals traffic light is computed from the project registry.</p>
+      <p lang="en">The skeleton the agent builds with <code>pfs export --six-pager</code>: the header, Executive Summary, Press Release, FAQ 1–6 with the template tables and a hint in each slot on what to write and where the data comes from. The readiness traffic light and the Gate 2 date are computed.</p>
       <div class="pdf-meta"><span lang="en">RU · GOST DOCX · MD with slots</span></div>
       <div class="pdf-btns">
         <a href="../assets/docs/school/SIX_PAGER_TEMPLATE.docx" class="pbtn" download><span lang="en">Download DOCX</span></a>
