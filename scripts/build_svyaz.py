@@ -1328,6 +1328,41 @@ def apply_i18n_updates() -> None:
               f"?v=9→?v=10: {n_bump}")
 
 
+def landing_memo_fixes() -> list:
+    """Лендинг: карточка «Документ для комитета» и узел схемы — формат меморандума по ГОСТ 7.32 (агент 1.3.0)."""
+    ru, en = "site/index.html", "site/en/index.html"
+    return [
+        (ru, '<strong>Six-pager и Excel</strong><small>документ для комитета, RU и EN</small>',
+             '<strong>Меморандум и Excel</strong><small>документ для комитета по ГОСТ 7.32</small>'),
+        (en, '<strong>Six-pager and Excel</strong><small>a committee document in RU and EN</small>',
+             '<strong>Memo and Excel</strong><small>a committee document laid out to GOST 7.32</small>'),
+        (ru, """<p>Six-pager из шести ответов, которых ждёт комитет. RU и EN, MD, PDF, DOCX и четыре книги Excel.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Рынок, тренды, конкуренты</li><li><b>2</b>Кто пользователи и что мешает</li>
+          <li><b>3</b>Инициативы и обоснование</li><li><b>4</b>Тактики под потребности</li>
+          <li><b>5</b>План, вклад, сезонность</li><li><b>6</b>KPI бизнеса и продукта</li>
+        </ul>""",
+             """<p>Стратегический меморандум (six-pager): связный текст вместо слайдов, оформление по ГОСТ 7.32 — титул, реферат, содержание, ссылки на источники. MD, DOCX и PDF, Excel-модели и <a href="materials.html#memo">пример с пустым шаблоном</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Пресс-релиз, цели, принципы</li><li><b>2</b>Состояние дел и уроки</li>
+          <li><b>3</b>Варианты, выбор, инициативы</li><li><b>4</b>Трекшн-модель и экономика</li>
+          <li><b>5</b>Метрики, риски, план проверки</li><li><b>6</b>Что обсудить и следующая защита</li>
+        </ul>"""),
+        (en, """<p>A six-pager built on the six answers a committee expects. RU and EN, MD, PDF, DOCX and four Excel workbooks.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Market, trends, competitors</li><li><b>2</b>Who the users are, what blocks them</li>
+          <li><b>3</b>Initiatives and the case for each</li><li><b>4</b>Tactics mapped to needs</li>
+          <li><b>5</b>Plan, contribution, seasonality</li><li><b>6</b>Business and product KPIs</li>
+        </ul>""",
+             """<p>A strategy memo (six-pager): connected prose instead of slides, laid out to GOST 7.32 — title page, abstract, contents, source references. MD, DOCX and PDF, Excel models and <a href="materials.html#memo">an example with a blank template</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Press release, goals, tenets</li><li><b>2</b>State of play and lessons</li>
+          <li><b>3</b>Options, choice, initiatives</li><li><b>4</b>Traction model and economics</li>
+          <li><b>5</b>Metrics, risks, validation plan</li><li><b>6</b>Discussion points and next defence</li>
+        </ul>"""),
+    ]
+
+
 def apply_fixes(fixes: list, base: str) -> None:
     for path, old, new in fixes:
         p = ROOT / path
@@ -1423,6 +1458,7 @@ def main() -> int:
     apply_fixes(materials_template_fixes(), "materials")
     apply_fixes(help_template_fixes(), "help")
     apply_fixes(index_fixes(), "index")
+    apply_fixes(landing_memo_fixes(), "landing-memo")
     out = ROOT / "site"
     written = build_pages(out)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
