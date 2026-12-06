@@ -1401,6 +1401,15 @@ def landing_gate_fixes() -> list:
     ]
 
 
+def landing_reports_fixes() -> list:
+    """Лендинг: раздел «Отчёты» — все документы, собранные прогонами агента (школа Gate 1 RU/EN,
+    «Связь» Gate 1 и прежний FAQ-1…6, разбор)."""
+    return [
+        ("site/index.html", '</section>\n\n<section id="arch"', '</section>\n\n<section id="reports" aria-labelledby="rep-h">\n  <div class="wrap">\n    <div class="head">\n      <div class="label">Отчёты</div>\n      <h2 id="rep-h">Отчёты, которые собрал <span class="acc">сам агент</span></h2>\n      <p>Всё ниже — результат прогона агента, без ручной вёрстки. Пустой шаблон Gate 1 и Excel-модели — в <a href="materials.html#memo">материалах</a>.</p>\n    </div>\n    <div class="grid">\n      <article class="card">\n        <h3>Детская онлайн-школа программирования — 6 Pager Gate 1</h3>\n        <p>Полный прогон агента: 15 открытых источников, 6 вариантов, выбор — подписка вместо пакетов уроков. Защита на Gate 1 с пятью гипотезами до Gate 2.</p>\n        <p style="margin-top:auto"><a href="assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/school/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a> · <a href="assets/docs/school/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="assets/docs/school/REPORT.md" target="_blank" rel="noopener">Полный отчёт</a> · <a href="assets/docs/school/unit_economics.xlsx" target="_blank" rel="noopener">Excel</a></p>\n      </article>\n      <article class="card">\n        <h3>«Связь для близких» — 6 Pager Gate 1</h3>\n        <p>Тот же демо-проект, пересобранный в форме Gate 1: сегменты, прогноз, стейкхолдеры, 12 рисков с пометкой Blocking, шесть гипотез до Gate 2.</p>\n        <p style="margin-top:auto"><a href="assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/svyaz/gate1/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="assets/docs/svyaz/gate1/SIX_PAGER.md" target="_blank" rel="noopener">Markdown</a></p>\n      </article>\n      <article class="card">\n        <h3>«Связь для близких» — разбор и six-pager FAQ-1…6</h3>\n        <p>Пошаговый разбор 12 шагов прогона и итоговый документ в прежней структуре FAQ-1…6 на русском и английском.</p>\n        <p style="margin-top:auto"><a href="demo.html">Разбор</a> · <a href="assets/docs/svyaz/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/svyaz/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a></p>\n      </article>\n    </div>\n  </div>\n</section>\n\n<section id="arch"'),
+        ("site/en/index.html", '</section>\n\n<section id="arch"', '</section>\n\n<section id="reports" aria-labelledby="rep-h">\n  <div class="wrap">\n    <div class="head">\n      <div class="label">Reports</div>\n      <h2 id="rep-h">Reports built <span class="acc">by the agent itself</span></h2>\n      <p>Everything below is the output of an agent run, with no manual layout. The blank Gate 1 template and Excel models are in the <a href="materials.html#memo">materials</a>.</p>\n    </div>\n    <div class="grid">\n      <article class="card">\n        <h3>Kids\' online coding school — Gate 1 6 Pager</h3>\n        <p>A full agent run: 15 open sources, 6 options, the choice — a subscription instead of lesson packages. A Gate 1 defence with five hypotheses before Gate 2.</p>\n        <p style="margin-top:auto"><a href="../assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="../assets/docs/school/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a> · <a href="../assets/docs/school/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="../assets/docs/school/REPORT.md" target="_blank" rel="noopener">Full report</a> · <a href="../assets/docs/school/unit_economics.xlsx" target="_blank" rel="noopener">Excel</a></p>\n      </article>\n      <article class="card">\n        <h3>Connection for Loved Ones — Gate 1 6 Pager</h3>\n        <p>The same demo project rebuilt in the Gate 1 form: segments, forecast, stakeholders, 12 risks marked Blocking, six hypotheses before Gate 2.</p>\n        <p style="margin-top:auto"><a href="../assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="../assets/docs/svyaz/gate1/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="../assets/docs/svyaz/gate1/SIX_PAGER.md" target="_blank" rel="noopener">Markdown</a></p>\n      </article>\n      <article class="card">\n        <h3>Connection for Loved Ones — walkthrough and FAQ-1…6 six-pager</h3>\n        <p>A step-by-step walkthrough of the 12-step run and the final document in the earlier FAQ-1…6 structure, in Russian and English.</p>\n        <p style="margin-top:auto"><a href="demo.html">Walkthrough</a> · <a href="../assets/docs/svyaz/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="../assets/docs/svyaz/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a></p>\n      </article>\n    </div>\n  </div>\n</section>\n\n<section id="arch"'),
+    ]
+
+
 def apply_fixes(fixes: list, base: str, superseded_by: list | None = None) -> None:
     """superseded_by — пары, которые позже заменяют результат этих (меморандум → Gate 1):
     если найден итог последующей пары, этот шаг уже пройден."""
@@ -1408,6 +1417,9 @@ def apply_fixes(fixes: list, base: str, superseded_by: list | None = None) -> No
     for path, old, new in fixes:
         p = ROOT / path
         text = p.read_text(encoding="utf-8")
+        if new in text:  # уже применено (новый фрагмент может содержать старый — вставка раздела)
+            print(f"{path}: уже применено, пропуск")
+            continue
         if old in text:
             text = text.replace(old, new)
             p.write_text(text, encoding="utf-8")
@@ -1501,6 +1513,7 @@ def main() -> int:
     apply_fixes(index_fixes(), "index")
     apply_fixes(landing_memo_fixes(), "landing-memo", superseded_by=landing_gate_fixes())
     apply_fixes(landing_gate_fixes(), "landing-gate")
+    apply_fixes(landing_reports_fixes(), "landing-reports")
     out = ROOT / "site"
     written = build_pages(out)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
