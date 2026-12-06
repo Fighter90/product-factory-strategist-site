@@ -221,7 +221,7 @@ u("demo_page", "k051",
   '<span lang="en">households available to the operator out of 300K needing connection help; owners '
   'of several numbers — 40K out of 180K</span>')
 u("demo_page", "k052",
-  '<span lang="ru">целевой сценар: 5 500 номеров × 3 мес × 500 ₽ − 1,5 млн прямых расходов → '
+  '<span lang="ru">целевой сценарий: 5 500 номеров × 3 мес × 500 ₽ − 1,5 млн прямых расходов → '
   '285,8 млн ₽ — цель достигается с запасом</span>',
   '<span lang="en">the target scenario: 5,500 numbers × 3 mo × ₽500 − 1.5M direct costs → '
   '285.8M ₽ — the goal met with margin</span>')
@@ -273,9 +273,9 @@ u("demo_page", "k066",
   '<td lang="en">a message to the organizer: a participant\'s low balance (~20% for 3 days) and an '
   'upcoming payment (a reminder to the payer; granular consents)</td>')
 u("demo_page", "k067",
-  '<td lang="ru"><b>+6,75 млн ₽</b> нетто → 285,8 млн (осн. ход: 5 500 номеров × 3 мес − 1,5 млн); '
+  '<td lang="ru"><b>+6,75 млн ₽</b> нетто → 285,8 млн (осн. ход: 5 500 номеров × 3 мес × 500 ₽ − 1,5 млн); '
   'неблагоприятный +1,5 млн → 280,5 млн</td>',
-  '<td lang="en"><b>+6.75M ₽</b> net → 285.8M (base case: 5,500 numbers × 3 mo − 1.5M); downside '
+  '<td lang="en"><b>+6.75M ₽</b> net → 285.8M (base case: 5,500 numbers × 3 mo × ₽500 − 1.5M); downside '
   '+1.5M → 280.5M</td>')
 u("demo_page", "k068",
   '<td lang="ru">инкрементальность платежей не доказана — сдвиги >30% при окне 90 дней обнуляют '
@@ -578,6 +578,67 @@ u("help_page", "k102",
   'grounds the strategies and the D### decision (as in the Connection for Loved Ones demo: option B '
   '"Warn before the outage" chosen). No strategies are written before the choice.</p>')
 
+# --- materials_page: карточка six-pager «Связь» — описание этого демо (было от CVStart) ---
+u("materials_page", "k015",
+  '<p class="lead rv d1" lang="ru">Итоговый отчёт прогона «Связь для близких» в прежней структуре '
+  'FAQ-1…6: рынок и продукт оператора, сегменты и персоны, 5 вариантов с red team, тактики услуги '
+  '«Предупреждение до перебоя», план пилота и метрики. Новые проекты собираются в формате '
+  'стратегического меморандума с оформлением по ГОСТ 7.32 — пример и пустой шаблон ниже.</p>',
+  '<p class="lead rv d1" lang="en">The final report of the Connection for Loved Ones run in the earlier '
+  'FAQ-1…6 structure: the operator\'s market and product, segments and personas, 5 options with a red '
+  'team, tactics for the "Warn before the outage" service, the pilot plan and metrics. New projects are '
+  'assembled as a strategy memo laid out to GOST 7.32 — an example and a blank template are below.</p>')
+u("materials_page", "k017",
+  '<p lang="ru">Семейные группы и владельцы нескольких номеров, сегменты по барьеру, 5 вариантов A–E '
+  'с 20 ударами red team, четыре драйвера услуги «Предупреждение до перебоя», пилот на 600 групп '
+  'с порогом −3 п.п. и условия решения.</p>',
+  '<p lang="en">Family groups and owners of several numbers, segments by barrier, 5 options A–E with '
+  '20 red-team hits, four drivers of the "Warn before the outage" service, a 600-group pilot with a '
+  '−3 pp threshold, and the decision conditions.</p>')
+u("materials_page", "k018",
+  '<span lang="ru">RU · MD · PDF · DOCX · числа прослеживаются до C001–C027</span>',
+  '<span lang="en">RU · MD · PDF · DOCX · every number traces to C001–C027</span>')
+
+# --- help_page: six-pager — новый формат меморандума по ГОСТ, счётчики навыков и субагентов ---
+u("help_page", "k134",
+  '<h3 lang="ru">Six-pager: стратегический меморандум по ГОСТ 7.32</h3>',
+  '<h3 lang="en">Six-pager: a strategy memo laid out to GOST 7.32</h3>')
+u("help_page", "k135",
+  '<p lang="ru">Новые проекты получают документ комитета в формате нарративного меморандума Amazon: связный текст, '
+  'а не слайды. Оформление — ГОСТ 7.32-2017: титульный лист, реферат с ключевыми словами и объёмом, светофор '
+  'согласований, содержание, введение, 11 нумерованных разделов, заключение, список источников по ГОСТ 7.0.100 '
+  'и приложения (вопросы и ответы, Excel-модели).</p> '
+  '<table lang="ru"> <tr><th>Раздел</th><th>Содержание</th><th>Откуда берёт числа</th></tr> '
+  '<tr><td>1 Пресс-релиз</td><td>результат для клиента так, как его объявят</td><td>04, 05</td></tr> '
+  '<tr><td>2 Цели · 3 Принципы</td><td>цели с базой, сроком и порогом; принципы выбора в спорных случаях</td><td>06, calcs.json</td></tr> '
+  '<tr><td>4 Состояние дел</td><td>рынок, конкуренты, сегменты, путь пользователя и барьеры</td><td>C### из 02</td></tr> '
+  '<tr><td>5 Уроки и выводы</td><td>что знаем твёрдо, где ошибались, чего не знаем</td><td>02, пробелы</td></tr> '
+  '<tr><td>6 Стратегические приоритеты</td><td>варианты и выбор, ценностное предложение, инициативы, возможности, дорожная карта</td><td>03, 04</td></tr> '
+  '<tr><td>7 Трекшн-модель и экономика</td><td>модель, юнит-экономика, сценарии и чувствительность</td><td>calcs.json → Excel</td></tr> '
+  '<tr><td>8–11</td><td>метрики и план проверки, риски, что обсудить, следующая защита</td><td>06, red team, D###</td></tr> </table> '
+  '<p lang="ru">Команды: <code>pfs export --six-pager</code> собирает каркас со слотами, текст пишет субагент '
+  '<code>six-pager-writer</code>, <code>pfs check --six-pager</code> проверяет структуру, объём, сноски и сходимость '
+  'чисел, <code>pfs finish</code> собирает DOCX и PDF по ГОСТ (ссылки [1–3], «Таблица N — …», фактический объём '
+  'в реферате). Прежний формат FAQ-1…6 остаётся для старых проектов и по ключу <code>--format faq</code>.</p>',
+  '<p lang="en">New projects get the committee document as an Amazon-style narrative memo: connected prose, not '
+  'slides. The layout follows GOST 7.32-2017: title page, abstract with keywords and volume, approvals traffic '
+  'light, contents, introduction, 11 numbered sections (press release, goals, tenets, state of play, lessons, '
+  'strategic priorities, traction model and economics, success metrics, risks, discussion points, next defence), '
+  'conclusion, references per GOST 7.0.100 and appendices (FAQ, Excel models). Commands: '
+  '<code>pfs export --six-pager</code> builds the slot skeleton, the <code>six-pager-writer</code> subagent writes '
+  'the text, <code>pfs check --six-pager</code> checks structure, length, footnotes and number consistency, and '
+  '<code>pfs finish</code> builds the GOST DOCX and PDF. The earlier FAQ-1…6 format stays for older projects and '
+  'with <code>--format faq</code>.</p>')
+u("help_page", "k149",
+  '<h3 lang="ru">Навыки ({{N_SKILLS}}): структура и три способа вызова</h3>',
+  '<h3 lang="en">Skills ({{N_SKILLS}}): structure and three ways to invoke</h3>')
+u("help_page", "k152",
+  '<h3 lang="ru">Субагенты ({{N_AGENTS}})</h3>',
+  '<h3 lang="en">Subagents ({{N_AGENTS}})</h3>')
+u("help_page", "k153", "<table lang=\"ru\"> <tr><th>Субагент</th><th>Роль</th></tr> <tr><td><code>router</code></td><td>определяет сценарий запроса (удержание, вывод на рынок, коммуникация, монетизация, рост, закрытие) и карты шагов</td></tr> <tr><td><code>researcher</code></td><td>поиск и выписка утверждений из источников по плану исследования</td></tr> <tr><td><code>data-analyst</code></td><td>профили таблиц, когорты, воронки, статистика; воспроизводимые расчёты</td></tr> <tr><td><code>synthetic-respondent</code></td><td>ИИ-респондент в заданной роли; ответы = гипотезы, origin=synthetic</td></tr> <tr><td><code>ux-analyst</code></td><td>разбор интерфейсов и путей строго по тому, что видно в материале</td></tr> <tr><td><code>red-team</code></td><td>атакует каждый вариант: сильные возражения, скрытые допущения</td></tr> <tr><td><code>comms-strategist</code></td><td>черновик коммуникационной стратегии: барьер, сообщение, каналы</td></tr> <tr><td><code>evidence-auditor</code></td><td>независимая оценка по рубрике на шаге review</td></tr> <tr><td><code>six-pager-writer</code></td><td>пишет текст меморандума по слотам каркаса из пакета данных; цикл «написать → pfs check --six-pager → 0 ошибок»</td></tr> <tr><td><code>editor</code></td><td>вычитка документа комитета по стайлгайду: канцелярит, англицизмы, расшифровка сокращений</td></tr> </table>", "<p lang=\"en\">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the memo slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p>")
+
+u("help_page", "k167", "<p lang=\"ru\">Откройте папку репозитория в Claude Code — всё подхватится автоматически: навыки ({{N_SKILLS}}), субагенты ({{N_AGENTS}}), хуки (6) (контекст при старте, домены, защита реестров, журнал правок, инъекции, стоимость), команды CLI (<code>pfs …</code>) и MCP-инструменты. Просто напишите задачу — дальше агент ведёт сам.</p>", "<p lang=\"en\">Open the repo folder in Claude Code — everything auto-loads: {{N_SKILLS}} skills, {{N_AGENTS}} subagents, 6 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p>")
+
 # --- materials_page ---------------------------------------------------------
 u("materials_page", "title",
   f"Материалы демо {DEMO_NAME_RU} — Стратег Фабрики продуктов",
@@ -835,15 +896,15 @@ def demo_template_fixes() -> list:
         # PRO-133: секция shots удалена из шаблона demo (пары замен не нужны)
         # PRO-133: старая пара замен shots-блока удалена (секция удалена из шаблона)
         (f, '<div class="fact rv">{{demo.ru.k044}}{{demo.en.k044}}{{demo.ru.k045}}{{demo.en.k045}}<i>S006 · Wiseguy Reports → C005</i></div>',
-            '<div class="fact rv">{{demo.ru.k044}}{{demo.en.k044}}{{demo.ru.k045}}{{demo.en.k045}}<i>S001 · бриф → C002</i></div>'),
+            '<div class="fact rv">{{demo.ru.k044}}{{demo.en.k044}}{{demo.ru.k045}}{{demo.en.k045}}<i>S001 · <span lang="ru">бриф</span><span lang="en">brief</span> → C002</i></div>'),
         (f, '<div class="fact rv d2">{{demo.ru.k049}}{{demo.en.k049}}{{demo.ru.k050}}{{demo.en.k050}}<i>S004 · Rezi/Kickresume pricing → C006</i></div>',
             '<div class="fact rv d2">{{demo.ru.k049}}{{demo.en.k049}}{{demo.ru.k050}}{{demo.en.k050}}<i>{{demo.ru.k133}}{{demo.en.k133}}</i></div>'),
         (f, '<div class="fact rv d3"><b>98%</b>{{demo.ru.k051}}{{demo.en.k051}}<i>S007 · SkyQuest/Jobscan → C008</i></div>',
-            '<div class="fact rv d3"><b>100 тыс.</b>{{demo.ru.k051}}{{demo.en.k051}}<i>S001 · бриф → C004</i></div>'),
+            '<div class="fact rv d3"><b><span lang="ru">100 тыс.</span><span lang="en">100K</span></b>{{demo.ru.k051}}{{demo.en.k051}}<i>S001 · <span lang="ru">бриф</span><span lang="en">brief</span> → C004</i></div>'),
         (f, '<div class="fact rv"><b>31–74%</b>{{demo.ru.k052}}{{demo.en.k052}}<i>S005 · Kickresume Press → C009</i></div>',
-            '<div class="fact rv"><b>+6,75 млн ₽</b>{{demo.ru.k052}}{{demo.en.k052}}<i>S001 · economics.py → C021</i></div>'),
+            '<div class="fact rv"><b><span lang="ru">+6,75 млн ₽</span><span lang="en">+₽6.75M</span></b>{{demo.ru.k052}}{{demo.en.k052}}<i>S001 · economics.py → C021</i></div>'),
         (f, '<div class="fact rv d1">{{demo.ru.k053}}{{demo.en.k053}}{{demo.ru.k054}}{{demo.en.k054}}<i>S007 · SkyQuest → C011</i></div>',
-            '<div class="fact rv d1">{{demo.ru.k053}}{{demo.en.k053}}{{demo.ru.k054}}{{demo.en.k054}}<i>S001 · бриф → C002/C008</i></div>'),
+            '<div class="fact rv d1">{{demo.ru.k053}}{{demo.en.k053}}{{demo.ru.k054}}{{demo.en.k054}}<i>S001 · <span lang="ru">бриф</span><span lang="en">brief</span> → C002/C008</i></div>'),
         # таблица вариантов: статические ячейки $
         (f, '''    <tr>
       {{demo.ru.k062}}{{demo.en.k062}}
@@ -1087,7 +1148,7 @@ def index_fixes() -> list:
           <table>
             <tr><td>Ставка за доп. оплаченный месяц</td><td>500 ₽</td></tr>
             <tr><td>Нужно месяцев (разрыв 6 млн ₽)</td><td>12 000</td></tr>
-            <tr><td>Осн. ход: 5 500 × 3 мес − 1,5 млн</td><td>+6,75 млн ₽</td></tr>
+            <tr><td>Осн. ход: 5 500 × 3 мес × 500 ₽ − 1,5 млн</td><td>+6,75 млн ₽</td></tr>
             <tr><td>Итог года (осн. ход)</td><td>285,8 млн ₽</td></tr>
           </table>
           <p class="muted" style="margin:10px 0 0;font-size:13px">Значения можно поменять — формулы пересчитаются.</p>
@@ -1164,7 +1225,7 @@ def index_fixes() -> list:
           <table>
             <tr><td>Rate per extra paid month</td><td>₽500</td></tr>
             <tr><td>Months needed (the ₽6M gap)</td><td>12,000</td></tr>
-            <tr><td>Base case: 5,500 × 3 mo − 1.5M</td><td>+₽6.75M</td></tr>
+            <tr><td>Base case: 5,500 × 3 mo × ₽500 − 1.5M</td><td>+₽6.75M</td></tr>
             <tr><td>Year total (base case)</td><td>₽285.8M</td></tr>
           </table>
           <p class="muted" style="margin:10px 0 0;font-size:13px">Change the inputs and the formulas recalculate.</p>
@@ -1202,7 +1263,7 @@ VALUES = {
     "D_OBJ": ("int", 15), "D_ASM": ("int", 5),
     "SIX_COUNT": ("int", 4), "XLSX_COUNT": ("int", 4), "SHOTS_COUNT": ("int", 4),
     "N_MAPS": ("int", 111), "N_SKILLS": ("int", 102), "N_AGENTS": ("int", 10),
-    "N_HOOKS": ("int", 6), "N_TESTS": ("int", 937), "N_MCP": ("int", 18),
+    "N_HOOKS": ("int", 6), "N_TESTS": ("int", json.loads((ROOT / "vendor" / "meta.json").read_text(encoding="utf-8"))["N_TESTS"]), "N_MCP": ("int", 18),
     "REVIEW_RU": ("str", "2027-04-30"), "REVIEW_EN": ("str", "2027-04-30"),
     "FUNNEL_WEEKS": ("int", 6), "PAID_W12": ("int", 600),
 }
@@ -1265,6 +1326,41 @@ def apply_i18n_updates() -> None:
         p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"i18n {lang}.json: обновлено {sum(len(v) for v in U[lang].values())} строк, "
               f"?v=9→?v=10: {n_bump}")
+
+
+def landing_memo_fixes() -> list:
+    """Лендинг: карточка «Документ для комитета» и узел схемы — формат меморандума по ГОСТ 7.32 (агент 1.3.0)."""
+    ru, en = "site/index.html", "site/en/index.html"
+    return [
+        (ru, '<strong>Six-pager и Excel</strong><small>документ для комитета, RU и EN</small>',
+             '<strong>Меморандум и Excel</strong><small>документ для комитета по ГОСТ 7.32</small>'),
+        (en, '<strong>Six-pager and Excel</strong><small>a committee document in RU and EN</small>',
+             '<strong>Memo and Excel</strong><small>a committee document laid out to GOST 7.32</small>'),
+        (ru, """<p>Six-pager из шести ответов, которых ждёт комитет. RU и EN, MD, PDF, DOCX и четыре книги Excel.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Рынок, тренды, конкуренты</li><li><b>2</b>Кто пользователи и что мешает</li>
+          <li><b>3</b>Инициативы и обоснование</li><li><b>4</b>Тактики под потребности</li>
+          <li><b>5</b>План, вклад, сезонность</li><li><b>6</b>KPI бизнеса и продукта</li>
+        </ul>""",
+             """<p>Стратегический меморандум (six-pager): связный текст вместо слайдов, оформление по ГОСТ 7.32 — титул, реферат, содержание, ссылки на источники. MD, DOCX и PDF, Excel-модели и <a href="materials.html#memo">пример с пустым шаблоном</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Пресс-релиз, цели, принципы</li><li><b>2</b>Состояние дел и уроки</li>
+          <li><b>3</b>Варианты, выбор, инициативы</li><li><b>4</b>Трекшн-модель и экономика</li>
+          <li><b>5</b>Метрики, риски, план проверки</li><li><b>6</b>Что обсудить и следующая защита</li>
+        </ul>"""),
+        (en, """<p>A six-pager built on the six answers a committee expects. RU and EN, MD, PDF, DOCX and four Excel workbooks.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Market, trends, competitors</li><li><b>2</b>Who the users are, what blocks them</li>
+          <li><b>3</b>Initiatives and the case for each</li><li><b>4</b>Tactics mapped to needs</li>
+          <li><b>5</b>Plan, contribution, seasonality</li><li><b>6</b>Business and product KPIs</li>
+        </ul>""",
+             """<p>A strategy memo (six-pager): connected prose instead of slides, laid out to GOST 7.32 — title page, abstract, contents, source references. MD, DOCX and PDF, Excel models and <a href="materials.html#memo">an example with a blank template</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Press release, goals, tenets</li><li><b>2</b>State of play and lessons</li>
+          <li><b>3</b>Options, choice, initiatives</li><li><b>4</b>Traction model and economics</li>
+          <li><b>5</b>Metrics, risks, validation plan</li><li><b>6</b>Discussion points and next defence</li>
+        </ul>"""),
+    ]
 
 
 def apply_fixes(fixes: list, base: str) -> None:
@@ -1362,6 +1458,7 @@ def main() -> int:
     apply_fixes(materials_template_fixes(), "materials")
     apply_fixes(help_template_fixes(), "help")
     apply_fixes(index_fixes(), "index")
+    apply_fixes(landing_memo_fixes(), "landing-memo")
     out = ROOT / "site"
     written = build_pages(out)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
