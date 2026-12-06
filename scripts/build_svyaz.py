@@ -582,12 +582,12 @@ u("help_page", "k102",
 u("materials_page", "k015",
   '<p class="lead rv d1" lang="ru">Итоговый отчёт прогона «Связь для близких» в прежней структуре '
   'FAQ-1…6: рынок и продукт оператора, сегменты и персоны, 5 вариантов с red team, тактики услуги '
-  '«Предупреждение до перебоя», план пилота и метрики. Новые проекты собираются в формате '
-  'стратегического меморандума с оформлением по ГОСТ 7.32 — пример и пустой шаблон ниже.</p>',
+  '«Предупреждение до перебоя», план пилота и метрики. Новые проекты собираются в форме '
+  '6 Pager для защиты Gate 1 — пример и пустой шаблон ниже.</p>',
   '<p class="lead rv d1" lang="en">The final report of the Connection for Loved Ones run in the earlier '
   'FAQ-1…6 structure: the operator\'s market and product, segments and personas, 5 options with a red '
   'team, tactics for the "Warn before the outage" service, the pilot plan and metrics. New projects are '
-  'assembled as a strategy memo laid out to GOST 7.32 — an example and a blank template are below.</p>')
+  'assembled as a Gate 1 6 Pager — an example and a blank template are below.</p>')
 u("materials_page", "k017",
   '<p lang="ru">Семейные группы и владельцы нескольких номеров, сегменты по барьеру, 5 вариантов A–E '
   'с 20 ударами red team, четыре драйвера услуги «Предупреждение до перебоя», пилот на 600 групп '
@@ -601,41 +601,44 @@ u("materials_page", "k018",
 
 # --- help_page: six-pager — новый формат меморандума по ГОСТ, счётчики навыков и субагентов ---
 u("help_page", "k134",
-  '<h3 lang="ru">Six-pager: стратегический меморандум по ГОСТ 7.32</h3>',
-  '<h3 lang="en">Six-pager: a strategy memo laid out to GOST 7.32</h3>')
+  '<h3 lang="ru">Six-pager: 6 Pager для защиты Gate 1</h3>',
+  '<h3 lang="en">Six-pager: the Gate 1 6 Pager</h3>')
 u("help_page", "k135",
-  '<p lang="ru">Новые проекты получают документ комитета в формате нарративного меморандума Amazon: связный текст, '
-  'а не слайды. Оформление — ГОСТ 7.32-2017: титульный лист, реферат с ключевыми словами и объёмом, светофор '
-  'согласований, содержание, введение, 11 нумерованных разделов, заключение, список источников по ГОСТ 7.0.100 '
-  'и приложения (вопросы и ответы, Excel-модели).</p> '
-  '<table lang="ru"> <tr><th>Раздел</th><th>Содержание</th><th>Откуда берёт числа</th></tr> '
-  '<tr><td>1 Пресс-релиз</td><td>результат для клиента так, как его объявят</td><td>04, 05</td></tr> '
-  '<tr><td>2 Цели · 3 Принципы</td><td>цели с базой, сроком и порогом; принципы выбора в спорных случаях</td><td>06, calcs.json</td></tr> '
-  '<tr><td>4 Состояние дел</td><td>рынок, конкуренты, сегменты, путь пользователя и барьеры</td><td>C### из 02</td></tr> '
-  '<tr><td>5 Уроки и выводы</td><td>что знаем твёрдо, где ошибались, чего не знаем</td><td>02, пробелы</td></tr> '
-  '<tr><td>6 Стратегические приоритеты</td><td>варианты и выбор, ценностное предложение, инициативы, возможности, дорожная карта</td><td>03, 04</td></tr> '
-  '<tr><td>7 Трекшн-модель и экономика</td><td>модель, юнит-экономика, сценарии и чувствительность</td><td>calcs.json → Excel</td></tr> '
-  '<tr><td>8–11</td><td>метрики и план проверки, риски, что обсудить, следующая защита</td><td>06, red team, D###</td></tr> </table> '
+  '<p lang="ru">Новые проекты получают документ комитета по форме «6 вопросов, чтобы защитить новый проект». '
+  'Шапка — проект, фронтмен, гейт и дата ревью, срок от старта; затем Executive Summary (цель документа, что '
+  'просим у ревью, светофор готовности), Press Release и шесть вопросов FAQ: по-английски, как в оригинале, '
+  'с переводом в скобках. Список источников — по ГОСТ 7.0.100, вёрстка DOCX и PDF — по ГОСТ 7.32, расчёты и '
+  'Excel — в приложениях.</p> '
+  '<table lang="ru"> <tr><th>Раздел</th><th>Обязательная таблица</th><th>Откуда берёт числа</th></tr> '
+  '<tr><td>FAQ 1 · проблема и идея</td><td>Segment | Needs | Value proposition</td><td>C### из 02, рынок</td></tr> '
+  '<tr><td>FAQ 2 · польза и почему сейчас</td><td>прогноз на три года без НДС: Output и Input по годам</td><td>calcs.json → Excel, трекшн</td></tr> '
+  '<tr><td>FAQ 3 · стейкхолдеры</td><td>Stakeholder department | Whom you have spoken to | Concerns</td><td>обязательства решения; встречи не выдумываются</td></tr> '
+  '<tr><td>FAQ 4 · риски</td><td>Risks | Blocking/Non blocking | Mitigation Plan</td><td>red team, 06</td></tr> '
+  '<tr><td>FAQ 5 · критерии успеха</td><td>Hypothesis | Verification method | Success criteria, таймлайн, GATE2 date</td><td>06, решение</td></tr> '
+  '<tr><td>FAQ 6 · запросы и ресурсы</td><td>что нужно до Gate 2 и что будет без этого</td><td>04, оценка затрат</td></tr> </table> '
   '<p lang="ru">Команды: <code>pfs export --six-pager</code> собирает каркас со слотами, текст пишет субагент '
-  '<code>six-pager-writer</code>, <code>pfs check --six-pager</code> проверяет структуру, объём, сноски и сходимость '
-  'чисел, <code>pfs finish</code> собирает DOCX и PDF по ГОСТ (ссылки [1–3], «Таблица N — …», фактический объём '
-  'в реферате). Прежний формат FAQ-1…6 остаётся для старых проектов и по ключу <code>--format faq</code>.</p>',
-  '<p lang="en">New projects get the committee document as an Amazon-style narrative memo: connected prose, not '
-  'slides. The layout follows GOST 7.32-2017: title page, abstract with keywords and volume, approvals traffic '
-  'light, contents, introduction, 11 numbered sections (press release, goals, tenets, state of play, lessons, '
-  'strategic priorities, traction model and economics, success metrics, risks, discussion points, next defence), '
-  'conclusion, references per GOST 7.0.100 and appendices (FAQ, Excel models). Commands: '
-  '<code>pfs export --six-pager</code> builds the slot skeleton, the <code>six-pager-writer</code> subagent writes '
-  'the text, <code>pfs check --six-pager</code> checks structure, length, footnotes and number consistency, and '
-  '<code>pfs finish</code> builds the GOST DOCX and PDF. The earlier FAQ-1…6 format stays for older projects and '
-  'with <code>--format faq</code>.</p>')
+  '<code>six-pager-writer</code>, <code>pfs check --six-pager</code> проверяет порядок разделов, таблицы шаблона, '
+  'пометки Blocking, дату Gate 2 (через 60–120 дней), сноски и сходимость чисел, <code>pfs finish</code> собирает '
+  'DOCX и PDF (RU и EN). Меморандум по ГОСТ 7.32 с рефератом и 11 разделами — <code>--format memo</code>, '
+  'прежний FAQ-1…6 — <code>--format faq</code>.</p>',
+  '<p lang="en">New projects get the committee document in the "6 questions to defend a new project" form: a '
+  'header (project, frontman, gate and review date, time since kickoff), an Executive Summary (purpose, the '
+  'request to the review, a readiness traffic light), a Press Release and six FAQ questions, each with its '
+  'template table: Segment | Needs | Value proposition; a three-year forecast excluding VAT; stakeholders and '
+  'concerns; Risks | Blocking/Non blocking | Mitigation Plan; Hypothesis | Verification method | Success criteria '
+  'with a timeline and the GATE2 date; requests and resources. References follow GOST 7.0.100, DOCX and PDF '
+  'follow GOST 7.32. Commands: <code>pfs export --six-pager</code> builds the slot skeleton, the '
+  '<code>six-pager-writer</code> subagent writes the text, <code>pfs check --six-pager</code> checks section '
+  'order, template tables, Blocking marks, the Gate 2 date (60–120 days), footnotes and number consistency, and '
+  '<code>pfs finish</code> builds DOCX and PDF in RU and EN. The GOST memo — <code>--format memo</code>, the '
+  'legacy FAQ-1…6 — <code>--format faq</code>.</p>')
 u("help_page", "k149",
   '<h3 lang="ru">Навыки ({{N_SKILLS}}): структура и три способа вызова</h3>',
   '<h3 lang="en">Skills ({{N_SKILLS}}): structure and three ways to invoke</h3>')
 u("help_page", "k152",
   '<h3 lang="ru">Субагенты ({{N_AGENTS}})</h3>',
   '<h3 lang="en">Subagents ({{N_AGENTS}})</h3>')
-u("help_page", "k153", "<table lang=\"ru\"> <tr><th>Субагент</th><th>Роль</th></tr> <tr><td><code>router</code></td><td>определяет сценарий запроса (удержание, вывод на рынок, коммуникация, монетизация, рост, закрытие) и карты шагов</td></tr> <tr><td><code>researcher</code></td><td>поиск и выписка утверждений из источников по плану исследования</td></tr> <tr><td><code>data-analyst</code></td><td>профили таблиц, когорты, воронки, статистика; воспроизводимые расчёты</td></tr> <tr><td><code>synthetic-respondent</code></td><td>ИИ-респондент в заданной роли; ответы = гипотезы, origin=synthetic</td></tr> <tr><td><code>ux-analyst</code></td><td>разбор интерфейсов и путей строго по тому, что видно в материале</td></tr> <tr><td><code>red-team</code></td><td>атакует каждый вариант: сильные возражения, скрытые допущения</td></tr> <tr><td><code>comms-strategist</code></td><td>черновик коммуникационной стратегии: барьер, сообщение, каналы</td></tr> <tr><td><code>evidence-auditor</code></td><td>независимая оценка по рубрике на шаге review</td></tr> <tr><td><code>six-pager-writer</code></td><td>пишет текст меморандума по слотам каркаса из пакета данных; цикл «написать → pfs check --six-pager → 0 ошибок»</td></tr> <tr><td><code>editor</code></td><td>вычитка документа комитета по стайлгайду: канцелярит, англицизмы, расшифровка сокращений</td></tr> </table>", "<p lang=\"en\">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the memo slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p>")
+u("help_page", "k153", "<table lang=\"ru\"> <tr><th>Субагент</th><th>Роль</th></tr> <tr><td><code>router</code></td><td>определяет сценарий запроса (удержание, вывод на рынок, коммуникация, монетизация, рост, закрытие) и карты шагов</td></tr> <tr><td><code>researcher</code></td><td>поиск и выписка утверждений из источников по плану исследования</td></tr> <tr><td><code>data-analyst</code></td><td>профили таблиц, когорты, воронки, статистика; воспроизводимые расчёты</td></tr> <tr><td><code>synthetic-respondent</code></td><td>ИИ-респондент в заданной роли; ответы = гипотезы, origin=synthetic</td></tr> <tr><td><code>ux-analyst</code></td><td>разбор интерфейсов и путей строго по тому, что видно в материале</td></tr> <tr><td><code>red-team</code></td><td>атакует каждый вариант: сильные возражения, скрытые допущения</td></tr> <tr><td><code>comms-strategist</code></td><td>черновик коммуникационной стратегии: барьер, сообщение, каналы</td></tr> <tr><td><code>evidence-auditor</code></td><td>независимая оценка по рубрике на шаге review</td></tr> <tr><td><code>six-pager-writer</code></td><td>пишет текст six-pager по слотам каркаса из пакета данных; цикл «написать → pfs check --six-pager → 0 ошибок»</td></tr> <tr><td><code>editor</code></td><td>вычитка документа комитета по стайлгайду: канцелярит, англицизмы, расшифровка сокращений</td></tr> </table>", "<p lang=\"en\">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the six-pager slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p>")
 
 u("help_page", "k167", "<p lang=\"ru\">Откройте папку репозитория в Claude Code — всё подхватится автоматически: навыки ({{N_SKILLS}}), субагенты ({{N_AGENTS}}), хуки (6) (контекст при старте, домены, защита реестров, журнал правок, инъекции, стоимость), команды CLI (<code>pfs …</code>) и MCP-инструменты. Просто напишите задачу — дальше агент ведёт сам.</p>", "<p lang=\"en\">Open the repo folder in Claude Code — everything auto-loads: {{N_SKILLS}} skills, {{N_AGENTS}} subagents, 6 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p>")
 
@@ -1363,15 +1366,65 @@ def landing_memo_fixes() -> list:
     ]
 
 
-def apply_fixes(fixes: list, base: str) -> None:
+def landing_gate_fixes() -> list:
+    """Лендинг: карточка «Документ для комитета» — форма 6 Pager защиты Gate 1 (агент, после 1.3.0)."""
+    ru, en = "site/index.html", "site/en/index.html"
+    return [
+        (ru, '<strong>Меморандум и Excel</strong><small>документ для комитета по ГОСТ 7.32</small>',
+             '<strong>6 Pager и Excel</strong><small>защита на Gate 1, RU и EN</small>'),
+        (en, '<strong>Memo and Excel</strong><small>a committee document laid out to GOST 7.32</small>',
+             '<strong>6 Pager and Excel</strong><small>a Gate 1 defence in RU and EN</small>'),
+        (ru, """<p>Стратегический меморандум (six-pager): связный текст вместо слайдов, оформление по ГОСТ 7.32 — титул, реферат, содержание, ссылки на источники. MD, DOCX и PDF, Excel-модели и <a href="materials.html#memo">пример с пустым шаблоном</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Пресс-релиз, цели, принципы</li><li><b>2</b>Состояние дел и уроки</li>
+          <li><b>3</b>Варианты, выбор, инициативы</li><li><b>4</b>Трекшн-модель и экономика</li>
+          <li><b>5</b>Метрики, риски, план проверки</li><li><b>6</b>Что обсудить и следующая защита</li>
+        </ul>""",
+             """<p>Six-pager по форме защиты на Gate 1: Executive Summary, Press Release и шесть вопросов комитета с таблицами шаблона. Источники по ГОСТ, MD, DOCX и PDF на русском и английском, Excel-модели и <a href="materials.html#memo">пример с пустым шаблоном</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Проблема, сегменты, ценность</li><li><b>2</b>Польза и прогноз на 3 года</li>
+          <li><b>3</b>Стейкхолдеры и обязательства</li><li><b>4</b>Риски: Blocking или нет</li>
+          <li><b>5</b>Гипотезы и дата Gate 2</li><li><b>6</b>Запросы и ресурсы</li>
+        </ul>"""),
+        (en, """<p>A strategy memo (six-pager): connected prose instead of slides, laid out to GOST 7.32 — title page, abstract, contents, source references. MD, DOCX and PDF, Excel models and <a href="materials.html#memo">an example with a blank template</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Press release, goals, tenets</li><li><b>2</b>State of play and lessons</li>
+          <li><b>3</b>Options, choice, initiatives</li><li><b>4</b>Traction model and economics</li>
+          <li><b>5</b>Metrics, risks, validation plan</li><li><b>6</b>Discussion points and next defence</li>
+        </ul>""",
+             """<p>A six-pager in the Gate 1 defence form: an Executive Summary, a Press Release and the six committee questions with template tables. GOST references, MD, DOCX and PDF in Russian and English, Excel models and <a href="materials.html#memo">an example with a blank template</a>.</p>
+        <ul class="faqlist" style="margin:0;padding:0">
+          <li><b>1</b>Problem, segments, value</li><li><b>2</b>Benefit and a 3-year forecast</li>
+          <li><b>3</b>Stakeholders and commitments</li><li><b>4</b>Risks: blocking or not</li>
+          <li><b>5</b>Hypotheses and the Gate 2 date</li><li><b>6</b>Requests and resources</li>
+        </ul>"""),
+    ]
+
+
+def landing_reports_fixes() -> list:
+    """Лендинг: раздел «Отчёты» — все документы, собранные прогонами агента (школа Gate 1 RU/EN,
+    «Связь» Gate 1 и прежний FAQ-1…6, разбор)."""
+    return [
+        ("site/index.html", '</section>\n\n<section id="arch"', '</section>\n\n<section id="reports" aria-labelledby="rep-h">\n  <div class="wrap">\n    <div class="head">\n      <div class="label">Отчёты</div>\n      <h2 id="rep-h">Отчёты, которые собрал <span class="acc">сам агент</span></h2>\n      <p>Всё ниже — результат прогона агента, без ручной вёрстки. Пустой шаблон Gate 1 и Excel-модели — в <a href="materials.html#memo">материалах</a>.</p>\n    </div>\n    <div class="grid">\n      <article class="card">\n        <h3>Детская онлайн-школа программирования — 6 Pager Gate 1</h3>\n        <p>Полный прогон агента: 15 открытых источников, 6 вариантов, выбор — подписка вместо пакетов уроков. Защита на Gate 1 с пятью гипотезами до Gate 2.</p>\n        <p style="margin-top:auto"><a href="assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/school/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a> · <a href="assets/docs/school/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="assets/docs/school/REPORT.md" target="_blank" rel="noopener">Полный отчёт</a> · <a href="assets/docs/school/unit_economics.xlsx" target="_blank" rel="noopener">Excel</a></p>\n      </article>\n      <article class="card">\n        <h3>«Связь для близких» — 6 Pager Gate 1</h3>\n        <p>Тот же демо-проект, пересобранный в форме Gate 1: сегменты, прогноз, стейкхолдеры, 12 рисков с пометкой Blocking, шесть гипотез до Gate 2.</p>\n        <p style="margin-top:auto"><a href="assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/svyaz/gate1/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="assets/docs/svyaz/gate1/SIX_PAGER.md" target="_blank" rel="noopener">Markdown</a></p>\n      </article>\n      <article class="card">\n        <h3>«Связь для близких» — разбор и six-pager FAQ-1…6</h3>\n        <p>Пошаговый разбор 12 шагов прогона и итоговый документ в прежней структуре FAQ-1…6 на русском и английском.</p>\n        <p style="margin-top:auto"><a href="demo.html">Разбор</a> · <a href="assets/docs/svyaz/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/svyaz/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a></p>\n      </article>\n    </div>\n  </div>\n</section>\n\n<section id="arch"'),
+        ("site/en/index.html", '</section>\n\n<section id="arch"', '</section>\n\n<section id="reports" aria-labelledby="rep-h">\n  <div class="wrap">\n    <div class="head">\n      <div class="label">Reports</div>\n      <h2 id="rep-h">Reports built <span class="acc">by the agent itself</span></h2>\n      <p>Everything below is the output of an agent run, with no manual layout. The blank Gate 1 template and Excel models are in the <a href="materials.html#memo">materials</a>.</p>\n    </div>\n    <div class="grid">\n      <article class="card">\n        <h3>Kids\' online coding school — Gate 1 6 Pager</h3>\n        <p>A full agent run: 15 open sources, 6 options, the choice — a subscription instead of lesson packages. A Gate 1 defence with five hypotheses before Gate 2.</p>\n        <p style="margin-top:auto"><a href="../assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="../assets/docs/school/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a> · <a href="../assets/docs/school/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="../assets/docs/school/REPORT.md" target="_blank" rel="noopener">Full report</a> · <a href="../assets/docs/school/unit_economics.xlsx" target="_blank" rel="noopener">Excel</a></p>\n      </article>\n      <article class="card">\n        <h3>Connection for Loved Ones — Gate 1 6 Pager</h3>\n        <p>The same demo project rebuilt in the Gate 1 form: segments, forecast, stakeholders, 12 risks marked Blocking, six hypotheses before Gate 2.</p>\n        <p style="margin-top:auto"><a href="../assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="../assets/docs/svyaz/gate1/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="../assets/docs/svyaz/gate1/SIX_PAGER.md" target="_blank" rel="noopener">Markdown</a></p>\n      </article>\n      <article class="card">\n        <h3>Connection for Loved Ones — walkthrough and FAQ-1…6 six-pager</h3>\n        <p>A step-by-step walkthrough of the 12-step run and the final document in the earlier FAQ-1…6 structure, in Russian and English.</p>\n        <p style="margin-top:auto"><a href="demo.html">Walkthrough</a> · <a href="../assets/docs/svyaz/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="../assets/docs/svyaz/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a></p>\n      </article>\n    </div>\n  </div>\n</section>\n\n<section id="arch"'),
+    ]
+
+
+def apply_fixes(fixes: list, base: str, superseded_by: list | None = None) -> None:
+    """superseded_by — пары, которые позже заменяют результат этих (меморандум → Gate 1):
+    если найден итог последующей пары, этот шаг уже пройден."""
+    later = [n for _, _, n in (superseded_by or [])]
     for path, old, new in fixes:
         p = ROOT / path
         text = p.read_text(encoding="utf-8")
+        if new in text:  # уже применено (новый фрагмент может содержать старый — вставка раздела)
+            print(f"{path}: уже применено, пропуск")
+            continue
         if old in text:
             text = text.replace(old, new)
             p.write_text(text, encoding="utf-8")
             print(f"{path}: замена применена ({len(old)} → {len(new)} симв.)")
-        elif new in text:
+        elif new in text or any(n in text for n in later):
             print(f"{path}: уже применено, пропуск")
         else:
             raise bs.BuildError(f"{path}: не найден фрагмент для замены ({base}): {old[:90]!r}…")
@@ -1458,7 +1511,9 @@ def main() -> int:
     apply_fixes(materials_template_fixes(), "materials")
     apply_fixes(help_template_fixes(), "help")
     apply_fixes(index_fixes(), "index")
-    apply_fixes(landing_memo_fixes(), "landing-memo")
+    apply_fixes(landing_memo_fixes(), "landing-memo", superseded_by=landing_gate_fixes())
+    apply_fixes(landing_gate_fixes(), "landing-gate")
+    apply_fixes(landing_reports_fixes(), "landing-reports")
     out = ROOT / "site"
     written = build_pages(out)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
