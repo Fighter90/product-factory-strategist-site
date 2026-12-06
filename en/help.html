@@ -365,7 +365,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
       <pre lang="en">$ git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 $ cd product-factory-strategist
 $ python3 -m tools.pfs doctor      # environment check
-$ python3 -m unittest discover -s tests          # 937 tests, optional
+$ python3 -m unittest discover -s tests          # 991 tests, optional
 $ pfs new "Why is retention dropping" "the request verbatim"</pre>
       <div class="cmdrow"><code>git clone https://github.com/Fighter90/product-factory-strategist-agent.git</code><button class="copy" type="button" data-copy="0" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>cd product-factory-strategist-agent &amp;&amp; ./scripts/install.sh</code><button class="copy" type="button" data-copy="1" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>pfs doctor</code><button class="copy" type="button" data-copy="2" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>opencode</code><button class="copy" type="button" data-copy="3" data-ok="Copied">Copy</button></div>
       <p lang="en">Requirements: Python 3.9+ and any supported environment. No packages to install — standard library only. Secrets (Linear and other MCP keys) go to <code>.env</code> — it is git-ignored and not required for the basic loop.</p></div>
@@ -491,9 +491,9 @@ $ pfs new "Why is retention dropping" "the request verbatim"</pre>
       
       <p lang="en"><code>pfs export</code> assembles REPORT.md: summary, brief, situation, options and choice, both strategies, the validation plan, appendices (claim registry with grades and sources, cost log, Excel links). Edit only outputs/*.md by hand — REPORT rebuilds so nothing drifts. <code>pfs export --six-pager</code> — the committee format.</p></div>
 
-    <div class="faq rv" id="h-sixpager"><h3 lang="en">Six-pager: FAQ-1…FAQ-6 structure</h3>
+    <div class="faq rv" id="h-sixpager"><h3 lang="en">Six-pager: a strategy memo laid out to GOST 7.32</h3>
       
-      <p lang="en">FAQ-1 status (market, competitors) · FAQ-2 segments &amp; personas · FAQ-3 initiatives + red-team objections · FAQ-4 tactics (need → mechanics → effect) · FAQ-5 delivery &amp; validation plan · FAQ-6 success metrics with formulas. Numbers come from the claim registry, assumptions visible in calcs.json.</p></div>
+      <p lang="en">New projects get the committee document as an Amazon-style narrative memo: connected prose, not slides. The layout follows GOST 7.32-2017: title page, abstract with keywords and volume, approvals traffic light, contents, introduction, 11 numbered sections (press release, goals, tenets, state of play, lessons, strategic priorities, traction model and economics, success metrics, risks, discussion points, next defence), conclusion, references per GOST 7.0.100 and appendices (FAQ, Excel models). Commands: <code>pfs export --six-pager</code> builds the slot skeleton, the <code>six-pager-writer</code> subagent writes the text, <code>pfs check --six-pager</code> checks structure, length, footnotes and number consistency, and <code>pfs finish</code> builds the GOST DOCX and PDF. The earlier FAQ-1…6 format stays for older projects and with <code>--format faq</code>.</p></div>
 
     <div class="faq rv" id="h-calcs"><h3 lang="en">calcs.json — full parameter reference</h3>
       
@@ -523,15 +523,15 @@ $ pfs new "Why is retention dropping" "the request verbatim"</pre>
       <table lang="en"> <tr><th>Tool</th><th>Purpose</th></tr> <tr><td><code>pfs_status</code></td><td>project state: steps, the next step, open questions</td></tr> <tr><td><code>pfs_route</code></td><td>request scenario → knowledge cards and models per step</td></tr> <tr><td><code>pfs_kb_search</code></td><td>search across the knowledge-base cards</td></tr> <tr><td><code>pfs_source_add</code></td><td>register a source (URL / file / text)</td></tr> <tr><td><code>pfs_claim_add</code></td><td>register a claim with a type, sources and a grade</td></tr> <tr><td><code>pfs_step</code></td><td>mark a step; mandatory cards and the step gates</td></tr> <tr><td><code>pfs_ask</code> / <code>pfs_answer</code></td><td>a question with options and the human answer</td></tr> <tr><td><code>pfs_check</code></td><td>registry and document quality gates</td></tr> <tr><td><code>pfs_next</code></td><td>step + expectations + commitments + reviews in one call</td></tr> <tr><td><code>pfs_data_profile</code> / <code>_cohort</code> / <code>_funnel</code> / <code>_stats</code></td><td>table profile, cohorts, funnels, statistics from csv/xlsx</td></tr> <tr><td><code>pfs_calc</code> / <code>pfs_export</code></td><td>Excel workbooks and the REPORT/six-pager assembly</td></tr> <tr><td><code>pfs_decision_add</code> / <code>pfs_decision_due</code></td><td>record a decision; due reviews and commitments</td></tr> </table>
     </div>
 
-    <div class="faq rv" id="h-skills"><h3 lang="en">Skills (100): structure and three ways to invoke</h3>
+    <div class="faq rv" id="h-skills"><h3 lang="en">Skills (102): structure and three ways to invoke</h3>
       
       <p lang="en"><b>Structure:</b> base per-step skills (13) · product-skills, method procedures (27) · a personal library of ~57 (design, marketing, science, documents &amp; media, meta) · integrations. Each folder <code>.claude/skills/&lt;name&gt;/SKILL.md</code> holds instructions + scripts + references.</p>
       
       <p lang="en"><b>Invocation:</b> 1) automatic — description triggers; 2) explicit — "use skill <code>&lt;name&gt;</code>: <code>&lt;task&gt;</code>"; 3) per step — <code>pfs step</code> prints mandatory cards. Priority rule: project methodology (KB maps) outranks generic skills. Integration examples: premortem (failure pre-mortem before approval), sdd (development discipline), deck (six-pager presentation), deep-research (literature review via Feynman). Full registry: docs/SKILLS.md.</p></div>
 
-    <div class="faq rv" id="h-subagents"><h3 lang="en">Subagents (8)</h3>
+    <div class="faq rv" id="h-subagents"><h3 lang="en">Subagents (10)</h3>
       
-      <p lang="en">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review).</p></div>
+      <p lang="en">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the memo slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p></div>
 
     <div class="faq rv" id="h-hooks"><h3 lang="en">Hooks (6): events and actions</h3>
       
@@ -560,7 +560,7 @@ $ pfs new "Why is retention dropping" "the request verbatim"</pre>
 
     <div class="faq rv" id="h-env-claude"><h3 lang="en">Environment: Claude Code — the full experience</h3>
       
-      <p lang="en">Open the repo folder in Claude Code — everything auto-loads: 100 skills, 8 subagents, 6 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p></div>
+      <p lang="en">Open the repo folder in Claude Code — everything auto-loads: 102 skills, 10 subagents, 6 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p></div>
 
     <div class="faq rv" id="h-env-others"><h3 lang="en">Environments: Cursor, Codex, OpenCode, Windsurf, Copilot</h3>
       
