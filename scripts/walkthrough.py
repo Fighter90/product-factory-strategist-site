@@ -257,7 +257,7 @@ def walkthrough_html(lang: str) -> str:
         p = f'<span class="wk-pause">{pause}</span>' if pause else ""
         hum = " human" if pause else ""
         items.append(f'<li class="wk-step rx-r{hum}"><div class="wk-n"><span>{i:02d}</span></div>'
-                     f'<div class="wk-card"><div class="wk-top"><h3>{name}</h3><code>pfs step {key}</code>{p}</div>'
+                     f'<div class="wk-card"><div class="wk-top"><h3>{name}</h3><code>{"pfs finish" if key == "finish" else "pfs step " + key}</code>{p}</div>'
                      f'<p>{text}</p>{extra}{link}</div></li>')
     return (f'{MARK[0]}\n<section id="work" class="rx wk" aria-labelledby="wk-h">\n'
             f'<div class="rx-bg" aria-hidden="true"><span class="o1" data-par="-0.10"></span><span class="o2" data-par="0.07"></span><span class="grid"></span></div>\n'
