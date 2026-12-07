@@ -26,6 +26,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as bs  # filter_lang, LANGSWITCH, I18N_DIR, SITE_SRC, PAGE_DICT, BuildError
+import cases  # раздел «Прогоны агента» (лендинг и демо)
 
 PROJ = "связь-для-близких-и-собственных-устройств"
 GH = "https://github.com/Fighter90/product-factory-strategist-agent"
@@ -1486,13 +1487,17 @@ def landing_video_fixes() -> list:
     ]
 
 
-def apply_fixes(fixes: list, base: str, superseded_by: list | None = None) -> None:
+def apply_fixes(fixes: list, base: str, superseded_by: list | None = None, skip_marker: str | None = None) -> None:
     """superseded_by — пары, которые позже заменяют результат этих (меморандум → Gate 1):
-    если найден итог последующей пары, этот шаг уже пройден."""
+    если найден итог последующей пары, этот шаг уже пройден. skip_marker — метка блока, который
+    целиком заменил результат этих пар (раздел «Прогоны агента», scripts/cases.py)."""
     later = [n for _, _, n in (superseded_by or [])]
     for path, old, new in fixes:
         p = ROOT / path
         text = p.read_text(encoding="utf-8")
+        if skip_marker and skip_marker in text:
+            print(f"{path}: заменено блоком {skip_marker}, пропуск ({base})")
+            continue
         if new in text or any(n in text for n in later):  # уже применено (в т. ч. поверх — более поздней парой)
             print(f"{path}: уже применено, пропуск")
             continue
@@ -1589,10 +1594,15 @@ def main() -> int:
     apply_fixes(index_fixes(), "index")
     apply_fixes(landing_memo_fixes(), "landing-memo", superseded_by=landing_gate_fixes())
     apply_fixes(landing_gate_fixes(), "landing-gate")
-    apply_fixes(landing_reports_fixes(), "landing-reports", superseded_by=landing_tutors_fixes())
-    apply_fixes(landing_youtube_fixes(), "landing-youtube")
-    apply_fixes(landing_video_fixes(), "landing-video", superseded_by=landing_youtube_fixes())
-    apply_fixes(landing_tutors_fixes(), "landing-tutors")
+    cm = cases.MARK_HTML[0]
+    apply_fixes(landing_reports_fixes(), "landing-reports", superseded_by=landing_tutors_fixes(), skip_marker=cm)
+    apply_fixes(landing_youtube_fixes(), "landing-youtube", skip_marker=cm)
+    apply_fixes(landing_video_fixes(), "landing-video", superseded_by=landing_youtube_fixes(), skip_marker=cm)
+    apply_fixes(landing_tutors_fixes(), "landing-tutors", skip_marker=cm)
+    # «Прогоны агента»: раздел #reports лендинга и верх demo.html пересобираются целиком (идемпотентно)
+    cases.apply_landing(ROOT / "site/index.html", "ru")
+    cases.apply_landing(ROOT / "site/en/index.html", "en")
+    cases.apply_demo_template(ROOT / "site_src/demo.html")
     out = ROOT / "site"
     written = build_pages(out)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
