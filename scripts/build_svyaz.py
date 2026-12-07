@@ -1436,7 +1436,7 @@ def landing_tutors_fixes() -> list:
     return [("site/index.html",) + card("ru"), ("site/en/index.html",) + card("en")]
 
 
-YOUTUBE = {"ru": "j1-geBk93I0", "en": "hSKOalYlPNY"}
+YOUTUBE = {"ru": "zHs_QFyU0k4", "en": "hSKOalYlPNY"}
 
 
 def _video_section(lang: str, youtube: bool) -> str:
