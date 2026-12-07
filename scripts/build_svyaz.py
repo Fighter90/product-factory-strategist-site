@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as bs  # filter_lang, LANGSWITCH, I18N_DIR, SITE_SRC, PAGE_DICT, BuildError
 import cases  # раздел «Прогоны агента» (лендинг и демо)
+import walkthrough  # пошаговый разбор демо-прогона v1.5.1 (демо и блок «Демо» лендинга)
 
 PROJ = "связь-для-близких-и-собственных-устройств"
 GH = "https://github.com/Fighter90/product-factory-strategist-agent"
@@ -1591,7 +1592,7 @@ def main() -> int:
     apply_fixes(demo_template_fixes(), "demo")
     apply_fixes(materials_template_fixes(), "materials")
     apply_fixes(help_template_fixes(), "help")
-    apply_fixes(index_fixes(), "index")
+    apply_fixes(index_fixes(), "index", skip_marker=walkthrough.MARK_LAND[0])
     apply_fixes(landing_memo_fixes(), "landing-memo", superseded_by=landing_gate_fixes())
     apply_fixes(landing_gate_fixes(), "landing-gate")
     cm = cases.MARK_HTML[0]
@@ -1603,8 +1604,18 @@ def main() -> int:
     cases.apply_landing(ROOT / "site/index.html", "ru")
     cases.apply_landing(ROOT / "site/en/index.html", "en")
     cases.apply_demo_template(ROOT / "site_src/demo.html")
+    walkthrough.apply_landing_teaser(ROOT / "site/index.html", "ru")
+    walkthrough.apply_landing_teaser(ROOT / "site/en/index.html", "en")
+    walkthrough.apply_landing_proof(ROOT / "site/index.html", "ru")
+    walkthrough.apply_landing_proof(ROOT / "site/en/index.html", "en")
     out = ROOT / "site"
     written = build_pages(out)
+    walkthrough.apply_demo_built(out / "demo.html", "ru")
+    walkthrough.apply_demo_built(out / "en/demo.html", "en")
+    walkthrough.apply_materials_built(out / "materials.html", "ru", cases)
+    walkthrough.apply_materials_built(out / "en/materials.html", "en", cases)
+    walkthrough.apply_help_built(out / "help.html", "ru")
+    walkthrough.apply_help_built(out / "en/help.html", "en")
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
     return 0
 

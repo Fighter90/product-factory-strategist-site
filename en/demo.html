@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Demo walkthrough: Connection for Loved Ones — from a director&#x27;s brief to a six-pager</title>
-<meta name="description" content="An end-to-end 12-step run of the AI agent on a client brief, Connection for Loved ones and personal devices (a mobile operator): 26 claims with sources, 5 options and a red team — 20 hits, decision D001 &quot;Warn before the outage&quot; — a 600-group pilot with a −3 pp threshold.">
+<title>Demo walkthrough: Trial-to-paid decline in invoicing SaaS — a real agent run</title>
+<meta name="description" content="A step-by-step walkthrough of a real run of agent version 1.5.1: 16 sources, 54 claims, 6 options, a decision and a Gate 1 six-pager in English.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Demo walkthrough: Connection for Loved Ones — from a director&#x27;s brief to a six-pager">
-<meta property="og:description" content="An end-to-end 12-step run of the AI agent on a client brief, Connection for Loved ones and personal devices (a mobile operator): 26 claims with sources, 5 options and a red team — 20 hits, decision D001 &quot;Warn before the outage&quot; — a 600-group pilot with a −3 pp threshold.">
+<meta property="og:title" content="Demo walkthrough: Trial-to-paid decline in invoicing SaaS — a real agent run">
+<meta property="og:description" content="A step-by-step walkthrough of a real run of agent version 1.5.1: 16 sources, 54 claims, 6 options, a decision and a Gate 1 six-pager in English.">
 <meta property="og:url" content="https://strategyproduct.ru/en/demo.html">
 <link rel="canonical" href="https://strategyproduct.ru/en/demo.html">
 <link rel="alternate" hreflang="ru" href="https://strategyproduct.ru/demo.html">
@@ -257,6 +257,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 .rx-bg .o3{width:min(460px,70vw);height:min(460px,70vw);left:30%;bottom:-180px;background:radial-gradient(circle,rgba(238,138,60,.12),transparent 65%)}
 .rx-bg .grid{inset:0;border-radius:0;filter:none;background-image:radial-gradient(rgba(214,210,204,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .rx .rx-head{margin-bottom:56px}
+.rx .rx-h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:500;color:#F1EEE9;margin:0}
 .rx .rx-head code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:#F1EEE9;background:rgba(238,138,60,.12);border:1px solid rgba(238,138,60,.28);padding:1px 7px;border-radius:7px}
 .rx-list{display:flex;flex-direction:column;gap:28px}
 .rx-case{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;padding:38px;border:1px solid rgba(214,210,204,.16);border-radius:26px;background:linear-gradient(160deg,rgba(26,21,17,.92),rgba(18,16,14,.88));box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
@@ -348,6 +349,56 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 }
 .pbody .rx{padding:96px 0 70px;border-top:0}.pbody .rx .head{display:flex;flex-direction:column;gap:14px;max-width:820px}.pbody .rx .head p{color:var(--muted);margin:0}.pbody .rx h2{padding-bottom:0;margin:0}.pbody .rx h2::after{display:none}.pbody .rx .label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.rx-div{position:relative;z-index:2;padding:40px 0 0;border-top:1px solid rgba(214,210,204,.12)}.rx-div .wrap{display:flex;flex-direction:column;gap:10px}.rx-div h2{margin:0;padding:0}.rx-div h2::after{display:none}.rx-div .label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /*cases:end*/
+/*walk:start*/
+/* demo walkthrough: timeline with a scroll-filled line */
+.wk .wk-list{list-style:none;margin:0;padding:0 0 0 0;position:relative;display:flex;flex-direction:column;gap:18px}
+.wk-line{position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:rgba(214,210,204,.12);border-radius:2px}
+.wk-line i{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:linear-gradient(180deg,#EE8A3C,#E8B34B);border-radius:2px;box-shadow:0 0 14px rgba(238,138,60,.6)}
+.wk-step{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.wk-n{position:sticky;top:110px;display:flex;justify-content:center}
+.wk-n span{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#151311;border:1px solid rgba(214,210,204,.18);color:#F1EEE9;font-weight:500;font-variant-numeric:tabular-nums;transition:background .4s,border-color .4s,color .4s,box-shadow .4s}
+.wk-step.in .wk-n span{border-color:rgba(238,138,60,.7);box-shadow:0 0 0 6px rgba(238,138,60,.10)}
+.wk-step.human .wk-n span{background:#EE8A3C;color:#1A0E05;border-color:transparent}
+.wk-card{padding:24px 26px;border:1px solid rgba(214,210,204,.14);border-radius:20px;background:linear-gradient(160deg,rgba(26,21,17,.92),rgba(18,16,14,.88));display:flex;flex-direction:column;gap:12px;min-width:0}
+.wk-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wk-top h3{margin:0;font-size:21px;font-weight:500;color:#F1EEE9}
+.wk-top code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#8C877F;border:1px solid rgba(214,210,204,.14);border-radius:7px;padding:2px 7px}
+.wk-pause{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#1A0E05;background:#EE8A3C;border-radius:999px;padding:4px 10px}
+.wk-card>p{margin:0;color:#D6D2CC;font-size:15.5px;line-height:1.6}
+.rx .wk-file{align-self:flex-start;font-size:13px;color:#8C877F;text-decoration:none;border-bottom:1px dashed rgba(238,138,60,.5)}
+.rx .wk-file:hover{color:#EE8A3C;text-decoration:none}
+.wk-viz{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid rgba(214,210,204,.10);border-radius:14px;background:rgba(11,10,9,.45)}
+.wk-viz small{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8C877F}
+.wk-viz p{margin:0;font-size:13px;color:#8C877F}
+.wk-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px}
+.wk-bar i{display:block;width:var(--w);height:100%}
+.wk-leg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#D6D2CC}
+.wk-leg li{display:flex;align-items:center;gap:6px}.wk-leg li i{width:9px;height:9px;border-radius:3px}.wk-leg b{color:#F1EEE9;font-weight:500}
+.wk-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wk-o{display:grid;grid-template-columns:24px minmax(0,1.3fr) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:13.5px;color:#8C877F}
+.wk-o .k{font-weight:600;color:#D6D2CC}.wk-o .n{min-width:0}
+.wk-o .t{height:10px;border-radius:6px;background:rgba(214,210,204,.08);overflow:hidden}
+.wk-o .t i{display:block;height:100%;width:var(--w);border-radius:6px;background:rgba(214,210,204,.35)}
+.wk-o b{text-align:right;color:#D6D2CC;font-weight:500;font-variant-numeric:tabular-nums}
+.wk-o.pick .n,.wk-o.pick b{color:#F1EEE9}.wk-o.pick .k{color:#EE8A3C}
+.wk-o.pick .t i{background:linear-gradient(90deg,#EE8A3C,#E8B34B);box-shadow:0 0 12px rgba(238,138,60,.5)}
+.wk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wk-chips span{font-size:12.5px;padding:4px 10px;border:1px solid rgba(214,210,204,.14);border-radius:999px;color:#D6D2CC;background:rgba(11,10,9,.4)}
+.wk-com{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wk-com li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;font-size:14px;color:#D6D2CC}
+.wk-com b{grid-row:span 2;color:#EE8A3C;font-weight:600}.wk-com em{font-style:normal;font-size:12.5px;color:#8C877F}
+.rx.js .wk-step .wk-bar i,.rx.js .wk-step .wk-o .t i{transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .25s}
+.rx.js .wk-step.in .wk-bar i,.rx.js .wk-step.in .wk-o .t i{transform:none}
+@media (max-width:640px){
+  .wk-step{grid-template-columns:40px minmax(0,1fr);gap:12px}
+  .wk-n span{width:40px;height:40px;font-size:14px}
+  .wk-line{left:19px}
+  .wk-card{padding:18px}
+  .wk-o{grid-template-columns:20px minmax(0,1fr) 40px;row-gap:4px}
+  .wk-o .t{grid-column:2/4;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.rx.js .wk-step .wk-bar i,.rx.js .wk-step .wk-o .t i{transform:none!important;transition:none!important}}
+/*walk:end*/
 </style>
 </head>
 <body>
@@ -382,7 +433,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
   <div class="wrap rx-wrap">
     <div class="head rx-head rx-r">
       <div class="label">Agent runs</div>
-      <h2 id="rep-h">Three real runs — <span class="acc">documents as they came out</span></h2>
+      <h1 id="rep-h" class="rx-h1">Three real runs — <span class="acc">documents as they came out</span></h1>
       <p>No mock-ups and no manual layout: every file below was built by the agent in Claude Code on an ordinary laptop with <code>pfs finish</code>. Two fresh runs of version 1.5.1, in Russian and in English, and the run from the video overview. Open the PDF, Word, Excel and the full report with its evidence register.</p>
     </div>
     <div class="rx-list">
@@ -450,284 +501,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 </div>
 </article>
     </div>
-    <p class="rx-arch rx-r">Archive: earlier versions of the format — <a href="../assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">kids' coding school, Gate 1</a> · <a href="../assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">Connection for Loved Ones, Gate 1</a> · <a href="#work">the step-by-step walkthrough</a></p>
   </div>
 </section>
-<div class="rx-div"><div class="wrap"><span class="label" lang="en">Step-by-step walkthrough of one run</span><h2 lang="en">Connection for Loved Ones: <span class="acc">all 12 steps</span></h2></div></div>
-<!--cases:end-->
-
-<div class="hero"><div class="wrap">
-  
-  <h1 lang="en">Demo walkthrough: <span class="grad">Connection for Loved Ones</span> — from a director's brief to a six-pager</h1>
-  
-  <p class="sub" lang="en">An end-to-end run on a client brief — services of a fictional mobile operator for family groups and owners of several numbers. Below: the task itself, 12 steps, the evidence base, 5 options with a red team, and the decision with a pilot.</p>
-  <div class="chips">
-    <span class="chip"><b>12</b><span lang="en"> process steps</span></span>
-    <span class="chip"><b>4</b><span lang="en"> sources S001–S004</span></span>
-    <span class="chip"><b>26</b><span lang="en"> claims C001–C027</span></span>
-    <span class="chip"><b>5</b><span lang="en"> options + red team</span></span>
-    <span class="chip"><b>20</b><span lang="en"> red-team hits</span></span>
-    <span class="chip"><b>4</b><span lang="en"> Excel workbooks</span></span>
-    <span class="chip"><b>RU + EN</b><span lang="en"> six-pager × 2 formats</span></span>
-    <span class="chip"><b>98/100</b> review · check --strict: 0</span>
-  </div>
-  <div class="split">
-    <div class="cv-card">
-      
-      <h3 lang="en">The product in this demo</h3>
-      <div class="cv-head">
-        <svg class="cv-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><g fill="none" stroke="url(#cvGrad)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 6h15l8 8v22a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Z"/><path d="M28 6v8h8" opacity=".65"/><path d="M15 23h14" opacity=".7"/><path d="M15 29h14" opacity=".5"/><path d="M15 35h8" opacity=".35"/></g></svg>
-        <div><div class="cv-name">Connection<em> for Loved Ones</em></div><div class="cv-tag">a training brief: mobile carrier services</div></div>
-      </div>
-      
-      <p lang="en">A teaching brief from a client: a fictional mobile operator; some customers help loved ones stay connected, others run several numbers of their own. The planned-year goal is gross profit ≥ 285M ₽; the gap to the "no change" forecast is 6M ₽ = 12,000 extra paid months × ₽500.</p>
-      
-      <p lang="en">A complete run: 12 steps, 3 mandatory human pauses. The registry: 26 claims — 10 facts, 8 assumptions, 4 hypotheses, 4 inferences; 4 sources (the brief, 2 AI respondents — hypotheses only, a wireframe); calculations are reproducible: economics.py and 4 formula-based Excel workbooks.</p>
-      <p><a href="https://github.com/Fighter90/product-factory-strategist-agent/tree/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2" target="_blank" rel="noopener">projects/связь-для-близких-и-собственных-устройств</a> · <a href="https://github.com/Fighter90/product-factory-strategist-agent" target="_blank" rel="noopener">github.com/Fighter90/product-factory-strategist-agent</a></p>
-    </div>
-    <div class="agent-card">
-      
-      <h3 lang="en">The director's brief</h3>
-      
-      <p lang="en"><b>Brief to the agent (verbatim from project.json):</b> "Your team runs the services of a fictional mobile operator. Some customers help loved ones stay connected. Others manage several numbers of their own. Decide who to help first, what exactly to change, and why the operator should invest money in it. Prepare a plan for the coming year and set a benchmark for the end of year three…"</p>
-      
-      <p lang="en"><b>Comparison axis:</b> contribution to the planned-year gross profit (extra paid months × ₽500) and active groups (goal: 8,000).</p>
-      
-      <p lang="en"><b>Constraints:</b> all numbers are teaching numbers set by the brief; two decisions for the lead — end of Q1 (run the pilot?) and end of Q2 (expand?); participant consents are granular: balance / payments / pay on my behalf.</p>
-    </div>
-  </div>
-</div></div>
-
-<section id="work"><div class="wrap">
-  
-  <h2 class="rv" lang="en">How the agent worked: 12 steps, 3 human pauses</h2>
-  
-  <p class="lead rv d1" lang="en">The agent drove the work on its own, stopping only where a human decides: confirming the brief (step 1), choosing an option (step 7), approving the decision (step 11). Progress in one line, state kept in project files.</p>
-  <div class="tl-wrap rv d2"><div class="steps12-wrap"><div lang="en"><ol class="steps12"><li><span class="n">1</span>Brief</li><li><span class="n">2</span>Sources</li><li><span class="n">3</span>Research</li><li><span class="n">4</span>Segments</li><li><span class="n">5</span>Situation</li><li><span class="n">6</span>Options & red team</li><li><span class="n">7</span>Choice</li><li><span class="n">8</span>Strategies</li><li><span class="n">9</span>Validation plan</li><li><span class="n">10</span>Quality review</li><li><span class="n">11</span>Decision</li><li><span class="n">12</span>Monitoring</li></ol></div></div></div>
-  <div class="tl-grid rv d3">
-    <div class="tl-cell"><b>1–4 · Discover</b><span lang="en">the client brief, 4 sources (the brief, AI respondents — hypotheses, a wireframe), 26 claims, teaching numbers from the task</span></div>
-    <div class="tl-cell"><b>5–7 · Define</b><span lang="en">the situation with gaps, 5 options A–E, red team: 15 objections + 5 hidden assumptions — thresholds written before data</span></div>
-    <div class="tl-cell"><b>8–10 · Develop</b><span lang="en">product + communication strategies, a validation plan, a 98/100 review (check --strict: 0 errors), a RU+EN six-pager + 4 Excel workbooks</span></div>
-    <div class="tl-cell human"><b>11–12 · Deliver</b><span lang="en">decision D001 "Warn before the outage" with grounds and a review date, commitment monitoring open</span></div>
-  </div>
-</div></section>
-
-<section id="market"><div class="wrap">
-  
-  <h2 class="rv" lang="en">What is known: the brief's numbers with sources</h2>
-  
-  <p class="lead rv d1" lang="en">Every number carries a type, an A–D strength and source S001 (the client brief). The chain S001 → C### → decision D001 is checkable with pfs impact.</p>
-  <div class="facts">
-    <div class="fact rv"><b lang="en">285M ₽</b><span lang="en">the planned-year gross profit goal; the "no change" forecast is 279M ₽; the gap is 6M ₽</span><i>S001 · <span lang="en">brief</span> → C002</i></div>
-    <div class="fact rv d1"><b lang="en">12,000 mo</b><span lang="en">extra paid months × ₽500 close the 6M ₽ gap — the decision boundary set by the brief</span><i><span lang="en">S001 · the client brief → C003</span></i></div>
-    <div class="fact rv d2"><b lang="en">12% → 9%</b><span lang="en">the target drop in exhaustion-driven restrictions (−3 pp = a quarter) — the effect hypothesis the pilot tests</span><i>S001 · brief → C013 (hypothesis)</i></div>
-    <div class="fact rv d3"><b><span lang="en">100K</span></b><span lang="en">households available to the operator out of 300K needing connection help; owners of several numbers — 40K out of 180K</span><i>S001 · <span lang="en">brief</span> → C004</i></div>
-    <div class="fact rv"><b><span lang="en">+₽6.75M</span></b><span lang="en">the target scenario: 5,500 numbers × 3 mo × ₽500 − 1.5M direct costs → 285.8M ₽ — the goal met with margin</span><i>S001 · economics.py → C021</i></div>
-    <div class="fact rv d1"><b lang="en">8,000</b><span lang="en">active groups — the yearly goal; now 5,000 of 8,000 connected (62.5%): two thirds of groups must act</span><i>S001 · <span lang="en">brief</span> → C002/C008</i></div>
-  </div>
-  
-  <div class="note rv" lang="en">The market is a teaching one — every number is set by the brief [S001]. The frequencies of outage causes are an assumption [C011] checked against pilot data. AI respondents produced hypotheses only [C019,C020] — synthetic data is not proof.</div>
-</div></section>
-
-<section id="options"><div class="wrap">
-  
-  <h2 class="rv" lang="en">Options and red team: 5 paths, 20 hits</h2>
-  
-  <p class="lead rv d1" lang="en">The red team is a separate subagent: 15 objections + 5 hidden assumptions on the chosen option. Verdict: "needs rework before the pilot"; the hits are built into thresholds [C021–C026].</p>
-  <table class="rv d2">
-    <tr><th lang="en">Option</th><th lang="en">The idea</th><th lang="en">Planned-year profit contribution</th><th lang="en">Main red-team hit</th></tr>
-    <tr>
-      <td lang="en"><b>A</b> · keep as is</td>
-      <td lang="en">current service: groups and number switching already work, no warnings</td>
-      <td>0 → 279 млн ₽</td>
-      <td lang="en">yearly goals missed on all five lines: −6M ₽ to plan, 5,000 active out of 8,000</td>
-    </tr>
-    <tr>
-      <td lang="en"><b>B</b> · "Warn before the outage" <span style="color:var(--accent)">← chosen</span></td>
-      <td lang="en">a message to the organizer: a participant's low balance (~20% for 3 days) and an upcoming payment (a reminder to the payer; granular consents)</td>
-      <td lang="en"><b>+6.75M ₽</b> net → 285.8M (base case: 5,500 numbers × 3 mo × ₽500 − 1.5M); downside +1.5M → 280.5M</td>
-      <td lang="en">payment incrementality is unproven — shifts >30% in a 90-day window nullify the effect [C021]; consent conversion unknown [C019]</td>
-    </tr>
-    <tr>
-      <td lang="en"><b>C</b> · "Family dashboard"</td>
-      <td lang="en">a family balance card + one-click data sharing</td>
-      <td lang="en">direct contribution not estimable: the pain is awareness, not UX [C005]</td>
-      <td lang="en">≥4–5 person-months — over the Q2 budget [C010]; the organizer learns of outages from loved ones anyway [C005]</td>
-    </tr>
-    <tr>
-      <td lang="en"><b>D</b> · "Never think about the router"</td>
-      <td lang="en">warnings for device numbers — device owners served first</td>
-      <td lang="en">contribution below B: a 40K base vs 100K [C004]</td>
-      <td lang="en">device-state integration needs vendor data [C006]; autopay already covers most cases [C020]</td>
-    </tr>
-    <tr>
-      <td lang="en"><b>E</b> · shut the track down</td>
-      <td lang="en">do not fund the "loved ones" services in the planned year; revise goals with management</td>
-      <td>0 → 279 млн ₽</td>
-      <td lang="en">0 → 279M: goals missed knowingly; the 6M gap is reachable per the brief's formula [C003] — quitting without a pilot is premature</td>
-    </tr>
-  </table>
-</div></section>
-
-<section id="verdict"><div class="wrap">
-  
-  <h2 class="rv" lang="en">The agent's verdict: option B and its defense</h2>
-  
-  <p class="lead rv d1" lang="en">The recommendation is not "the best option overall" but the best under the brief's constraints: existing data and mechanics [C005,C006], a 3 person-month budget [C010], a measurable fallback threshold. D moves to Q3–Q4; C is a candidate for B's second iteration.</p>
-  <div class="trio">
-    <div class="agent-card rv">
-      
-      <h3 lang="en">Option B — chosen</h3>
-      
-      <p lang="en"><b>"Warn before the outage":</b> a timely message to the organizer — "participant N has ~20% balance left for 3 days" and "number M will be charged X on the 5th — send the payer a reminder". The data already exists at the operator [C005,C006]; only notifications + a consent UI are added [C009].</p>
-      
-      <p lang="en">The pilot starts by end of Q1: the lead decides by thresholds written before data; first effect estimates by end of Q2 [C013].</p>
-      
-      <p lang="en">Economics: base case +6.75M net → 285.8M ₽ (goal met with margin); downside +1.5M → 280.5M; "zero" and "minus" scenarios live in economics.py [C021].</p>
-    </div>
-    <div class="agent-card rv d1">
-      
-      <h3 lang="en">Red-team mitigations</h3>
-      
-      <p lang="en"><b>Incrementality</b> — computed from payment dates against control, a 90-day cannibalization window; shifts >30% nullify the effect [C021].</p>
-      
-      <p lang="en"><b>Granular consents</b> — 3 separate ones (balance / payments / pay for me); "confirm" removed from the copy; withdrawal >15% is a stop metric [C009,C022].</p>
-      
-      <p lang="en"><b>Cannibalization</b> — reactions logged separately (share GB / pay / nothing); contribution counts paid months only [C023].</p>
-      
-      <p lang="en"><b>Channel precision</b> — precision ≥80%, ≤2 alerts/week, a quiet mode for new numbers, autopay status checked on send [C026].</p>
-    </div>
-    <div class="agent-card rv d2">
-      
-      <h3 lang="en">Conscious rejections</h3>
-      
-      <p lang="en"><b>C — "Family dashboard":</b> ≥4–5 person-months — over budget; a candidate for B's second iteration if the pilot shows a need for whole-family context.</p>
-      
-      <p lang="en"><b>D — "Never think about the router":</b> moved to Q3–Q4 — device integration [C006], delays the family goal of 8,000 [C002].</p>
-      
-      <p lang="en"><b>E — shut the track down:</b> a consciouswaiving of the goal; legitimate only if management revises the goals.</p>
-      
-      <p lang="en"><b>A — keep as is:</b> the −6M ₽ gap and last year's shortfall [C001] will likely worsen.</p>
-    </div>
-  </div>
-  
-  
-  <div class="note rv" lang="en"><b>Grounds of D001:</b> <b>C013</b> — hypothesis: a pre-outage warning to the organizer cuts the share of numbers fully restricted due to exhaustion from 12% to 9% (−3 pp) — tested by the A/B pilot · <b>C016</b> — inference: the first customers are families — 100K available households vs 40K device owners; owners come in the second wave with the same warning mechanics · <b>C017</b> — inference: the first service is "warn before the outage": balance and payment data already exist at the operator, data-sharing mechanics exist — only notifications are added · <b>C003</b> — fact: ₽500 of gross profit per extra paid month; +₽6M requires 12,000 extra paid months · <b>C015</b> — inference: the +₽6M goal is reachable, e.g. 4,000 numbers × 3 months or 6,000 numbers × 2 months of extra retention · <b>C027</b> — inference: 600 groups — the intake per the brief's rate (~100/week × 6 weeks); sufficiency is checked by an MDE calculation before launch (power ≥80%, α=5%)</div>
-  
-  <div class="note rv" lang="en"><b>Beta metric:</b> Primary metric: extra paid months per group (ITT); client outcome: exhaustion-driven restrictions 12%→9% (−3 pp). Review triggers: Consent withdrawal &gt;15% [C022] ; repeat charges ≥1 [C026] ; forecast precision &lt;80% [C026] ; intake pace &lt;50 groups/week for 2 straight weeks [C012] ; payment shifts &gt;30% (incrementality) [C021]</div>
-
-  <div class="note rv" lang="en"><b>Decision D001 — "Warn before the outage" (option B):</b> an A/B pilot on 600 family groups (6 weeks of intake + 14 days of observation, ITT, cluster randomization by family). Planned-year expansion only if the effect is ≥−3 pp on exhaustion-driven restrictions [C013]. Owners of several numbers — the second wave, Q3–Q4 [C016]. Review: 2027-04-30.</div>
-</div></section>
-
-<section id="econ"><div class="wrap">
-  
-  <h2 class="rv" lang="en">Economics: from extra months to yearly profit</h2>
-  
-  <p class="lead rv d1" lang="en">The decision boundary is set by the brief: ₽500 of gross profit per extra paid month [C003]. 12,000 months close the 6M ₽ gap; the target scenario — 5,500 numbers × 3 mo = 16,500 mo × ₽500 − 1.5M costs = <b>+6.75M ₽</b>.</p>
-<div class="wf-wrap rv d2"><svg class="wf-svg" viewBox="0 0 860 300" role="img" aria-label="Economics scenarios: planned-year profit contribution">
-    <g font-size="12.5">
-      <line x1="30" y1="150" x2="830" y2="150" stroke="rgba(214,210,204,.25)" stroke-dasharray="4 4"/>
-      <g class="bar-g"><rect x="60"  y="20" width="110" height="130" rx="8" fill="#EE8A3C" opacity=".95"/><text x="115" y="14" text-anchor="middle" fill="#F1EEE9" font-weight="700">+6,75</text></g>
-      <g class="bar-g"><rect x="215" y="65" width="110" height="85"  rx="8" fill="#EE8A3C" opacity=".6"/><text x="270" y="59" text-anchor="middle" fill="#F1EEE9" font-weight="700">+4,5</text></g>
-      <g class="bar-g"><rect x="370" y="122" width="110" height="28" rx="8" fill="#EE8A3C" opacity=".35"/><text x="425" y="116" text-anchor="middle" fill="#F1EEE9" font-weight="700">+1,5</text></g>
-      <g class="bar-g"><rect x="525" y="150" width="110" height="28" rx="8" fill="#E8B34B" opacity=".7"/><text x="580" y="192" text-anchor="middle" fill="#E8B34B" font-weight="700">−1,5</text></g>
-      <g class="bar-g"><rect x="680" y="150" width="110" height="66" rx="8" fill="#f472b6" opacity=".8"/><text x="735" y="230" text-anchor="middle" fill="#f472b6" font-weight="700">−3,5</text></g>
-      <text x="115" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="en">base case</tspan></text>
-      <text x="270" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="en">conservative</tspan></text>
-      <text x="425" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="en">downside</tspan></text>
-      <text x="580" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="en">"zero"</tspan></text>
-      <text x="735" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="en">"minus" with churn</tspan></text>
-    </g>
-    <g font-size="12.5">
-      <rect x="30" y="268" width="180" height="24" rx="7" fill="rgba(238,138,60,.1)" stroke="rgba(238,138,60,.35)"/><text x="120" y="284" text-anchor="middle" fill="#EE8A3C"><tspan lang="en">target ≥ 285M ₽</tspan></text>
-      <rect x="226" y="268" width="200" height="24" rx="7" fill="rgba(238,138,60,.1)" stroke="rgba(238,138,60,.35)"/><text x="326" y="284" text-anchor="middle" fill="#EE8A3C"><tspan lang="en">scale-up threshold −3 pp</tspan></text>
-      <rect x="442" y="268" width="240" height="24" rx="7" fill="rgba(232,179,75,.1)" stroke="rgba(232,179,75,.35)"/><text x="562" y="284" text-anchor="middle" fill="#E8B34B"><tspan lang="en">12,000 mo × ₽500 = +6M</tspan></text>
-      <rect x="698" y="268" width="132" height="24" rx="7" fill="rgba(154,167,189,.08)" stroke="rgba(154,167,189,.3)"/><text x="764" y="284" text-anchor="middle" fill="#9aa7bd"><tspan lang="en">model [C021]</tspan></text>
-    </g>
-  </svg></div>
-  
-  <div class="note rv" lang="en">The scenarios are a pre-data model, reproducible via analysis/economics.py in the demo project. The pilot decides the actual contribution: paid months only, a 90-day cannibalization window [C021,C023].</div>
-</div></section>
-
-<section id="sixpager"><div class="wrap">
-  
-  <h2 class="rv" lang="en">Six-pager excerpts: RU and EN</h2>
-  
-  <p class="lead rv d1" lang="en">The committee report follows the growth-strategy reference format: FAQ-1…6, calculations next to decisions, Excel appendices. Below is the gist of each section.</p>
-  <div class="split2 rv d2">
-
-<div class="colcard" lang="en">
-      <h3>Six-pager — English</h3>
-      <div class="faq6">
-        <div class="f6"><b>FAQ-1</b><span><b>Current state:</b> the goal is ≥285M ₽ vs "no change" 279; the gap is 6M = 12,000 mo × ₽500 [C003]; the base is 6,500 groups, 4,000 active [C001] · <i>S001</i></span></div>
-        <div class="f6"><b>FAQ-2</b><span><b>Audience:</b> family organizers (100K available) and number owners (40K) [C004]; the barrier — "they learn of outages from a loved one's request" [C005,C006]</span></div>
-        <div class="f6"><b>FAQ-3</b><span><b>Initiatives:</b> 5 options A–E on one axis; the recommendation B "Warn before the outage": +6.75M → 285.8M ₽ [C003,C021]; D — the second wave Q3–Q4 [C016]</span></div>
-        <div class="f6"><b>FAQ-4</b><span><b>Tactics:</b> a low-balance warning (~20% for 3 days), a payer reminder, 3 granular consents [C009,C022]; precision ≥80%, ≤2 alerts/week [C026]</span></div>
-        <div class="f6"><b>FAQ-5</b><span><b>Plan:</b> Q1 — start the 600-group pilot (decision by thresholds), Q2 — expand/change/observe; the year-3 benchmark ≥25% of the base [C004]</span></div>
-        <div class="f6"><b>FAQ-6</b><span><b>KPIs:</b> business — gross profit ≥285M ₽, extra months ≥15,000 [C003]; product — restrictions 12%→9% [C013], 8,000 active groups [C002]</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="pbtn-row rv d3">
-<a href="https://raw.githubusercontent.com/Fighter90/product-factory-strategist-agent/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER.docx" target="_blank" rel="noopener" class="pbtn">SIX_PAGER.docx</a>
-    <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER_EN.docx" target="_blank" rel="noopener" class="pbtn ghost2">SIX_PAGER_EN.docx</a>
-    <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER.md" target="_blank" rel="noopener" class="pbtn ghost2"><span lang="en">SIX_PAGER.md — the generator's draft</span></a>
-    <a href="materials.html?v=10" class="pbtn ghost2"><span lang="en">all formats and materials →</span></a>
-  </div>
-</div></section>
-
-<section id="validation"><div class="wrap">
-  
-  <h2 class="rv" lang="en">Validation plan: thresholds and counter-metrics</h2>
-  
-  <p class="lead rv d1" lang="en">An A/B pilot on 600 family groups: 6 weeks of intake (≥100 newly eligible groups/week [C012]) + up to 14 days of observation. ITT: everyone included counts. Randomization by family — participants share the data plan.</p>
-  <div class="trio">
-    <div class="agent-card rv">
-      
-      <h3 lang="en">Expand</h3>
-      <p><b>effect ≥ −3 pp · false alerts <20% · double charges = 0</b></p>
-      
-      <p lang="en">→ expand the planned year: the 285M ₽ goal stands, device owners come in Q3–Q4.</p>
-    </div>
-    <div class="agent-card rv d1">
-      
-      <h3 lang="en">Extend observation</h3>
-      <p><b><b lang="en">the effect lands in −1…−3 pp</b></b></p>
-      
-      <p lang="en">→ extend intake (pace <50/week for 2 straight weeks — narrow the question), the decision is postponed, a review date is fixed.</p>
-    </div>
-    <div class="agent-card rv d2">
-      
-      <h3 lang="en">Stop</h3>
-      <p><b lang="en">effect ≈0 · false alerts >20% · repeat charges ≥1</b></p>
-      
-      <p lang="en">→ the service is not expanded; a review with the billing system's owner [S001].</p>
-    </div>
-  </div>
-  <div class="mgrid" style="margin-top:18px">
-    <div class="fact rv"><b lang="en">600 groups</b><span lang="en">A/B pilot: 6 weeks of intake + 14 days of observation, ITT</span></div>
-    <div class="fact rv d1"><b>−3 п.п.</b><span lang="en">expansion threshold: exhaustion-driven restrictions 12% → 9% [C013]</span></div>
-    <div class="fact rv d2"><b>≥70%</b><span lang="en">the consent rate of enrolled groups — the scaling condition [C024]</span></div>
-    <div class="fact rv d3"><b>2027-04-30</b><span lang="en">decision approved 2026-11-19 · D001 review</span></div>
-  </div>
-  
-  <div class="note rv" lang="en">Counter-metrics: opt-outs >10% in 4 weeks; false alerts >20% of triggers — stop expansion; repeat charges ≥1 — stop disputed operations; consent rate <50% in the first 4 weeks — rework the invitation; support load rising — rework the copy [C019,C022,C024].</div>
-</div></section>
-
-<section id="artifacts"><div class="wrap">
-  
-  <h2 class="rv" lang="en">Artifacts of the run</h2>
-  
-  <p class="lead rv d1" lang="en">Everything lives in the open repository: <code lang="en">projects/связь-для-близких-и-собственных-устройств/outputs/</code>. The key document is <b>BRIEF_RESPONSE.md</b> — the answer to the brief as a single five-part document, as the client requires; DEMO_README.md reads the package in 60 seconds.</p>
-  <div class="cta rv">
-    <a class="btn primary" href="materials.html?v=10"><span lang="en">Demo materials: six-pager, Excel, sources →</span></a>
-<a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/BRIEF_RESPONSE.md" target="_blank" rel="noopener">BRIEF_RESPONSE.md</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER.docx" target="_blank" rel="noopener">SIX_PAGER.docx</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER_EN.docx" target="_blank" rel="noopener">SIX_PAGER_EN.docx</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/03_options.md" target="_blank" rel="noopener">03_options.md</a>
-  </div>
-</div></section>
+<!--walk:start-->
+<section id="work" class="rx wk" aria-labelledby="wk-h">
+<div class="rx-bg" aria-hidden="true"><span class="o1" data-par="-0.10"></span><span class="o2" data-par="0.07"></span><span class="grid"></span></div>
+<div class="wrap rx-wrap">
+<div class="head rx-head rx-r"><div class="label">Step-by-step walkthrough</div><h2 id="wk-h">Trial-to-paid decline in invoicing SaaS: <span class="acc">all 12 steps</span></h2><p>Run on 7 December 2026, version 1.5.1, Claude Code on an ordinary laptop, about 19 minutes, entirely in English. The brief, choice and decision pauses ran in autopilot mode: the agent accepted its own recommended option and logged it. Every step links to its file.</p></div>
+<ol class="wk-list"><span class="wk-line" aria-hidden="true"><i></i></span><li class="wk-step rx-r human"><div class="wk-n"><span>01</span></div><div class="wk-card"><div class="wk-top"><h3>Brief</h3><code>pfs step intake</code><span class="wk-pause">Pause: a person confirms the brief</span></div><p>A vague request became a testable question: has trial-to-paid fallen because of who signs up (mix), what they experience in the trial (activation) or how the price compares (value), and what should change in product, pricing and messaging.</p><a class="wk-file" href="../assets/docs/invoicing/steps/00_brief.md" target="_blank" rel="noopener">Step file: 00_brief.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>02</span></div><div class="wk-card"><div class="wk-top"><h3>Sources</h3><code>pfs step sources</code></div><p>16 open sources: trial conversion benchmarks, competitor price pages and price-change notes, European e-invoicing mandates, agency invoicing guides and reverse-trial case studies. Each got a card, a date and a SHA-256 hash.</p><div class="wk-chips"><span>firstpagesage.com</span><span>userpilot.com</span><span>chartmogul.com</span><span>freshbooks.com ×2</span><span>nerdwallet.com ×2</span><span>xero.com</span><span>fiskaly.com ×2</span><span>toolradar.com</span><span>productive.io</span><span>cxl.com</span><span>elenaverna.com</span><span>lennysnewsletter.com</span><span>lilachbullock.com</span></div></div></li><li class="wk-step rx-r"><div class="wk-n"><span>03</span></div><div class="wk-card"><div class="wk-top"><h3>Research</h3><code>pfs step research</code></div><p>A plan built from the questions that could change the decision. 54 claims with a kind and an evidence grade; guesses are never stored as facts.</p><div class="wk-viz"><small>Claim register</small><div class="wk-bar"><i style="--w:33.33%;background:#5FBF77" title="facts: 18"></i><i style="--w:22.22%;background:#8C877F" title="assumptions: 12"></i><i style="--w:20.37%;background:#C98BE0" title="forecasts: 11"></i><i style="--w:14.81%;background:#EE8A3C" title="inferences: 8"></i><i style="--w:9.26%;background:#E8B34B" title="hypotheses: 5"></i></div><ul class="wk-leg"><li><i style="background:#5FBF77"></i>facts <b>18</b></li><li><i style="background:#8C877F"></i>assumptions <b>12</b></li><li><i style="background:#C98BE0"></i>forecasts <b>11</b></li><li><i style="background:#EE8A3C"></i>inferences <b>8</b></li><li><i style="background:#E8B34B"></i>hypotheses <b>5</b></li></ul><p>54 records; 9 were superseded by better wording during the run, and the history is kept.</p></div><a class="wk-file" href="../assets/docs/invoicing/steps/01_research_plan.md" target="_blank" rel="noopener">Step file: 01_research_plan.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>04</span></div><div class="wk-card"><div class="wk-top"><h3>Segments</h3><code>pfs step discovery</code></div><p>Small creative agencies of about 2–25 people are the core segment; solo freelancers are treated as a mix effect; EU agencies under e-invoicing mandates are an emerging segment.</p><a class="wk-file" href="../assets/docs/invoicing/steps/02_situation.md" target="_blank" rel="noopener">Step file: 02_situation.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>05</span></div><div class="wk-card"><div class="wk-top"><h3>Situation</h3><code>pfs step situation</code></div><p>Open sources do not support “we became too expensive”: incumbents raised prices in 2025–2026. Free tools now cover basic invoicing, and specialists sell the agency billing job. Six named gaps, with the cost of closing each.</p><a class="wk-file" href="../assets/docs/invoicing/steps/02_situation.md" target="_blank" rel="noopener">Step file: 02_situation.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>06</span></div><div class="wk-card"><div class="wk-top"><h3>Options and red team</h3><code>pfs step options</code></div><p>Six genuinely different options, including keeping things as they are and winding down. The red team raised 10 objections that changed the options: a 14-day trial existed last year too, so a diagnostic gate was added, and success is measured as paid accounts per visitor, not the trial rate.</p><div class="wk-viz"><small>Weighted option scores</small><ul class="wk-opts"><li class="wk-o"><span class="k">A</span><span class="n">Keep as is</span><span class="t"><i style="--w:56.0%"></i></span><b>2.8</b></li><li class="wk-o pick"><span class="k">B</span><span class="n">Agency billing-cycle trial and positioning</span><span class="t"><i style="--w:66.0%"></i></span><b>3.3</b></li><li class="wk-o"><span class="k">C</span><span class="n">Reverse trial with a limited free tier</span><span class="t"><i style="--w:46.0%"></i></span><b>2.3</b></li><li class="wk-o"><span class="k">D</span><span class="n">Card-required (opt-out) trial</span><span class="t"><i style="--w:62.0%"></i></span><b>3.1</b></li><li class="wk-o"><span class="k">E</span><span class="n">Qualify acquisition (fix the mix)</span><span class="t"><i style="--w:62.0%"></i></span><b>3.1</b></li><li class="wk-o"><span class="k">F</span><span class="n">Wind down the direction</span><span class="t"><i style="--w:32.0%"></i></span><b>1.6</b></li></ul></div><a class="wk-file" href="../assets/docs/invoicing/steps/03_options.md" target="_blank" rel="noopener">Step file: 03_options.md</a></div></li><li class="wk-step rx-r human"><div class="wk-n"><span>07</span></div><div class="wk-card"><div class="wk-top"><h3>Choice</h3><code>pfs step choice</code><span class="wk-pause">Pause: a person picks the option</span></div><p>Option B behind a two-week diagnostic gate that also decides between B and E. The recommendation names the findings that would switch it to E, C or D.</p><a class="wk-file" href="../assets/docs/invoicing/steps/03_options.md" target="_blank" rel="noopener">Step file: 03_options.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>08</span></div><div class="wk-card"><div class="wk-top"><h3>Strategy</h3><code>pfs step strategy</code></div><p>Product strategy with a roadmap, economics and conscious trade-offs; communication strategy with one line: “Get paid for every retainer and milestone — without chasing, and without leaving your accounting software.”</p><a class="wk-file" href="../assets/docs/invoicing/steps/04_product_strategy.md" target="_blank" rel="noopener">Step file: 04_product_strategy.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>09</span></div><div class="wk-card"><div class="wk-top"><h3>Validation plan</h3><code>pfs step validation</code></div><p>A diagnostic gate and two hypotheses, each with the expected change, baseline, deadline, counter-metrics and a decision rule, plus 10–15 lost-trial interviews.</p><a class="wk-file" href="../assets/docs/invoicing/steps/06_validation_plan.md" target="_blank" rel="noopener">Step file: 06_validation_plan.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>10</span></div><div class="wk-card"><div class="wk-top"><h3>Quality review</h3><code>pfs step review</code></div><p>Automatic checks and an independent evidence auditor: 70 of 100, 0 errors, 15 warnings explained (brief defaults and hypotheses to test).</p><a class="wk-file" href="../assets/docs/invoicing/steps/07_quality_review.md" target="_blank" rel="noopener">Step file: 07_quality_review.md</a></div></li><li class="wk-step rx-r human"><div class="wk-n"><span>11</span></div><div class="wk-card"><div class="wk-top"><h3>Decision</h3><code>pfs step decision</code><span class="wk-pause">Pause: a person approves the decision</span></div><p>Decision D001 accepted by the CPO: paid agency accounts per 1,000 trial starts from 80 to 91–102 by 1 July 2027, prices for existing customers unchanged, four commitments with owners and dates.</p><div class="wk-viz"><small>Decision D001 commitments</small><ul class="wk-com"><li><b>K1</b><span>Diagnostic gate: cohort split, paid-invoice funnel, e-invoicing audit, price check</span><em>Head of Analytics · 22 Jan 2027</em></li><li><b>K4</b><span>10–15 lost-trial interviews</span><em>Product lead · 29 Jan 2027</em></li><li><b>K2</b><span>A/B of agency onboarding and billing-cycle trial</span><em>Product lead, Activation · 1 Mar 2027</em></li><li><b>K3</b><span>Agency landing pages; cut free-invoice keywords</span><em>Head of Marketing · 15 Mar 2027</em></li></ul></div></div></li><li class="wk-step rx-r"><div class="wk-n"><span>12</span></div><div class="wk-card"><div class="wk-top"><h3>Final package</h3><code>pfs step finish</code></div><p>One command, pfs finish, built the Gate 1 six-pager (MD, DOCX, PDF), the full report, Excel models, a roadmap and a deck. Monitoring of commitments runs only on request.</p><div class="wk-viz"><small>What the committee got</small><div class="rx-links"><a class="rx-dl rx-main" href="../assets/docs/invoicing/SIX_PAGER.pdf" target="_blank" rel="noopener">Gate 1 six-pager</a><a class="rx-dl" href="../assets/docs/invoicing/SIX_PAGER.docx" target="_blank" rel="noopener">Six-pager DOCX</a><a class="rx-dl" href="../assets/docs/invoicing/REPORT.docx" target="_blank" rel="noopener">Full report</a><a class="rx-dl" href="../assets/docs/invoicing/unit_economics.xlsx" target="_blank" rel="noopener">Unit economics</a><a class="rx-dl" href="../assets/docs/invoicing/market_sizing.xlsx" target="_blank" rel="noopener">Market sizing</a><a class="rx-dl" href="../assets/docs/invoicing/growth_model.xlsx" target="_blank" rel="noopener">Growth model</a><a class="rx-dl" href="../assets/docs/invoicing/roadmap.xlsx" target="_blank" rel="noopener">Roadmap</a><a class="rx-dl" href="../assets/docs/invoicing/deck.html" target="_blank" rel="noopener">Deck</a></div></div></div></li></ol>
+</div>
+</section>
+<!--walk:end-->
 
 <script>
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -798,6 +582,18 @@ if (!REDUCED && matchMedia('(pointer:fine)').matches){
 })();
 </script>
 <!--cases-js:end-->
+
+<script>
+(function(){
+  var l=document.querySelector('.wk-list');if(!l)return;var bar=l.querySelector('.wk-line i');
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(RM){bar.style.setProperty('--p','100%');return}
+  var t=false;function f(){if(t)return;t=true;requestAnimationFrame(function(){
+    var b=l.getBoundingClientRect();var p=(innerHeight*0.6-b.top)/b.height;p=Math.max(0,Math.min(1,p));
+    bar.style.setProperty('--p',(p*100).toFixed(1)+'%');t=false})}
+  addEventListener('scroll',f,{passive:true});f();
+})();
+</script>
 </main>
 
 <footer>

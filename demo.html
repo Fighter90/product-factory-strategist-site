@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Демо-разбор: «Связь для близких» — от задачи руководителя до six-pager</title>
-<meta name="description" content="Сквозной 12-шаговый прогон ИИ-агента на брифе заказчика «Связь для близких и собственных устройств» (мобильный оператор): 26 утверждений с источниками, 5 вариантов и red team — 20 ударов, решение D001 «Предупреждение до перебоя» — пилот 600 групп с порогом −3 п.п.">
+<title>Демо-разбор: «Удержание подписки домашних тренировок» — реальный прогон агента</title>
+<meta name="description" content="Пошаговый разбор реального прогона агента версии 1.5.1: 13 источников, 68 утверждений, 6 вариантов, решение и six-pager Gate 1 на русском и английском.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Демо-разбор: «Связь для близких» — от задачи руководителя до six-pager">
-<meta property="og:description" content="Сквозной 12-шаговый прогон ИИ-агента на брифе заказчика «Связь для близких и собственных устройств» (мобильный оператор): 26 утверждений с источниками, 5 вариантов и red team — 20 ударов, решение D001 «Предупреждение до перебоя» — пилот 600 групп с порогом −3 п.п.">
+<meta property="og:title" content="Демо-разбор: «Удержание подписки домашних тренировок» — реальный прогон агента">
+<meta property="og:description" content="Пошаговый разбор реального прогона агента версии 1.5.1: 13 источников, 68 утверждений, 6 вариантов, решение и six-pager Gate 1 на русском и английском.">
 <meta property="og:url" content="https://strategyproduct.ru/demo.html">
 <link rel="canonical" href="https://strategyproduct.ru/demo.html">
 <link rel="alternate" hreflang="ru" href="https://strategyproduct.ru/demo.html">
@@ -257,6 +257,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 .rx-bg .o3{width:min(460px,70vw);height:min(460px,70vw);left:30%;bottom:-180px;background:radial-gradient(circle,rgba(238,138,60,.12),transparent 65%)}
 .rx-bg .grid{inset:0;border-radius:0;filter:none;background-image:radial-gradient(rgba(214,210,204,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .rx .rx-head{margin-bottom:56px}
+.rx .rx-h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:500;color:#F1EEE9;margin:0}
 .rx .rx-head code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:#F1EEE9;background:rgba(238,138,60,.12);border:1px solid rgba(238,138,60,.28);padding:1px 7px;border-radius:7px}
 .rx-list{display:flex;flex-direction:column;gap:28px}
 .rx-case{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;padding:38px;border:1px solid rgba(214,210,204,.16);border-radius:26px;background:linear-gradient(160deg,rgba(26,21,17,.92),rgba(18,16,14,.88));box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
@@ -348,6 +349,56 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 }
 .pbody .rx{padding:96px 0 70px;border-top:0}.pbody .rx .head{display:flex;flex-direction:column;gap:14px;max-width:820px}.pbody .rx .head p{color:var(--muted);margin:0}.pbody .rx h2{padding-bottom:0;margin:0}.pbody .rx h2::after{display:none}.pbody .rx .label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.rx-div{position:relative;z-index:2;padding:40px 0 0;border-top:1px solid rgba(214,210,204,.12)}.rx-div .wrap{display:flex;flex-direction:column;gap:10px}.rx-div h2{margin:0;padding:0}.rx-div h2::after{display:none}.rx-div .label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /*cases:end*/
+/*walk:start*/
+/* demo walkthrough: timeline with a scroll-filled line */
+.wk .wk-list{list-style:none;margin:0;padding:0 0 0 0;position:relative;display:flex;flex-direction:column;gap:18px}
+.wk-line{position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:rgba(214,210,204,.12);border-radius:2px}
+.wk-line i{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:linear-gradient(180deg,#EE8A3C,#E8B34B);border-radius:2px;box-shadow:0 0 14px rgba(238,138,60,.6)}
+.wk-step{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.wk-n{position:sticky;top:110px;display:flex;justify-content:center}
+.wk-n span{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#151311;border:1px solid rgba(214,210,204,.18);color:#F1EEE9;font-weight:500;font-variant-numeric:tabular-nums;transition:background .4s,border-color .4s,color .4s,box-shadow .4s}
+.wk-step.in .wk-n span{border-color:rgba(238,138,60,.7);box-shadow:0 0 0 6px rgba(238,138,60,.10)}
+.wk-step.human .wk-n span{background:#EE8A3C;color:#1A0E05;border-color:transparent}
+.wk-card{padding:24px 26px;border:1px solid rgba(214,210,204,.14);border-radius:20px;background:linear-gradient(160deg,rgba(26,21,17,.92),rgba(18,16,14,.88));display:flex;flex-direction:column;gap:12px;min-width:0}
+.wk-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wk-top h3{margin:0;font-size:21px;font-weight:500;color:#F1EEE9}
+.wk-top code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#8C877F;border:1px solid rgba(214,210,204,.14);border-radius:7px;padding:2px 7px}
+.wk-pause{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#1A0E05;background:#EE8A3C;border-radius:999px;padding:4px 10px}
+.wk-card>p{margin:0;color:#D6D2CC;font-size:15.5px;line-height:1.6}
+.rx .wk-file{align-self:flex-start;font-size:13px;color:#8C877F;text-decoration:none;border-bottom:1px dashed rgba(238,138,60,.5)}
+.rx .wk-file:hover{color:#EE8A3C;text-decoration:none}
+.wk-viz{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid rgba(214,210,204,.10);border-radius:14px;background:rgba(11,10,9,.45)}
+.wk-viz small{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8C877F}
+.wk-viz p{margin:0;font-size:13px;color:#8C877F}
+.wk-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px}
+.wk-bar i{display:block;width:var(--w);height:100%}
+.wk-leg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#D6D2CC}
+.wk-leg li{display:flex;align-items:center;gap:6px}.wk-leg li i{width:9px;height:9px;border-radius:3px}.wk-leg b{color:#F1EEE9;font-weight:500}
+.wk-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wk-o{display:grid;grid-template-columns:24px minmax(0,1.3fr) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:13.5px;color:#8C877F}
+.wk-o .k{font-weight:600;color:#D6D2CC}.wk-o .n{min-width:0}
+.wk-o .t{height:10px;border-radius:6px;background:rgba(214,210,204,.08);overflow:hidden}
+.wk-o .t i{display:block;height:100%;width:var(--w);border-radius:6px;background:rgba(214,210,204,.35)}
+.wk-o b{text-align:right;color:#D6D2CC;font-weight:500;font-variant-numeric:tabular-nums}
+.wk-o.pick .n,.wk-o.pick b{color:#F1EEE9}.wk-o.pick .k{color:#EE8A3C}
+.wk-o.pick .t i{background:linear-gradient(90deg,#EE8A3C,#E8B34B);box-shadow:0 0 12px rgba(238,138,60,.5)}
+.wk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wk-chips span{font-size:12.5px;padding:4px 10px;border:1px solid rgba(214,210,204,.14);border-radius:999px;color:#D6D2CC;background:rgba(11,10,9,.4)}
+.wk-com{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wk-com li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;font-size:14px;color:#D6D2CC}
+.wk-com b{grid-row:span 2;color:#EE8A3C;font-weight:600}.wk-com em{font-style:normal;font-size:12.5px;color:#8C877F}
+.rx.js .wk-step .wk-bar i,.rx.js .wk-step .wk-o .t i{transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .25s}
+.rx.js .wk-step.in .wk-bar i,.rx.js .wk-step.in .wk-o .t i{transform:none}
+@media (max-width:640px){
+  .wk-step{grid-template-columns:40px minmax(0,1fr);gap:12px}
+  .wk-n span{width:40px;height:40px;font-size:14px}
+  .wk-line{left:19px}
+  .wk-card{padding:18px}
+  .wk-o{grid-template-columns:20px minmax(0,1fr) 40px;row-gap:4px}
+  .wk-o .t{grid-column:2/4;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.rx.js .wk-step .wk-bar i,.rx.js .wk-step .wk-o .t i{transform:none!important;transition:none!important}}
+/*walk:end*/
 </style>
 </head>
 <body>
@@ -381,7 +432,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
   <div class="wrap rx-wrap">
     <div class="head rx-head rx-r">
       <div class="label">Прогоны агента</div>
-      <h2 id="rep-h">Три настоящих прогона — <span class="acc">документы как есть</span></h2>
+      <h1 id="rep-h" class="rx-h1">Три настоящих прогона — <span class="acc">документы как есть</span></h1>
       <p>Не макеты и не ручная вёрстка: каждый файл ниже собран агентом в Claude Code на обычном ноутбуке командой <code>pfs finish</code>. Два свежих прогона версии 1.5.1 — на русском и на английском — и прогон из видео-обзора. Открывайте PDF, Word, Excel и полный отчёт с реестром доказательств.</p>
     </div>
     <div class="rx-list">
@@ -449,285 +500,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 </div>
 </article>
     </div>
-    <p class="rx-arch rx-r">Архив: ранние версии формата — <a href="assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">детская школа программирования, Gate 1</a> · <a href="assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">«Связь для близких», Gate 1</a> · <a href="#work">пошаговый разбор «Связи для близких»</a></p>
   </div>
 </section>
 
-<div class="rx-div"><div class="wrap"><span class="label" lang="ru">Пошаговый разбор одного прогона</span><h2 lang="ru">«Связь для близких»: <span class="acc">все 12 шагов</span></h2></div></div>
-<!--cases:end-->
-
-<div class="hero"><div class="wrap">
-  <h1 lang="ru">Демо-разбор: <span class="grad">«Связь для близких»</span> — от задачи руководителя до six-pager</h1>
-  
-  <p class="sub" lang="ru">Сквозной прогон агента на брифе заказчика — услуги вымышленного мобильного оператора для семейных групп и владельцев нескольких номеров. Ниже — сама задача, 12 шагов, доказательная база, 5 вариантов с red team и решение с пилотом.</p>
-  
-  <div class="chips">
-    <span class="chip"><b>12</b><span lang="ru"> шагов процесса</span></span>
-    <span class="chip"><b>4</b><span lang="ru"> источников S001–S004</span></span>
-    <span class="chip"><b>26</b><span lang="ru"> утверждений C001–C027</span></span>
-    <span class="chip"><b>5</b><span lang="ru"> вариантов + red team</span></span>
-    <span class="chip"><b>20</b><span lang="ru"> ударов red team</span></span>
-    <span class="chip"><b>4</b><span lang="ru"> книги Excel</span></span>
-    <span class="chip"><b>RU + EN</b><span lang="ru"> six-pager × 2 формата</span></span>
-    <span class="chip"><b>98/100</b> review · check --strict: 0</span>
-  </div>
-  <div class="split">
-    <div class="cv-card">
-      <h3 lang="ru">Продукт демо</h3>
-      
-      <div class="cv-head">
-        <svg class="cv-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><g fill="none" stroke="url(#cvGrad)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 6h15l8 8v22a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Z"/><path d="M28 6v8h8" opacity=".65"/><path d="M15 23h14" opacity=".7"/><path d="M15 29h14" opacity=".5"/><path d="M15 35h8" opacity=".35"/></g></svg>
-        <div><div class="cv-name">Связь<em> для близких</em></div><div class="cv-tag">учебный бриф: услуги мобильного оператора</div></div>
-      </div>
-      <p lang="ru">Учебный бриф заказчика: вымышленный мобильный оператор; одни клиенты помогают близким со связью, другие обслуживают несколько собственных номеров. Цель планового года — валовая прибыль ≥285 млн ₽; разрыв к прогнозу «без изменений» — 6 млн ₽ = 12 000 доп. оплаченных месяцев × 500 ₽.</p>
-      
-      <p lang="ru">Прогон полный: 12 шагов, 3 обязательные паузы человека. Реестр: 26 утверждений — 10 фактов, 8 допущений, 4 гипотезы, 4 вывода; 4 источника (бриф, 2 ИИ-респондента — только гипотезы, вайрфрейм); расчёты воспроизводимы: economics.py и 4 книги Excel на формулах.</p>
-      
-      <p><a href="https://github.com/Fighter90/product-factory-strategist-agent/tree/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2" target="_blank" rel="noopener">projects/связь-для-близких-и-собственных-устройств</a> · <a href="https://github.com/Fighter90/product-factory-strategist-agent" target="_blank" rel="noopener">github.com/Fighter90/product-factory-strategist-agent</a></p>
-    </div>
-    <div class="agent-card">
-      <h3 lang="ru">Задание руководителя</h3>
-      
-      <p lang="ru"><b>Задание агенту (дословно из project.json):</b> «Ваша команда отвечает за услуги вымышленного мобильного оператора. Одни клиенты помогают близким со связью. Другие обслуживают несколько собственных номеров. Решите, кому помочь в первую очередь, что именно изменить и почему оператору стоит вложить в это деньги. Подготовьте план на ближайший год и задайте ориентир на конец третьего года работы…»</p>
-      
-      <p lang="ru"><b>Ось сравнения:</b> вклад в валовую прибыль планового года (доп. оплаченные месяцы × 500 ₽) и активные группы (цель 8 000).</p>
-      
-      <p lang="ru"><b>Ограничения:</b> числа учебные, заданы брифом; два решения руководителя — конец Q1 (запускать ли пилот) и конец Q2 (расширять ли охват); согласия участников гранулярные: остаток / платежи / оплата за меня.</p>
-      
-    </div>
-  </div>
-</div></div>
-
-<section id="work"><div class="wrap">
-  <h2 class="rv" lang="ru">Как работал агент: 12 шагов, 3 паузы человека</h2>
-  
-  <p class="lead rv d1" lang="ru">Агент вёл сам, останавливаясь только там, где решает человек: подтверждение брифа (шаг 1), выбор варианта (шаг 7), утверждение решения (шаг 11). Прогресс — одной строкой, состояние — в файлах проекта.</p>
-  
-  <div class="tl-wrap rv d2"><div class="steps12-wrap"><div lang="ru"><ol class="steps12"><li><span class="n">1</span>Бриф</li><li><span class="n">2</span>Источники</li><li><span class="n">3</span>Исследование</li><li><span class="n">4</span>Сегменты</li><li><span class="n">5</span>Ситуация</li><li><span class="n">6</span>Варианты и red team</li><li><span class="n">7</span>Выбор</li><li><span class="n">8</span>Стратегии</li><li><span class="n">9</span>План проверки</li><li><span class="n">10</span>Ревью качества</li><li><span class="n">11</span>Решение</li><li><span class="n">12</span>Мониторинг</li></ol></div></div></div>
-  <div class="tl-grid rv d3">
-    <div class="tl-cell"><b>1–4 · Discover</b><span lang="ru">бриф заказчика, 4 источника (бриф, ИИ-респонденты — гипотезы, вайрфрейм), 26 утверждений, учебные числа из задания</span></div>
-    <div class="tl-cell"><b>5–7 · Define</b><span lang="ru">ситуация с пробелами, 5 варианта A–E, red team: 15 возражений + 5 скрытых допущений — пороги записаны до данных</span></div>
-    <div class="tl-cell"><b>8–10 · Develop</b><span lang="ru">продуктовая + коммуникационная стратегии, план проверки, ревью 98/100 (check --strict: 0 ошибок), six-pager RU+EN + 4 книги Excel</span></div>
-    <div class="tl-cell human"><b>11–12 · Deliver</b><span lang="ru">решение D001 «Предупреждение до перебоя» с основаниями и датой пересмотра, мониторинг обязательств открыт</span></div>
-  </div>
-</div></section>
-
-<section id="market"><div class="wrap">
-  <h2 class="rv" lang="ru">Что известно: цифры брифа с источниками</h2>
-  
-  <p class="lead rv d1" lang="ru">Каждое число — с типом, силой A–D и источником S001 (бриф заказчика). Цепочка S001 → C### → решение D001 проверяется командой pfs impact.</p>
-  
-  <div class="facts">
-    <div class="fact rv"><b lang="ru">285 млн ₽</b><span lang="ru">цель валовой прибыли планового года; прогноз «без изменений» — 279 млн ₽; разрыв 6 млн ₽</span><i>S001 · <span lang="ru">бриф</span> → C002</i></div>
-    <div class="fact rv d1"><b lang="ru">12 000 мес</b><span lang="ru">доп. оплаченных месяцев × 500 ₽ закрывают разрыв 6 млн ₽ — граница решения из брифа</span><i><span lang="ru">S001 · бриф заказчика → C003</span></i></div>
-    <div class="fact rv d2"><b lang="ru">12% → 9%</b><span lang="ru">целевое снижение доли ограничений из-за исчерпания объёма (−3 п.п. = четверть) — гипотеза эффекта, проверяет пилот</span><i>S001 · бриф → C013 (гипотеза)</i></div>
-    <div class="fact rv d3"><b><span lang="ru">100 тыс.</span></b><span lang="ru">домохозяйств доступны оператору из 300 тыс., которым нужна помощь со связью; владельцев нескольких номеров — 40 тыс. из 180 тыс.</span><i>S001 · <span lang="ru">бриф</span> → C004</i></div>
-    <div class="fact rv"><b><span lang="ru">+6,75 млн ₽</span></b><span lang="ru">целевой сценарий: 5 500 номеров × 3 мес × 500 ₽ − 1,5 млн прямых расходов → 285,8 млн ₽ — цель достигается с запасом</span><i>S001 · economics.py → C021</i></div>
-    <div class="fact rv d1"><b lang="ru">8 000</b><span lang="ru">активных групп — цель года; сейчас 5 000 из 8 000 подключённых (62,5%): работать должны две трети групп</span><i>S001 · <span lang="ru">бриф</span> → C002/C008</i></div>
-  </div>
-  <div class="note rv" lang="ru">Рынок учебный — все числа заданы брифом [S001]. Частоты причин перебоя — допущение [C011], проверка выгрузкой пилота. ИИ-респонденты дали только гипотезы [C019,C020] — синтетика не доказательство.</div>
-  
-</div></section>
-
-<section id="options"><div class="wrap">
-  <h2 class="rv" lang="ru">Варианты и red team: 5 путей, 20 ударов</h2>
-  
-  <p class="lead rv d1" lang="ru">Red team — отдельный субагент: 15 возражений + 5 скрытых допущений по выбранному варианту. Вердикт — «требует доработки до пилота»; удары встроены порогами [C021–C026].</p>
-  
-  <table class="rv d2">
-    <tr><th lang="ru">Вариант</th><th lang="ru">Суть</th><th lang="ru">Вклад в прибыль планового года</th><th lang="ru">Главный удар red team</th></tr>
-    <tr>
-      <td lang="ru"><b>A</b> · оставить как есть</td>
-      <td lang="ru">текущее обслуживание: группы и переключение номеров уже работают, предупреждений нет</td>
-      <td>0 → 279 млн ₽</td>
-      <td lang="ru">цели года не достигнуты по всем пяти строкам: −6 млн ₽ к плану, 5 000 активных из 8 000</td>
-    </tr>
-    <tr>
-      <td lang="ru"><b>B</b> · «Предупреждение до перебоя» <span style="color:var(--accent)">← выбран</span></td>
-      <td lang="ru">сообщение организатору: низкий остаток участника (~20% на 3 дня) и предстоящий платёж (напоминание плательщику; гранулярные согласия)</td>
-      <td lang="ru"><b>+6,75 млн ₽</b> нетто → 285,8 млн (осн. ход: 5 500 номеров × 3 мес × 500 ₽ − 1,5 млн); неблагоприятный +1,5 млн → 280,5 млн</td>
-      <td lang="ru">инкрементальность платежей не доказана — сдвиги >30% при окне 90 дней обнуляют эффект [C021]; конверсия согласий неизвестна [C019]</td>
-    </tr>
-    <tr>
-      <td lang="ru"><b>C</b> · «Семейный кабинет»</td>
-      <td lang="ru">сводная карточка остатков семьи + передача интернета в один клик</td>
-      <td lang="ru">прямой вклад не оценивается: боль в осведомлённости, не в UX [C005]</td>
-      <td lang="ru">≥4–5 чел.-мес — перебор ресурса Q2 [C010]; организатор всё равно узнаёт о перебое от близкого [C005]</td>
-    </tr>
-    <tr>
-      <td lang="ru"><b>D</b> · «Не думай о роутере»</td>
-      <td lang="ru">предупреждения по номерам устройств — владельцы первой очередью</td>
-      <td lang="ru">вклад меньше B: база 40 тыс. против 100 тыс. [C004]</td>
-      <td lang="ru">интеграция состояния устройства требует данных от вендоров [C006]; автоплатёж закрывает большинство случаев [C020]</td>
-    </tr>
-    <tr>
-      <td lang="ru"><b>E</b> · закрыть направление</td>
-      <td lang="ru">не финансировать услуги «близких» в плановом году, пересмотреть цели с руководством</td>
-      <td>0 → 279 млн ₽</td>
-      <td lang="ru">0 → 279 млн: цели не достигнуты осознанно; разрыв 6 млн достижим по формуле брифа [C003] — отказ без пилота преждевременен</td>
-    </tr>
-  </table>
-</div></section>
-
-<section id="verdict"><div class="wrap">
-  <h2 class="rv" lang="ru">Вывод агента: вариант B и его защита</h2>
-  
-  <p class="lead rv d1" lang="ru">Рекомендация — не «лучший вариант вообще», а лучший при ограничениях брифа: существующие данные и механика [C005,C006], ресурс 3 чел.-мес [C010], измеримый порог отката. D — вторая очередь Q3–Q4, C — кандидат на вторую итерацию B.</p>
-  
-  <div class="trio">
-    <div class="agent-card rv">
-      <h3 lang="ru">Вариант B — выбран</h3>
-      
-      <p lang="ru"><b>«Предупреждение до перебоя»:</b> своевременное сообщение организатору — «у участника N остаток ~20% на 3 дня» и «по номеру M 5-го спишется X руб. — отправь напоминание плательщику». Данные уже у оператора [C005,C006]; добавляется только информирование + UI согласий [C009].</p>
-      
-      <p lang="ru">Пилот — к концу Q1: решение руководителя по порогам, записанным до данных; первые оценки эффекта — к концу Q2 [C013].</p>
-      
-      <p lang="ru">Экономика: основной ход +6,75 млн нетто → 285,8 млн ₽ (цель с запасом); неблагоприятный +1,5 млн → 280,5 млн; сценарии «ноль» и «минус» — в economics.py [C021].</p>
-      
-    </div>
-    <div class="agent-card rv d1">
-      <h3 lang="ru">Митигации red team</h3>
-      
-      <p lang="ru"><b>Инкрементальность</b> — расчёт по датам платежей против контроля, окно каннибализации 90 дней; сдвиги >30% → эффект обнуляется [C021].</p>
-      
-      <p lang="ru"><b>Гранулярные согласия</b> — 3 раздельных (остаток / платежи / оплата за меня); «подтвердите» убрано из текста; отзывы >15% — стоп-метрика [C009,C022].</p>
-      
-      <p lang="ru"><b>Каннибализация</b> — раздельный лог реакций (перевод ГБ / оплата / ничего); вклад считается только по оплаченным месяцам [C023].</p>
-      
-      <p lang="ru"><b>Точность канала</b> — precision ≥80%, ≤2 алерта/нед, «тихий режим» новых номеров, сверка автоплатежа при отправке [C026].</p>
-      
-    </div>
-    <div class="agent-card rv d2">
-      <h3 lang="ru">Осознанные отказы</h3>
-      
-      <p lang="ru"><b>C — «Семейный кабинет»:</b> ≥4–5 чел.-мес — перебор ресурса; кандидат на вторую итерацию B, если пилот покажет потребность в контексте всей семьи.</p>
-      
-      <p lang="ru"><b>D — «Не думай о роутере»:</b> отложено на Q3–Q4 — интеграция с устройствами [C006], отодвигает семейную цель 8 000 [C002].</p>
-      
-      <p lang="ru"><b>E — закрыть направление:</b> осознанный отказ от цели; правомерен только при пересмотре целей руководством.</p>
-      
-      <p lang="ru"><b>A — оставить как есть:</b> разрыв −6 млн ₽ и отставание базового года [C001] скорее усилятся.</p>
-      
-    </div>
-  </div>
-  <div class="note rv" lang="ru"><b>Решение D001 — «Предупреждение до перебоя» (вариант B):</b> A/B-пилот на 600 семейных группах (6 недель набора + 14 дней наблюдения, ITT, рандомизация по семьям). Расширение планового года — только при эффекте ≥−3 п.п. по ограничениям из-за исчерпания [C013]. Владельцы нескольких номеров — вторая очередь Q3–Q4 [C016]. Пересмотр — 2027-04-30.</div>
-  <div class="note rv" lang="ru"><b>Основания D001:</b> <b>C013</b> — гипотеза: предупреждение организатору до критического события снижает долю подходящих номеров с полным ограничением из-за исчерпания объёма с 12% до 9% (−3 п.п.) — проверка A/B-пилотом · <b>C016</b> — вывод: первые клиенты — семьи: доступная база 100 тыс. домохозяйств против 40 тыс. владельцев; владельцы — вторая очередь с переносом механики · <b>C017</b> — вывод: первая услуга — «предупреждение до перебоя»: данные об остатках и платежах уже у оператора, механика передачи интернета есть — добавляется только информирование · <b>C003</b> — факт: 500 руб. валовой прибыли за один доп. оплаченный месяц; для +6 млн руб. нужно 12 000 доп. оплаченных месяцев · <b>C015</b> — вывод: цель +6 млн руб. достижима, например, при 4 000 номерах × 3 мес или 6 000 номерах × 2 мес дополнительного удержания · <b>C027</b> — вывод: 600 групп — объём набора по темпу брифа (~100/нед × 6 недель); достаточность проверяется расчётом MDE до старта (мощность ≥80%, α=5%)</div>
-  
-  <div class="note rv" lang="ru"><b>Метрика беты:</b> Первичная метрика: дополнительные оплаченные месяцы на группу (ITT); клиентский результат: доля ограничений из-за исчерпания 12%→9% (−3 п.п.). Триггеры пересмотра: Отзывы согласий &gt;15% [C022] ; повторные списания ≥1 [C026] ; precision прогноза &lt;80% [C026] ; темп набора &lt;50 групп/нед 2 недели подряд [C012] ; сдвиг платежей &gt;30% (инкрементальность) [C021]</div>
-  
-
-  
-</div></section>
-
-<section id="econ"><div class="wrap">
-  <h2 class="rv" lang="ru">Экономика: от доп. месяцев к прибыли года</h2>
-  
-  <p class="lead rv d1" lang="ru">Граница решения задана брифом: 500 ₽ валовой прибыли за один доп. оплаченный месяц [C003]. 12 000 месяцев закрывают разрыв 6 млн ₽; целевой сценар — 5 500 номеров × 3 мес = 16 500 мес × 500 ₽ − 1,5 млн расходов = <b>+6,75 млн ₽</b>.</p>
-  
-<div class="wf-wrap rv d2"><svg class="wf-svg" viewBox="0 0 860 300" role="img" aria-label="Сценарии экономики: вклад в прибыль планового года">
-    <g font-size="12.5">
-      <line x1="30" y1="150" x2="830" y2="150" stroke="rgba(214,210,204,.25)" stroke-dasharray="4 4"/>
-      <g class="bar-g"><rect x="60"  y="20" width="110" height="130" rx="8" fill="#EE8A3C" opacity=".95"/><text x="115" y="14" text-anchor="middle" fill="#F1EEE9" font-weight="700">+6,75</text></g>
-      <g class="bar-g"><rect x="215" y="65" width="110" height="85"  rx="8" fill="#EE8A3C" opacity=".6"/><text x="270" y="59" text-anchor="middle" fill="#F1EEE9" font-weight="700">+4,5</text></g>
-      <g class="bar-g"><rect x="370" y="122" width="110" height="28" rx="8" fill="#EE8A3C" opacity=".35"/><text x="425" y="116" text-anchor="middle" fill="#F1EEE9" font-weight="700">+1,5</text></g>
-      <g class="bar-g"><rect x="525" y="150" width="110" height="28" rx="8" fill="#E8B34B" opacity=".7"/><text x="580" y="192" text-anchor="middle" fill="#E8B34B" font-weight="700">−1,5</text></g>
-      <g class="bar-g"><rect x="680" y="150" width="110" height="66" rx="8" fill="#f472b6" opacity=".8"/><text x="735" y="230" text-anchor="middle" fill="#f472b6" font-weight="700">−3,5</text></g>
-      <text x="115" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="ru">основной ход</tspan></text>
-      <text x="270" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="ru">сдержанный</tspan></text>
-      <text x="425" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="ru">неблагоприятный</tspan></text>
-      <text x="580" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="ru">«ноль»</tspan></text>
-      <text x="735" y="252" text-anchor="middle" fill="#9aa7bd"><tspan lang="ru">«минус» с оттоком</tspan></text>
-    </g>
-    <g font-size="12.5">
-      <rect x="30" y="268" width="180" height="24" rx="7" fill="rgba(238,138,60,.1)" stroke="rgba(238,138,60,.35)"/><text x="120" y="284" text-anchor="middle" fill="#EE8A3C"><tspan lang="ru">цель ≥ 285 млн ₽</tspan></text>
-      <rect x="226" y="268" width="200" height="24" rx="7" fill="rgba(238,138,60,.1)" stroke="rgba(238,138,60,.35)"/><text x="326" y="284" text-anchor="middle" fill="#EE8A3C"><tspan lang="ru">порог расширения −3 п.п.</tspan></text>
-      <rect x="442" y="268" width="240" height="24" rx="7" fill="rgba(232,179,75,.1)" stroke="rgba(232,179,75,.35)"/><text x="562" y="284" text-anchor="middle" fill="#E8B34B"><tspan lang="ru">12 000 мес × 500 ₽ = +6 млн</tspan></text>
-      <rect x="698" y="268" width="132" height="24" rx="7" fill="rgba(154,167,189,.08)" stroke="rgba(154,167,189,.3)"/><text x="764" y="284" text-anchor="middle" fill="#9aa7bd"><tspan lang="ru">модель [C021]</tspan></text>
-    </g>
-  </svg></div>
-  <div class="note rv" lang="ru">Сценарии — модель до данных, расчёт воспроизводим: analysis/economics.py демо-проекта. Фактический вклад решает пилот: считаются только оплаченные месяцы, окно каннибализации 90 дней [C021,C023].</div>
-  
-</div></section>
-
-<section id="sixpager"><div class="wrap">
-  <h2 class="rv" lang="ru">Фрагменты six-pager: RU и EN</h2>
-  
-  <p class="lead rv d1" lang="ru">Отчёт для комитета — в формате референса стратегии: FAQ-1…6, расчёты рядом с решениями, приложения Excel. Ниже — суть каждого раздела.</p>
-  
-  <div class="split2 rv d2">
-<div class="colcard" lang="ru">
-      <h3><span lang="ru">Six-pager — русский</span></h3>
-      <div class="faq6">
-        <div class="f6"><b>FAQ-1</b><span><b>Текущее состояние:</b> цель ≥285 млн ₽ при «без изменений» 279; разрыв 6 млн = 12 000 мес × 500 ₽ [C003]; база 6 500 групп, активных 4 000 [C001] · <i>S001</i></span></div>
-        <div class="f6"><b>FAQ-2</b><span><b>Аудитория:</b> семейные организаторы (доступны 100 тыс.) и владельцы номеров (40 тыс.) [C004]; барьер — «о перебое узнаёт из просьбы о помощи» [C005,C006]</span></div>
-        <div class="f6"><b>FAQ-3</b><span><b>Инициативы:</b> 5 вариантов A–E по одной оси; рекомендация B «Предупреждение до перебоя»: +6,75 млн → 285,8 млн ₽ [C003,C021]; D — вторая очередь Q3–Q4 [C016]</span></div>
-        <div class="f6"><b>FAQ-4</b><span><b>Тактики:</b> предупреждение о низком остатке (~20% на 3 дня), напоминание плательщику, 3 гранулярных согласия [C009,C022]; precision ≥80%, ≤2 алерта/нед [C026]</span></div>
-        <div class="f6"><b>FAQ-5</b><span><b>План:</b> Q1 — запуск пилота 600 групп (решение по порогам), Q2 — расширение/изменение/наблюдение; ориентир 3-го года ≥25% базы [C004]</span></div>
-        <div class="f6"><b>FAQ-6</b><span><b>KPI:</b> бизнес — валовая прибыль ≥285 млн ₽, доп. месяцы ≥15 000 [C003]; продукт — ограничения 12%→9% [C013], активные 8 000 [C002]</span></div>
-      </div>
-    </div>
-
-  </div>
-  <div class="pbtn-row rv d3">
-<a href="https://raw.githubusercontent.com/Fighter90/product-factory-strategist-agent/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER.docx" target="_blank" rel="noopener" class="pbtn">SIX_PAGER.docx</a>
-    <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER_EN.docx" target="_blank" rel="noopener" class="pbtn ghost2">SIX_PAGER_EN.docx</a>
-    <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER.md" target="_blank" rel="noopener" class="pbtn ghost2"><span lang="ru">SIX_PAGER.md — черновик от генератора</span></a>
-    <a href="materials.html?v=10" class="pbtn ghost2"><span lang="ru">все форматы и материалы →</span></a>
-  </div>
-</div></section>
-
-<section id="validation"><div class="wrap">
-  <h2 class="rv" lang="ru">План проверки: пороги и контр-метрики</h2>
-  
-  <p class="lead rv d1" lang="ru">A/B-пилот на 600 семейных группах: 6 недель набора (темп ≥100 впервые подходящих групп/нед [C012]) + до 14 дней наблюдения. ITT: в расчёте все включённые. Рандомизация по семьям — участники делят пакет.</p>
-  
-  <div class="trio">
-    <div class="agent-card rv">
-      <h3 lang="ru">Расширять</h3>
-      
-      <p><b>эффект ≥ −3 п.п. · ложные <20% · повторные списания = 0</b></p>
-      <p lang="ru">→ расширение планового года: цель 285 млн ₽ остаётся, владельцы номеров — Q3–Q4.</p>
-      
-    </div>
-    <div class="agent-card rv d1">
-      <h3 lang="ru">Продлить наблюдение</h3>
-      
-      <p><b><b lang="ru">эффект в диапазоне −1…−3 п.п.</b></b></p>
-      <p lang="ru">→ расширяем набор (темп <50/нед 2 недели подряд — сузить вопрос проверки), решение откладывается, дата пересмотра фиксируется.</p>
-      
-    </div>
-    <div class="agent-card rv d2">
-      <h3 lang="ru">Остановить</h3>
-      
-      <p><b lang="ru">эффект ≈0 · ложные >20% · повторные списания ≥1</b></p>
-      <p lang="ru">→ предложение не расширяется; разбор с заказчиком системы расчётов [S001].</p>
-      
-    </div>
-  </div>
-  <div class="mgrid" style="margin-top:18px">
-    <div class="fact rv"><b lang="ru">600 групп</b><span lang="ru">A/B-пилот: 6 недель набора + 14 дней наблюдения, ITT</span></div>
-    <div class="fact rv d1"><b>−3 п.п.</b><span lang="ru">порог расширения: доля ограничений из-за исчерпания 12% → 9% [C013]</span></div>
-    <div class="fact rv d2"><b>≥70%</b><span lang="ru">consent rate включённых групп — условие масштабирования [C024]</span></div>
-    <div class="fact rv d3"><b>2027-04-30</b><span lang="ru">решение утверждено 2026-11-19 · пересмотр D001</span></div>
-  </div>
-  <div class="note rv" lang="ru">Контр-метрики: отключения опции >10% за 4 недели; ложные предупреждения >20% сработавших — стоп расширения; повторные списания ≥1 — стоп спорных операций; consent rate <50% за первые 4 недели — доработка приглашения; нагрузка на поддержку растёт — пересмотр текстов [C019,C022,C024].</div>
-  
-</div></section>
-
-<section id="artifacts"><div class="wrap">
-  <h2 class="rv" lang="ru">Артефакты прогона</h2>
-  
-  <p class="lead rv d1" lang="ru">Всё лежит в открытом репозитории: <code lang="ru">projects/связь-для-близких-и-собственных-устройств/outputs/</code>. Главный документ — <b>BRIEF_RESPONSE.md</b>: ответ на бриф одним документом из пяти частей, как требует заказчик; DEMO_README.md — чтение пакета за 60 секунд.</p>
-  
-  <div class="cta rv">
-    <a class="btn primary" href="materials.html?v=10"><span lang="ru">Материалы демо: six-pager, Excel, источники →</span></a>
-<a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/BRIEF_RESPONSE.md" target="_blank" rel="noopener">BRIEF_RESPONSE.md</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER.docx" target="_blank" rel="noopener">SIX_PAGER.docx</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/SIX_PAGER_EN.docx" target="_blank" rel="noopener">SIX_PAGER_EN.docx</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
-    <a class="btn ghost" href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%B4%D0%BB%D1%8F-%D0%B1%D0%BB%D0%B8%D0%B7%D0%BA%D0%B8%D1%85-%D0%B8-%D1%81%D0%BE%D0%B1%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2/outputs/03_options.md" target="_blank" rel="noopener">03_options.md</a>
-  </div>
-</div></section>
+<!--walk:start-->
+<section id="work" class="rx wk" aria-labelledby="wk-h">
+<div class="rx-bg" aria-hidden="true"><span class="o1" data-par="-0.10"></span><span class="o2" data-par="0.07"></span><span class="grid"></span></div>
+<div class="wrap rx-wrap">
+<div class="head rx-head rx-r"><div class="label">Пошаговый разбор прогона</div><h2 id="wk-h">«Удержание подписки домашних тренировок»: <span class="acc">все 12 шагов</span></h2><p>Прогон 7 декабря 2026 года, версия 1.5.1, Claude Code на обычном ноутбуке, около 25 минут. Паузы на бриф, выбор и решение пройдены в режиме автопрогона: агент принимал свой рекомендованный вариант и записывал это в журнал. Каждый шаг ведёт к своему файлу.</p></div>
+<ol class="wk-list"><span class="wk-line" aria-hidden="true"><i></i></span><li class="wk-step rx-r human"><div class="wk-n"><span>01</span></div><div class="wk-card"><div class="wk-top"><h3>Бриф</h3><code>pfs step intake</code><span class="wk-pause">Пауза: человек подтверждает бриф</span></div><p>Размытый запрос превращён в проверяемый вопрос: почему за полгода падает доля продлений после первого платного месяца и какие изменения продукта и коммуникации её вернут. Критерий успеха — рост продлений без падения выручки на платящего; контрметрики — возвраты, жалобы, отмены в первые 7 дней.</p><a class="wk-file" href="assets/docs/fitness/steps/00_brief.md" target="_blank" rel="noopener">Файл шага: 00_brief.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>02</span></div><div class="wk-card"><div class="wk-top"><h3>Источники</h3><code>pfs step sources</code></div><p>13 открытых источников: отчёты о подписочных приложениях 2025 и 2026 годов, исследования оттока и ошибок оплаты, научные работы о формировании привычки, обзор бесплатных фитнес-сервисов. Каждый получил карточку, дату и SHA-256.</p><div class="wk-chips"><span>revenuecat.com ×8</span><span>recurly.com ×2</span><span>bps.org.uk</span><span>scientificamerican.com</span><span>pmc.ncbi.nlm.nih.gov</span><span>techradar.com</span></div></div></li><li class="wk-step rx-r"><div class="wk-n"><span>03</span></div><div class="wk-card"><div class="wk-top"><h3>Исследование</h3><code>pfs step research</code></div><p>План от вопросов, которые могут изменить решение. Из источников — 68 утверждений с типом и силой доказательства; синтетика и догадки не записываются как факты.</p><div class="wk-viz"><small>Реестр утверждений</small><div class="wk-bar"><i style="--w:39.71%;background:#5FBF77" title="факты: 27"></i><i style="--w:17.65%;background:#E8B34B" title="гипотезы: 12"></i><i style="--w:14.71%;background:#EE8A3C" title="выводы: 10"></i><i style="--w:14.71%;background:#C98BE0" title="прогнозы: 10"></i><i style="--w:13.24%;background:#8C877F" title="допущения: 9"></i></div><ul class="wk-leg"><li><i style="background:#5FBF77"></i>факты <b>27</b></li><li><i style="background:#E8B34B"></i>гипотезы <b>12</b></li><li><i style="background:#EE8A3C"></i>выводы <b>10</b></li><li><i style="background:#C98BE0"></i>прогнозы <b>10</b></li><li><i style="background:#8C877F"></i>допущения <b>9</b></li></ul><p>68 записей; 12 замещены по ходу работы новыми формулировками — история сохраняется.</p></div><a class="wk-file" href="assets/docs/fitness/steps/01_research_plan.md" target="_blank" rel="noopener">Файл шага: 01_research_plan.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>04</span></div><div class="wk-card"><div class="wk-top"><h3>Сегменты</h3><code>pfs step discovery</code></div><p>Три сегмента и их задачи: новички с импульсной мотивацией, возвращающиеся к тренировкам и регулярные практики. Размеры честно помечены как пробел — внутренних данных нет.</p><a class="wk-file" href="assets/docs/fitness/steps/02_situation.md" target="_blank" rel="noopener">Файл шага: 02_situation.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>05</span></div><div class="wk-card"><div class="wk-top"><h3>Картина ситуации</h3><code>pfs step situation</code></div><p>Главный вывод неудобный: причина падения за полгода внешними данными не объясняется. Постоянные факторы известны — рынок теряет 39–58% на первом продлении, привычка складывается в среднем 66 дней, то есть дольше первого месяца. Пять пробелов с ценой и сроком их закрытия.</p><a class="wk-file" href="assets/docs/fitness/steps/02_situation.md" target="_blank" rel="noopener">Файл шага: 02_situation.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>06</span></div><div class="wk-card"><div class="wk-top"><h3>Варианты и red team</h3><code>pfs step options</code></div><p>Шесть содержательно разных вариантов, включая «оставить как есть» и «закрыть». Red team нашёл 7 возражений, и каждое изменило варианты: например, прогноз «+3–8 п.п.» без опоры убран, добавлена чувствительность — победителя между C и E определит диагностика, а не таблица.</p><div class="wk-viz"><small>Взвешенная оценка вариантов</small><ul class="wk-opts"><li class="wk-o"><span class="k">A</span><span class="n">Оставить как есть</span><span class="t"><i style="--w:48.0%"></i></span><b>2,40</b></li><li class="wk-o pick"><span class="k">B</span><span class="n">Сначала диагностика и быстрые шаги</span><span class="t"><i style="--w:71.0%"></i></span><b>3,55</b></li><li class="wk-o pick"><span class="k">C</span><span class="n">«Первые 6 недель» — продукт привычки</span><span class="t"><i style="--w:74.0%"></i></span><b>3,70</b></li><li class="wk-o"><span class="k">D</span><span class="n">Первый платный период под срок привычки</span><span class="t"><i style="--w:58.0%"></i></span><b>2,90</b></li><li class="wk-o"><span class="k">E</span><span class="n">Сменить привлечение и обещание</span><span class="t"><i style="--w:61.0%"></i></span><b>3,05</b></li><li class="wk-o"><span class="k">F</span><span class="n">Свернуть подписку или закрыть направление</span><span class="t"><i style="--w:20.0%"></i></span><b>1,00</b></li></ul></div><a class="wk-file" href="assets/docs/fitness/steps/03_options.md" target="_blank" rel="noopener">Файл шага: 03_options.md</a></div></li><li class="wk-step rx-r human"><div class="wk-n"><span>07</span></div><div class="wk-card"><div class="wk-top"><h3>Выбор</h3><code>pfs step choice</code><span class="wk-pause">Пауза: человек выбирает вариант</span></div><p>Рекомендация поэтапная: сейчас — B (диагностика, платёжная механика, опрос при отмене, сводка перед списанием), на комитете — C «Первые 6 недель», если подтвердится падение активации. Названы условия, при которых выбор меняется на E или D.</p><a class="wk-file" href="assets/docs/fitness/steps/03_options.md" target="_blank" rel="noopener">Файл шага: 03_options.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>08</span></div><div class="wk-card"><div class="wk-top"><h3>Стратегия</h3><code>pfs step strategy</code></div><p>Продуктовая стратегия с дорожной картой, экономикой и осознанными отказами; коммуникационная — с одной фразой: «Привычка тренироваться складывается не за месяц — первые недели мы пройдём вместе». Каждое обещание сверено с продуктом.</p><a class="wk-file" href="assets/docs/fitness/steps/04_product_strategy.md" target="_blank" rel="noopener">Файл шага: 04_product_strategy.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>09</span></div><div class="wk-card"><div class="wk-top"><h3>План проверки</h3><code>pfs step validation</code></div><p>Пять гипотез, у каждой — ожидаемое изменение, база сравнения, срок, контрметрики и критерий решения: от диагностики когорт до программы «Первые 6 недель».</p><a class="wk-file" href="assets/docs/fitness/steps/06_validation_plan.md" target="_blank" rel="noopener">Файл шага: 06_validation_plan.md</a></div></li><li class="wk-step rx-r"><div class="wk-n"><span>10</span></div><div class="wk-card"><div class="wk-top"><h3>Ревью качества</h3><code>pfs step review</code></div><p>Автопроверка и независимый аудитор доказательств: 78 из 100, ошибок 0, 11 предупреждений с объяснением, почему они допустимы.</p><a class="wk-file" href="assets/docs/fitness/steps/07_quality_review.md" target="_blank" rel="noopener">Файл шага: 07_quality_review.md</a></div></li><li class="wk-step rx-r human"><div class="wk-n"><span>11</span></div><div class="wk-card"><div class="wk-top"><h3>Решение</h3><code>pfs step decision</code><span class="wk-pause">Пауза: человек утверждает решение</span></div><p>Решение D001 принято владельцем: метрика — продление после первого месяца, цель +3 п.п. к базе в A/B к 30.09.2027; пересмотр 15.01.2027; четыре обязательства с ответственными и сроками.</p><div class="wk-viz"><small>Обязательства решения D001</small><ul class="wk-com"><li><b>K1</b><span>Выгрузки биллинга и аналитики, когорты продлений</span><em>Продуктовый аналитик · 18.12.2026</em></li><li><b>K2</b><span>Льготный период и удержание аккаунта в Google Play</span><em>Владелец платежей · 18.12.2026</em></li><li><b>K3</b><span>10–12 интервью с ушедшими</span><em>UX-исследователь · 15.01.2027</em></li><li><b>K4</b><span>Старт A/B сводки перед списанием</span><em>Продакт-менеджер подписки · 15.01.2027</em></li></ul></div></div></li><li class="wk-step rx-r"><div class="wk-n"><span>12</span></div><div class="wk-card"><div class="wk-top"><h3>Финальный пакет</h3><code>pfs step finish</code></div><p>Одна команда pfs finish собрала six-pager Gate 1 на русском и английском (MD, DOCX, PDF), полный отчёт, Excel-модели, роудмап и презентацию. Мониторинг обязательств — только по команде.</p><div class="wk-viz"><small>Что получил комитет</small><div class="rx-links"><a class="rx-dl rx-main" href="assets/docs/fitness/SIX_PAGER.pdf" target="_blank" rel="noopener">Six-pager Gate 1 (RU)</a><a class="rx-dl" href="assets/docs/fitness/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">Six-pager Gate 1 (EN)</a><a class="rx-dl" href="assets/docs/fitness/REPORT.docx" target="_blank" rel="noopener">Полный отчёт</a><a class="rx-dl" href="assets/docs/fitness/unit_economics.xlsx" target="_blank" rel="noopener">Юнит-экономика</a><a class="rx-dl" href="assets/docs/fitness/cohort_retention.xlsx" target="_blank" rel="noopener">Когорты</a><a class="rx-dl" href="assets/docs/fitness/roadmap.xlsx" target="_blank" rel="noopener">Роудмап</a><a class="rx-dl" href="assets/docs/fitness/deck.html" target="_blank" rel="noopener">Презентация</a></div></div></div></li></ol>
+</div>
+</section>
+<!--walk:end-->
 
 <script>
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -798,6 +582,18 @@ if (!REDUCED && matchMedia('(pointer:fine)').matches){
 })();
 </script>
 <!--cases-js:end-->
+
+<script>
+(function(){
+  var l=document.querySelector('.wk-list');if(!l)return;var bar=l.querySelector('.wk-line i');
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(RM){bar.style.setProperty('--p','100%');return}
+  var t=false;function f(){if(t)return;t=true;requestAnimationFrame(function(){
+    var b=l.getBoundingClientRect();var p=(innerHeight*0.6-b.top)/b.height;p=Math.max(0,Math.min(1,p));
+    bar.style.setProperty('--p',(p*100).toFixed(1)+'%');t=false})}
+  addEventListener('scroll',f,{passive:true});f();
+})();
+</script>
 </main>
 
 <footer>

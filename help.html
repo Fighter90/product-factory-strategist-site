@@ -283,7 +283,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
     <a href="#h-phrases" lang="ru">Управляющие фразы</a>
     <a href="#h-quickstart" lang="ru">Быстрый старт</a>
     <a href="#h-first" lang="ru">Первый проект</a>
-    <a href="#h-demo" lang="ru">Демо «Связь для близких» ★</a>
+    <a href="#h-demo" lang="ru">Демо-прогоны версии 1.5.1 ★</a>
 
     <div class="cap" lang="ru">Процесс</div>
     <a href="#h-workflow" lang="ru">Устройство цикла</a>
@@ -377,25 +377,16 @@ $ pfs new "Почему падает удержание" "запрос досл�
       </div>
 
     
-    <div class="faq rv" id="h-demo"><h3 lang="ru">Демо «Связь для близких»: как это сделано и что посмотреть</h3>
-      <p lang="ru">Полный сквозной прогон агента на брифе заказчика — <b>«Связь для близких и собственных устройств»</b> (услуги вымышленного мобильного оператора): 12 шагов, 5 вариантов, 20 ударов red team (15 возражений + 5 скрытых допущений), обе стратегии, six-pager в 4 форматах (RU/EN × MD/DOCX), 4 книги Excel, решение D001 — пилот 600 групп, <b>check --strict: 0 ошибок, ревью 98/100</b>. Проект: <code>projects/связь-для-близких-и-собственных-устройств/</code>; интерактивный разбор: <a href="demo.html">demo.html</a>.</p>
-      
-      <p lang="ru"><b>Что смотреть (по порядку):</b> <code>00_brief.md</code> → <code>01_research_plan.md</code> → <code>02_situation.md</code> → <code>03_options.md</code> (5 вариантов + 20 ударов red team) → <code>04/05</code> (стратегии) → <code>06_validation_plan.md</code> (пороги пилота, ~8–10 недель) → <code>BRIEF_RESPONSE.md</code> (ответ на бриф из 5 частей), <code>REPORT.md</code> и <b>SIX_PAGER / SIX_PAGER_EN</b> в .md / .docx; Excel — <code>outputs/attachments/</code>; вайрфрейм кабинета — <code>sources/raw/</code>; журнал шагов — <code>log.jsonl</code>.</p>
-      
-      <p lang="ru"><b>Как повторить:</b></p>
-      
-      <pre lang="ru">$ python3 -m tools.pfs use демо     # переключиться на демо
-$ python3 -m tools.pfs next        # что решать сейчас
-$ python3 -m tools.pfs check --strict
-# своя задача:
-$ python3 -m tools.pfs new "Название" "Запрос дословно"</pre>
-      <p lang="ru"><b>Сверка с заданием:</b> обязательный минимум (задача · материалы · исследование · ≥3 варианта с возражениями · обе стратегии · план проверки · workflow · порядок в знаниях · продолжение после перерыва · прозрачность) и дополнительный уровень (синтетика · медиа · данные · решения · пересмотр · маршрутизация · субагенты/хуки · MCP/CLI · устойчивость · переносимость · сравнение с чатом) — закрыты; полная таблица соответствия — в <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/README.md">README</a> и <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/docs/COMPLIANCE.md">docs/COMPLIANCE.md</a>.</p>
-      
-      <p lang="ru"><b>Ошибки по пути (честно):</b> рыночные оценки агрегаторов расходятся ×2 — записаны диапазонами [S006]; нумерация источников сдвинулась при перерегистрации — теги перепривязаны и перепроверены check --strict; часть ссылок C### при переносе съехала к соседним утверждениям — поймано сверкой реестра, исправлено. Человек помогал на трёх паузах: бриф, выбор варианта B, утверждение решения D001.</p>
-      
+    <div class="faq rv" id="h-demo"><h3 lang="ru">Демо-прогоны: как они сделаны и что посмотреть</h3>
+      <div lang="ru"><p>Два свежих прогона версии 1.5.1 в Claude Code на обычном ноутбуке, с нуля после <code>install.sh</code>, в режиме автопрогона (<code>PFS_AUTOPILOT=1</code>: на паузах агент принимает свой рекомендованный вариант и пишет это в журнал):</p><ul><li><b>«Удержание подписки домашних тренировок»</b>, на русском: 13 источников, 68 утверждений, 6 вариантов A–F, 7 возражений red team, решение D001 «сначала диагностика, затем “Первые 6 недель”», ревью 78/100, ошибок 0, около 25 минут. <a href="demo.html#work">Пошаговый разбор</a> · <a href="assets/docs/fitness/SIX_PAGER.pdf" target="_blank" rel="noopener">six-pager PDF</a> · <a href="assets/docs/fitness/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">EN</a></li><li><b>«Trial-to-paid decline in invoicing SaaS»</b>, целиком на английском: 16 источников, 54 утверждения, 6 вариантов, 10 возражений red team, решение D001 «триал под цикл счетов агентства за двухнедельной диагностикой», ревью 70/100, ошибок 0, около 19 минут. <a href="assets/docs/invoicing/SIX_PAGER.pdf" target="_blank" rel="noopener">six-pager PDF</a></li></ul><p><b>Что смотреть по порядку:</b> <code>00_brief.md</code> → <code>01_research_plan.md</code> → <code>02_situation.md</code> → <code>03_options.md</code> → <code>04/05</code> → <code>06_validation_plan.md</code> → <code>07_quality_review.md</code> → <code>SIX_PAGER</code> и <code>REPORT</code>. Все файлы и реестры — на странице <a href="materials.html">материалов</a>.</p><p><b>Как повторить у себя:</b></p><pre>$ git clone https://github.com/Fighter90/product-factory-strategist-agent
+$ cd product-factory-strategist-agent &amp;&amp; bash scripts/install.sh
+$ claude          # затем: /strategist и ваш запрос дословно
+# или вручную:
+$ python3 -m tools.pfs new "Название" "Запрос дословно"
+$ python3 -m tools.pfs finish   # после решения — весь пакет одной командой</pre><p><b>Что честно не доделано:</b> листы Excel подписаны по-русски даже в английском проекте; эвристика «мало текста в источнике» шумит; часть входов Excel помечена «ПРИМЕР» — их заменяют данными финансов.</p></div>
     </div>
 
-<div class="faq rv" id="h-workflow"><h3 lang="ru">Устройство цикла: 12 шагов и фазы</h3>
+    <div class="faq rv" id="h-workflow"><h3 lang="ru">Устройство цикла: 12 шагов и фазы</h3>
       <p lang="ru">Цикл = 12 шагов в четырёх фазах двойного алмаза: <b>Discover</b> (1–4) → <b>Define</b> (5–7) → <b>Develop</b> (8–10) → <b>Deliver</b> (11–12). У каждого шага: обязательные карты знаний (<code>pfs step</code> печатает какие), вопросный блок (<code>pfs questions &lt;шаг&gt;</code>), ворота качества и артефакт на выходе. Прогресс виден одной строкой: <code>Шаг N/12 · research · источники S001–S009 · дальше: ситуация</code>. Шаги 1, 7 и 11 — паузы человека: бриф, выбор варианта, утверждение решения.</p>
       <div lang="ru"><ol class="steps12"><li><span class="n">1</span>Бриф</li><div style="border:1px solid var(--line2);border-radius:14px;background:var(--card);padding:14px 18px;margin:10px 0 16px">
 <p lang="ru" style="margin:0 0 8px;color:var(--text)"><b style="color:var(--strong)">Материалы агента</b> — карты знаний RU/EN (111 + 111), шаблоны документов, рубрики оценки — лежат в отдельном <b style="color:var(--strong)">открытом репозитории</b> <a href="https://github.com/Fighter90/product-factory-strategist-base" style="color:var(--accent)">product-factory-strategist-base</a> и в код агента не входят.</p>
@@ -429,7 +420,7 @@ $ python3 -m tools.pfs new "Название" "Запрос дословно"</p
       </div>
 
     <div class="faq rv" id="h-step6"><h3><span class="lbl" lang="ru">шаг 7</span><span lang="ru">Выбор — пауза человека</span></h3>
-      <p lang="ru"><b>Агент:</b> показывает сравнение вариантов (критерии, экономика, риски) и одну рекомендацию, затем спрашивает — <code>pfs ask "Какой вариант принимаем?" --options "A,B,C"</code>. <b>Человек:</b> <span class="pause">выбирает вариант</span> — ответ сохраняется в state.json и становится основанием стратегий и решения D### (как в демо «Связь для близких»: выбор B «Предупреждение до перебоя»). Никакие стратегии не пишутся до выбора.</p>
+      <p lang="ru"><b>Агент:</b> показывает сравнение вариантов (критерии, экономика, риски) и одну рекомендацию, затем спрашивает — <code>pfs ask "Какой вариант принимаем?" --options "A,B,C"</code>. <b>Человек:</b> <span class="pause">выбирает вариант</span> — ответ сохраняется в state.json и становится основанием стратегий и решения D### (как в демо-прогоне «Удержание подписки»: сейчас B, затем C «Первые 6 недель»). Никакие стратегии не пишутся до выбора.</p>
       </div>
 
     <div class="faq rv" id="h-step7"><h3><span class="lbl" lang="ru">шаг 8</span><span lang="ru">Стратегии</span></h3>

@@ -12,7 +12,7 @@
      страница без брейкпоинтов @media.
   6. Счётчики на страницах против vendor/meta.json (N_MAPS, N_TESTS, ...).
   7. Баланс тегов HTML (незакрытые/лишние закрывающие).
-  8. Демо-раздел: название проекта в demo.html; если не «Связь для близких» —
+  8. Демо-раздел: название проекта в demo.html; если не актуальный демо-прогон (DEMO_TITLES) —
      предупреждение pending (--strict-demo переводит в ошибку).
 
 Код возврата: 0 — чисто (pending-предупреждение не влияет), 1 — есть находки.
@@ -27,6 +27,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+# демо-разбор: актуальный прогон v1.5.1 (RU — «Удержание подписки…», EN — «Trial-to-paid…»)
+DEMO_TITLES = ["Удержание подписки домашних тренировок", "Trial-to-paid decline in invoicing SaaS"]
 
 BRANDS = ["мегафон", "магистрат", "вшэ", "ниу", "авито"]
 
@@ -171,7 +174,7 @@ def parse_counters(root: Path) -> dict[str, list[int]]:
 def extract_demo_title(demo_page: Path) -> str:
     if not demo_page.exists():
         return ""
-    m = re.search(r"<h1[^>]*>(.*?)</h1>", read_text(demo_page), re.S)
+    m = re.search(r"<title>(.*?)</title>", read_text(demo_page), re.S) or re.search(r"<h1[^>]*>(.*?)</h1>", read_text(demo_page), re.S)
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
 
 
@@ -224,7 +227,7 @@ def run(root: Path, repo: Path | None, strict_demo: bool) -> tuple[dict, int]:
                                        "vendor": vendor[name], "page": "*"})
 
     demo_title = extract_demo_title(root / "demo.html")
-    demo_pending = "Связь для близких" not in demo_title
+    demo_pending = not any(t in demo_title for t in DEMO_TITLES)
 
     report = {
         "pages_scanned": len(pages),
@@ -278,7 +281,7 @@ def print_human(report: dict) -> None:
         print(f"  · {name}: {values}")
     demo = report["demo"]
     if demo["pending"]:
-        print(f"⚠ демо-проект снапшота: «{demo['title'] or '?'}» — ожидается «Связь для близких»")
+        print(f"⚠ демо-проект снапшота: «{demo['title'] or '?'}» — ожидается один из {DEMO_TITLES}")
     else:
         print(f"✓ демо-проект: «{demo['title']}»")
 

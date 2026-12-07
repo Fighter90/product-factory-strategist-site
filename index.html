@@ -233,6 +233,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 .rx-bg .o3{width:min(460px,70vw);height:min(460px,70vw);left:30%;bottom:-180px;background:radial-gradient(circle,rgba(238,138,60,.12),transparent 65%)}
 .rx-bg .grid{inset:0;border-radius:0;filter:none;background-image:radial-gradient(rgba(214,210,204,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .rx .rx-head{margin-bottom:56px}
+.rx .rx-h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:500;color:#F1EEE9;margin:0}
 .rx .rx-head code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:#F1EEE9;background:rgba(238,138,60,.12);border:1px solid rgba(238,138,60,.28);padding:1px 7px;border-radius:7px}
 .rx-list{display:flex;flex-direction:column;gap:28px}
 .rx-case{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;padding:38px;border:1px solid rgba(214,210,204,.16);border-radius:26px;background:linear-gradient(160deg,rgba(26,21,17,.92),rgba(18,16,14,.88));box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
@@ -480,70 +481,60 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
   </div>
 </section>
 
+<!--proof:start-->
 <section id="proof" aria-labelledby="proof-h">
   <div class="wrap">
     <div class="head">
       <div class="label">Цепочка доказательств</div>
-      <h2 id="proof-h">Фрагменты реальной работы <span class="acc">демо-проекта «Связь для близких»</span></h2>
-      <p>Ниже — настоящие данные из реестра демо-проекта: сессия, утверждение с источником и расчёт. Ничего не нарисовано «для красоты».</p>
+      <h2 id="proof-h">Фрагменты реальной работы <span class="acc">демо-прогона «Удержание подписки»</span></h2>
+      <p>Ниже — данные из реестра прогона 7 декабря 2026 года: идентификаторы, числа и формулировки взяты из claims.jsonl и 03_options.md. Сессия сокращена, но ничего не дорисовано.</p>
     </div>
     <div class="proof">
-      <div class="term" aria-label="Фрагмент сессии агента в демо-проекте">
+      <div class="term" aria-label="Сокращённая сессия демо-прогона">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <pre><span class="p">$</span> pfs new "Связь для близких и собственных устройств" "Ваша команда отвечает за услуги вымышленного мобильного оператора. Одни клиенты помогают близким со связью…"
-<span class="a">Шаг 1/12 · intake</span> · бриф подтверждён · дальше: sources
-<span class="a">Шаг 2/12 · sources</span> · 4 источника · 0 запрещённых доменов · дальше: research
-<span class="p">$</span> pfs claim add "500 ₽ валовой прибыли за доп. оплаченный месяц; +6 млн ₽ = 12 000 мес" --kind fact --source S001 --grade A
-<span class="hi">C003 · факт · сила A · цитата сохранена</span>
-<span class="a">Шаг 3/12 · research</span> · 26 утверждений в реестре · дальше: discovery
-<span class="p">&gt;</span> стоп — пауза: состояние в файлах, новый чат продолжит с шага 3</pre>
+        <pre><span class="p">$</span> pfs new "Удержание подписки домашних тренировок" "Сервис домашних тренировок по подписке: за последние полгода всё меньше пользователей продлевают подписку после первого месяца…"
+<span class="a">Шаг 1/12 · intake</span> · бриф подтверждён (автопрогон) · дальше: sources
+<span class="a">Шаг 2/12 · sources</span> · 13 источников · 0 запрещённых доменов
+<span class="p">$</span> pfs claim add "На первом продлении месячные подписки теряют 39–58% подписчиков" --kind fact --source S002 --grade B --quote "monthly drops 39–58%"
+<span class="hi">C006 · факт · сила B · цитата сохранена</span>
+<span class="p">$</span> pfs claim supersede "…доля продлений не восстановится сама (прогноз на гипотезе)" --id C041 --reason "red team"
+<span class="hi">C051 замещает C041 · история сохранена</span>
+<span class="a">Шаг 10/12 · review</span> · 78/100 · ошибок 0
+<span class="p">$</span> pfs finish
+<span class="a">готово</span> · six-pager RU и EN · REPORT · Excel · презентация</pre>
       </div>
       <div class="proof-side">
         <div class="claim">
-          <div class="tags"><span class="tag a">C003 · факт</span><span class="tag">сила A</span><span class="tag">источник S001</span></div>
-          <p>Учебная ставка: 500 руб. валовой прибыли за один дополнительный оплаченный месяц одного номера; для прибавки 6 млн руб. без новых прямых расходов нужно 12 000 доп. оплаченных месяцев</p>
-          <div class="chain">
-            <span class="chip a"><em>C003</em> · факт · сила A</span><span aria-hidden="true" class="muted">→</span>
-            <span class="chip"><em>S001</em> · бриф заказчика · 2026-11-19</span><span aria-hidden="true" class="muted">→</span>
-            <span class="chip">six-pager · FAQ-1 · Анализ текущего состояния</span>
-          </div>
+          <div class="tags"><span class="tag a">C006 · факт</span><span class="tag">сила B</span><span class="tag">источник S002</span></div>
+          <p>На первом продлении месячные подписки теряют 39–58% подписчиков</p>
+          <div class="chain"><span class="chip a"><em>C006</em> · факт · сила B</span><span aria-hidden="true" class="muted">→</span><span class="chip"><em>S002</em> · отчёт о первом продлении · 2026-12-07</span><span aria-hidden="true" class="muted">→</span><span class="chip"><em>C026</em> · вывод: списание раньше привычки</span><span aria-hidden="true" class="muted">→</span><span class="chip">six-pager · FAQ 1</span></div>
         </div>
         <div class="xl">
-          <div class="label" style="margin-bottom:10px">Excel · unit-econ</div>
-          <table>
-            <tr><td>Ставка за доп. оплаченный месяц</td><td>500 ₽</td></tr>
-            <tr><td>Нужно месяцев (разрыв 6 млн ₽)</td><td>12 000</td></tr>
-            <tr><td>Осн. ход: 5 500 × 3 мес × 500 ₽ − 1,5 млн</td><td>+6,75 млн ₽</td></tr>
-            <tr><td>Итог года (осн. ход)</td><td>285,8 млн ₽</td></tr>
-          </table>
-          <p class="muted" style="margin:10px 0 0;font-size:13px">Значения можно поменять — формулы пересчитаются.</p>
+          <div class="label" style="margin-bottom:10px">03_options · взвешенная оценка</div>
+          <table><tr><td>A · Оставить как есть</td><td>2,40</td></tr><tr><td>B · Диагностика и быстрые шаги</td><td>3,55</td></tr><tr><td>C · «Первые 6 недель»</td><td>3,70</td></tr><tr><td>E · Сменить привлечение</td><td>3,05</td></tr></table>
+          <p class="muted" style="margin:10px 0 0;font-size:13px">Если активация по когортам стабильна, C падает до 3,35 и первым становится B — чувствительность в документе.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
+<!--proof:end-->
 
+<!--demo:start-->
 <section id="demo" aria-labelledby="demo-h">
   <div class="wrap demo">
     <div class="head" style="margin:0">
-      <div class="label">Демо-проект</div>
-      <h2 id="demo-h">Демо-разбор: «Связь для близких» — <span class="acc">предупреждение до перебоя</span></h2>
-      <p>Задача руководителя дословно: «Ваша команда отвечает за услуги вымышленного мобильного оператора. Одни клиенты помогают близким со связью. Другие обслуживают несколько собственных номеров…» Числа — из проекта, не руками.</p>
-      <div><a class="pill pill-b pill-sm" href="demo.html" data-goal="cta_demo_click">Открыть разбор<span class="arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <div class="label">Демо-прогон</div>
+      <h2 id="demo-h">«Удержание подписки домашних тренировок»: <span class="acc">от запроса до решения</span></h2>
+      <p>Запрос руководителя дословно: «За последние полгода всё меньше пользователей продлевают подписку после первого месяца. Нужно понять, что происходит, что менять в продукте и что сказать пользователям». Реальный прогон версии 1.5.1; все числа — из файлов проекта.</p>
+      <div><a class="pill pill-b pill-sm" href="demo.html#work" data-goal="cta_demo_click">Открыть разбор<span class="arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
     </div>
     <div>
-      <!-- числа подставляет scripts/build_svyaz.py из проекта «Связь для близких» -->
-      <dl class="stats">
-        <div><dt><span>источников</span></dt><dd style="margin:0"><b>4</b></dd></div>
-        <div><dt><span>утверждений, из них факты — 10</span></dt><dd style="margin:0"><b>26</b></dd></div>
-        <div><dt><span>вариантов A–E, включая «закрыть»</span></dt><dd style="margin:0"><b>A–E</b></dd></div>
-        <div><dt><span>возражений и скрытых допущений red team</span></dt><dd style="margin:0"><b>15 + 5</b></dd></div>
-        <div><dt><span>выбор: «Предупреждение до перебоя»</span></dt><dd style="margin:0"><b>B</b></dd></div>
-        <div><dt><span>пересмотр решения D001</span></dt><dd style="margin:0"><b>2027-04-30</b></dd></div>
-      </dl>
+      <dl class="stats"><div><dt><span>источников</span></dt><dd style="margin:0"><b>13</b></dd></div><div><dt><span>утверждений, из них факты — 27</span></dt><dd style="margin:0"><b>68</b></dd></div><div><dt><span>шесть вариантов, включая «закрыть»</span></dt><dd style="margin:0"><b>A–F</b></dd></div><div><dt><span>возражений red team изменили варианты</span></dt><dd style="margin:0"><b>7</b></dd></div><div><dt><span>выбор: диагностика, затем «Первые 6 недель»</span></dt><dd style="margin:0"><b>B → C</b></dd></div><div><dt><span>ревью качества, ошибок 0</span></dt><dd style="margin:0"><b>78/100</b></dd></div></dl>
     </div>
   </div>
 </section>
+<!--demo:end-->
 
 <section id="video" aria-labelledby="vid-h">
   <div class="wrap">
@@ -632,7 +623,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 </div>
 </article>
     </div>
-    <p class="rx-arch rx-r">Архив: ранние версии формата — <a href="assets/docs/school/SIX_PAGER.pdf" target="_blank" rel="noopener">детская школа программирования, Gate 1</a> · <a href="assets/docs/svyaz/gate1/SIX_PAGER.pdf" target="_blank" rel="noopener">«Связь для близких», Gate 1</a> · <a href="demo.html#work">пошаговый разбор «Связи для близких»</a></p>
   </div>
 </section>
 <!--cases:end-->

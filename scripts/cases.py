@@ -263,7 +263,7 @@ def section_html(lang: str, a: str, *, landing: bool) -> str:
     inner = (f'<div class="rx-bg" aria-hidden="true"><span class="o1" data-par="-0.12"></span>'
              f'<span class="o2" data-par="0.08"></span><span class="o3" data-par="-0.05"></span><span class="grid"></span></div>\n'
              f'  <div class="wrap rx-wrap">\n{head}    <div class="rx-list">\n{cases}\n    </div>\n'
-             f'    <p class="rx-arch rx-r">{T["arch"]} {arch}</p>\n  </div>\n')
+             f'  </div>\n')
     if landing:
         return (f'{MARK_HTML[0]}\n<section id="reports" class="rx" aria-labelledby="rep-h">\n  {inner}</section>\n{MARK_HTML[1]}')
     return (f'{MARK_HTML[0]}\n<section id="runs" class="rx" aria-labelledby="rep-h">\n  {inner}</section>\n{MARK_HTML[1]}')
@@ -280,6 +280,7 @@ CSS = r"""
 .rx-bg .o3{width:min(460px,70vw);height:min(460px,70vw);left:30%;bottom:-180px;background:radial-gradient(circle,rgba(238,138,60,.12),transparent 65%)}
 .rx-bg .grid{inset:0;border-radius:0;filter:none;background-image:radial-gradient(rgba(214,210,204,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .rx .rx-head{margin-bottom:56px}
+.rx .rx-h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:500;color:#F1EEE9;margin:0}
 .rx .rx-head code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;color:#F1EEE9;background:rgba(238,138,60,.12);border:1px solid rgba(238,138,60,.28);padding:1px 7px;border-radius:7px}
 .rx-list{display:flex;flex-direction:column;gap:28px}
 .rx-case{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;padding:38px;border:1px solid rgba(214,210,204,.16);border-radius:26px;background:linear-gradient(160deg,rgba(26,21,17,.92),rgba(18,16,14,.88));box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
@@ -461,10 +462,8 @@ def apply_demo_template(path: Path) -> None:
     for m in MARK_HTML:
         ru = ru.replace(m, "")
         en = en.replace(m, "")
-    divider = ('\n<div class="rx-div"><div class="wrap"><span class="label" lang="ru">Пошаговый разбор одного прогона</span>'
-               '<span class="label" lang="en">Step-by-step walkthrough of one run</span>'
-               '<h2 lang="ru">«Связь для близких»: <span class="acc">все 12 шагов</span></h2>'
-               '<h2 lang="en">Connection for Loved Ones: <span class="acc">all 12 steps</span></h2></div></div>\n')
+    # marks where the old walkthrough starts; scripts/walkthrough.py replaces everything from here in the built page
+    divider = '\n<div class="rx-div"></div>\n'
     payload = "\n" + ru.strip() + "\n" + en.strip() + divider
     text = _put_between(text, MARK_HTML, payload, '<div id="bar"></div>', before=False)
     css = CSS + (".pbody .rx{padding:96px 0 70px;border-top:0}.pbody .rx .head{display:flex;flex-direction:column;gap:14px;max-width:820px}"
