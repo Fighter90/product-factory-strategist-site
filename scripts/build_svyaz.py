@@ -1436,29 +1436,53 @@ def landing_tutors_fixes() -> list:
     return [("site/index.html",) + card("ru"), ("site/en/index.html",) + card("en")]
 
 
+YOUTUBE = {"ru": "j1-geBk93I0", "en": "hSKOalYlPNY"}
+
+
+def _video_section(lang: str, youtube: bool) -> str:
+    """Раздел «Видео-обзор»: youtube=False — прежняя версия с mp4 на сайте, True — встраивание YouTube."""
+    a = "" if lang == "ru" else "../"
+    other_lang = "en" if lang == "ru" else "ru"
+    other_href = (f"https://youtu.be/{YOUTUBE[other_lang]}" if youtube
+                  else f"{a}assets/video/strategist-{other_lang}.mp4")
+    if lang == "ru":
+        label, h2, p, other_t = ("Видео-обзор", 'Реальный прогон агента <span class="acc">в Claude Code</span>',
+            "Три минуты: установка, запрос руководителя, источники и реестр доказательств, варианты и red team, "
+            "six-pager Gate 1 и полный пакет для комитета. Документы этого прогона — в разделе «Отчёты» ниже.",
+            "Watch in English")
+    else:
+        label, h2, p, other_t = ("Video overview", 'A real agent run <span class="acc">in Claude Code</span>',
+            "Three minutes: installation, the product lead's request, sources and the evidence register, options and red team, "
+            "the Gate 1 six-pager and the full committee package. The documents of this run are in Reports below.",
+            "Watch in Russian")
+    other = f'<a href="{other_href}" target="_blank" rel="noopener">{other_t}</a>'
+    if youtube:
+        title = "Стратег Фабрики продуктов — видео-обзор" if lang == "ru" else "Product Factory Strategist — video overview"
+        player = (f'      <iframe src="https://www.youtube-nocookie.com/embed/{YOUTUBE[lang]}?rel=0" title="{title}" '
+                  'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+                  'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen '
+                  'style="width:100%;display:block;aspect-ratio:16/9;border:0"></iframe>\n')
+    else:
+        player = (f'      <video controls preload="metadata" playsinline poster="{a}assets/video/strategist-{lang}-cover.jpg" '
+                  f'src="{a}assets/video/strategist-{lang}.mp4" style="width:100%;display:block;aspect-ratio:16/9"></video>\n')
+    return ('<section id="video" aria-labelledby="vid-h">\n  <div class="wrap">\n    <div class="head">\n'
+            f'      <div class="label">{label}</div>\n      <h2 id="vid-h">{h2}</h2>\n      <p>{p} {other}.</p>\n    </div>\n'
+            '    <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000">\n'
+            + player +
+            '    </div>\n  </div>\n</section>\n\n<section id="reports" aria-labelledby="rep-h">')
+
+
+def landing_youtube_fixes() -> list:
+    """Видео-обзор: mp4 с сайта → встраивание YouTube (ролики на канале автора). Применяется до landing_video_fixes."""
+    return [("site/index.html", _video_section("ru", False), _video_section("ru", True)),
+            ("site/en/index.html", _video_section("en", False), _video_section("en", True))]
+
+
 def landing_video_fixes() -> list:
-    """Лендинг: раздел «Видео-обзор» перед «Отчётами» — реальный прогон агента в Claude Code (RU/EN)."""
-    def sec(lang):
-        a = "" if lang == "ru" else "../"
-        if lang == "ru":
-            label, h2, p, other = ("Видео-обзор", 'Реальный прогон агента <span class="acc">в Claude Code</span>',
-                "Три минуты: установка, запрос руководителя, источники и реестр доказательств, варианты и red team, "
-                "six-pager Gate 1 и полный пакет для комитета. Документы этого прогона — в разделе «Отчёты» ниже.",
-                f'<a href="{a}assets/video/strategist-en.mp4" target="_blank" rel="noopener">Watch in English</a>')
-        else:
-            label, h2, p, other = ("Video overview", 'A real agent run <span class="acc">in Claude Code</span>',
-                "Three minutes: installation, the product lead's request, sources and the evidence register, options and red team, "
-                "the Gate 1 six-pager and the full committee package. The documents of this run are in Reports below.",
-                f'<a href="{a}assets/video/strategist-ru.mp4" target="_blank" rel="noopener">Watch in Russian</a>')
-        return ('<section id="video" aria-labelledby="vid-h">\n  <div class="wrap">\n    <div class="head">\n'
-                f'      <div class="label">{label}</div>\n      <h2 id="vid-h">{h2}</h2>\n      <p>{p} {other}.</p>\n    </div>\n'
-                '    <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000">\n'
-                f'      <video controls preload="metadata" playsinline poster="{a}assets/video/strategist-{lang}-cover.jpg" '
-                f'src="{a}assets/video/strategist-{lang}.mp4" style="width:100%;display:block;aspect-ratio:16/9"></video>\n'
-                '    </div>\n  </div>\n</section>\n\n<section id="reports" aria-labelledby="rep-h">')
+    """Лендинг: раздел «Видео-обзор» перед «Отчётами» — реальный прогон агента в Claude Code (RU/EN), YouTube."""
     return [
-        ("site/index.html", '<section id="reports" aria-labelledby="rep-h">', sec("ru")),
-        ("site/en/index.html", '<section id="reports" aria-labelledby="rep-h">', sec("en")),
+        ("site/index.html", '<section id="reports" aria-labelledby="rep-h">', _video_section("ru", True)),
+        ("site/en/index.html", '<section id="reports" aria-labelledby="rep-h">', _video_section("en", True)),
     ]
 
 
@@ -1469,7 +1493,7 @@ def apply_fixes(fixes: list, base: str, superseded_by: list | None = None) -> No
     for path, old, new in fixes:
         p = ROOT / path
         text = p.read_text(encoding="utf-8")
-        if new in text:  # уже применено (новый фрагмент может содержать старый — вставка раздела)
+        if new in text or any(n in text for n in later):  # уже применено (в т. ч. поверх — более поздней парой)
             print(f"{path}: уже применено, пропуск")
             continue
         if old in text:
@@ -1565,8 +1589,9 @@ def main() -> int:
     apply_fixes(index_fixes(), "index")
     apply_fixes(landing_memo_fixes(), "landing-memo", superseded_by=landing_gate_fixes())
     apply_fixes(landing_gate_fixes(), "landing-gate")
-    apply_fixes(landing_reports_fixes(), "landing-reports")
-    apply_fixes(landing_video_fixes(), "landing-video")
+    apply_fixes(landing_reports_fixes(), "landing-reports", superseded_by=landing_tutors_fixes())
+    apply_fixes(landing_youtube_fixes(), "landing-youtube")
+    apply_fixes(landing_video_fixes(), "landing-video", superseded_by=landing_youtube_fixes())
     apply_fixes(landing_tutors_fixes(), "landing-tutors")
     out = ROOT / "site"
     written = build_pages(out)
