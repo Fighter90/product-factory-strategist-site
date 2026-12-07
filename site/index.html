@@ -444,6 +444,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
   </div>
 </section>
 
+<section id="video" aria-labelledby="vid-h">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Видео-обзор</div>
+      <h2 id="vid-h">Реальный прогон агента <span class="acc">в Claude Code</span></h2>
+      <p>Три минуты: установка, запрос руководителя, источники и реестр доказательств, варианты и red team, six-pager Gate 1 и полный пакет для комитета. Документы этого прогона — в разделе «Отчёты» ниже. <a href="assets/video/strategist-en.mp4" target="_blank" rel="noopener">Watch in English</a>.</p>
+    </div>
+    <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000">
+      <video controls preload="metadata" playsinline poster="assets/video/strategist-ru-cover.jpg" src="assets/video/strategist-ru.mp4" style="width:100%;display:block;aspect-ratio:16/9"></video>
+    </div>
+  </div>
+</section>
+
 <section id="reports" aria-labelledby="rep-h">
   <div class="wrap">
     <div class="head">
@@ -452,6 +465,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
       <p>Всё ниже — результат прогона агента, без ручной вёрстки. Пустой шаблон Gate 1 и Excel-модели — в <a href="materials.html#memo">материалах</a>.</p>
     </div>
     <div class="grid">
+      <article class="card">
+        <h3>Репетиторы онлайн — прогон из видео-обзора</h3>
+        <p>Реальный прогон в Claude Code: доля повторных записей упала с 46% до 31%. 11 источников, 54 утверждения, 6 вариантов; рекомендация — пакет для пары после первого урока. Six-pager Gate 1 на русском и английском.</p>
+        <p style="margin-top:auto"><a href="assets/docs/tutors/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · <a href="assets/docs/tutors/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · <a href="assets/docs/tutors/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN-прогон)</a> · <a href="assets/docs/tutors/roadmap.xlsx" target="_blank" rel="noopener">Роудмап (Excel)</a></p>
+      </article>
       <article class="card">
         <h3>Детская онлайн-школа программирования — 6 Pager Gate 1</h3>
         <p>Полный прогон агента: 15 открытых источников, 6 вариантов, выбор — подписка вместо пакетов уроков. Защита на Gate 1 с пятью гипотезами до Gate 2.</p>
@@ -476,7 +494,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
     <div class="head" style="margin:0 auto 48px;text-align:center;align-items:center">
       <div class="label">Архитектура</div>
       <h2 id="arch-h">Гарантии — не в промптах, <span class="acc">а в коде и файлах</span></h2>
-      <p>Автотесты CLI (1004) проверяют ядро после каждого изменения. Состояние проекта лежит в файлах рядом с кодом — работа переживает перерыв и переезд между средами.</p>
+      <p>Автотесты CLI (999) проверяют ядро после каждого изменения. Состояние проекта лежит в файлах рядом с кодом — работа переживает перерыв и переезд между средами.</p>
     </div>
     <div class="stack">
       <div class="layer"><span class="n">1</span><div><b>Среда · AGENTS.md</b><small>правила: источник у каждого числа, синтетика — только гипотезы, существенное решает человек · навыков: 102 · субагентов: 10 · хуков: 6</small></div></div>

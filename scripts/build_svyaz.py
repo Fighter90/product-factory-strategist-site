@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as bs  # filter_lang, LANGSWITCH, I18N_DIR, SITE_SRC, PAGE_DICT, BuildError
 
 PROJ = "связь-для-близких-и-собственных-устройств"
-GH = "https://github.com/Fighter90/product-factory-strategist"
+GH = "https://github.com/Fighter90/product-factory-strategist-agent"
 GH_BLOB = GH + "/blob/main"
 P = quote(PROJ)
 
@@ -120,21 +120,19 @@ u("demo_page", "k023",
 u("demo_page", "k024", "", "")
 u("demo_page", "k025", "", "")
 u("demo_page", "k026",
-  '<span lang="ru">svyaz-overview — видео · RU · 4:20</span>',
-  '<span lang="en">svyaz-overview — video · RU · 4:20</span>')
+  '<span lang="ru">Видео-обзор · RU · реальный прогон в Claude Code</span>',
+  '<span lang="en">Video overview · RU · a real run in Claude Code</span>')
 u("demo_page", "k027",
-  '<div class="shot-cap" lang="ru">Сквозной прогон «Связь для близких» за 4 минуты: задача, реестр '
-  'утверждений, red team, решение D001 с пилотом 600 групп.</div>',
-  '<div class="shot-cap" lang="en">The end-to-end run in 4 minutes: the task, the claim registry, '
-  'the red team, decision D001 with the 600-group pilot.</div>')
+  '<div class="shot-cap" lang="ru">Реальный прогон агента в Claude Code от запроса до six-pager Gate 1: '
+  'источники, реестр утверждений, варианты и red team, финальный пакет.</div>',
+  '<div class="shot-cap" lang="en">A real agent run in Claude Code from the request to the Gate 1 six-pager: '
+  'sources, the claim register, options and red team, the final package.</div>')
 u("demo_page", "k028",
-  '<span lang="ru">svyaz-overview — видео · EN · 4:14</span>',
-  '<span lang="en">svyaz-overview — video · EN · 4:14</span>')
+  '<span lang="ru">Видео-обзор · EN · реальный прогон в Claude Code</span>',
+  '<span lang="en">Video overview · EN · a real run in Claude Code</span>')
 u("demo_page", "k029",
-  '<div class="shot-cap" lang="ru">Тот же прогон на английском — six-pager, Excel и реестры '
-  'существуют в двух языках.</div>',
-  '<div class="shot-cap" lang="en">The same run in English — the six-pager, Excel and registries '
-  'exist in two languages.</div>')
+  '<div class="shot-cap" lang="ru">То же на английском — отдельный англоязычный прогон агента.</div>',
+  '<div class="shot-cap" lang="en">The same in English — a separate English-language agent run.</div>')
 u("demo_page", "k030",
   '<span lang="ru">Вайрфрейм: кабинет семьи · S004</span>',
   '<span lang="en">Wireframe: family dashboard · S004</span>')
@@ -555,16 +553,16 @@ u("help_page", "k085",
   'продолжение после перерыва · прозрачность) и дополнительный уровень (синтетика · медиа · данные · '
   'решения · пересмотр · маршрутизация · субагенты/хуки · MCP/CLI · устойчивость · переносимость · '
   'сравнение с чатом) — закрыты; полная таблица соответствия — в '
-  '<a href="https://github.com/Fighter90/product-factory-strategist/blob/main/README.md">README</a> '
-  'и <a href="https://github.com/Fighter90/product-factory-strategist/blob/main/docs/COMPLIANCE.md">'
+  '<a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/README.md">README</a> '
+  'и <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/docs/COMPLIANCE.md">'
   'docs/COMPLIANCE.md</a>.</p>',
   '<p lang="en"><b>Compliance check:</b> the mandatory minimum (task · materials · research · ≥3 '
   'options with objections · both strategies · validation plan · workflow · knowledge order · '
   'continuation after a break · transparency) and the extra level (synthetic data · media · data · '
   'decisions · review · routing · subagents/hooks · MCP/CLI · robustness · portability · comparison '
   'with a chat) — all closed; the full mapping is in '
-  '<a href="https://github.com/Fighter90/product-factory-strategist/blob/main/README.md">README</a> '
-  'and <a href="https://github.com/Fighter90/product-factory-strategist/blob/main/docs/COMPLIANCE.md">'
+  '<a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/README.md">README</a> '
+  'and <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/docs/COMPLIANCE.md">'
   'docs/COMPLIANCE.md</a>.</p>')
 u("help_page", "k102",
   '<p lang="ru"><b>Агент:</b> показывает сравнение вариантов (критерии, экономика, риски) и одну '
@@ -675,16 +673,16 @@ u("materials_page", "k041",
   '<p class="lead rv d1" lang="en">The run overview video in two languages, the family dashboard '
   'wireframe (S004), and the agent architecture diagram.</p>')
 u("materials_page", "k042",
-  '<span lang="ru">svyaz-overview — видео · RU · 4:20</span>',
-  '<span lang="en">svyaz-overview — video · RU · 4:20</span>')
+  '<span lang="ru">Видео-обзор · RU · реальный прогон в Claude Code</span>',
+  '<span lang="en">Video overview · RU · a real run in Claude Code</span>')
 u("materials_page", "k043",
   '<div class="shot-cap" lang="ru">Сквозной прогон за 4 минуты: задача, реестр утверждений, '
   'red team, решение D001 с пилотом 600 групп.</div>',
   '<div class="shot-cap" lang="en">The run in 4 minutes: the task, the claim registry, the red team, '
   'decision D001 with the 600-group pilot.</div>')
 u("materials_page", "k044",
-  '<span lang="ru">svyaz-overview — видео · EN · 4:14</span>',
-  '<span lang="en">svyaz-overview — video · EN · 4:14</span>')
+  '<span lang="ru">Видео-обзор · EN · реальный прогон в Claude Code</span>',
+  '<span lang="en">Video overview · EN · a real run in Claude Code</span>')
 u("materials_page", "k045",
   '<div class="shot-cap" lang="ru">Тот же прогон на английском: six-pager и реестры существуют '
   'в двух языках.</div>',
@@ -754,17 +752,16 @@ u("materials_page", "k066",
   'Ones and personal devices": services of a fictional mobile operator for family groups and '
   'owners of several numbers.</p>')
 u("materials_page", "k067",
-  '<h3 lang="ru">Видео-обзор прогона</h3>',
-  '<h3 lang="en">The run overview video</h3>')
+  '<h3 lang="ru">Видео-обзор агента</h3>',
+  '<h3 lang="en">The agent video overview</h3>')
 u("materials_page", "k068",
-  '<p lang="ru">Обзор на русском (4:20) и английском (4:14): задача, реестр утверждений, red team, '
-  'решение с пилотом 600 групп. Видео лежат в репозитории и смотрятся прямо со страницы.</p>',
-  '<p lang="en">An overview in Russian (4:20) and English (4:14): the task, the claim registry, the '
-  'red team, the decision with the 600-group pilot. The videos live in the repository and play '
-  'right on the page.</p>')
+  '<p lang="ru">Обзор на русском и английском: реальный прогон агента в Claude Code, реестр доказательств, '
+  'варианты и red team, six-pager Gate 1. Видео смотрятся прямо со страницы.</p>',
+  '<p lang="en">An overview in Russian and English: a real agent run in Claude Code, the evidence register, '
+  'options and red team, the Gate 1 six-pager. The videos play right on the page.</p>')
 u("materials_page", "k069",
-  '<span lang="ru">svyaz-overview-ru.mp4 · svyaz-overview-en.mp4 · постеры PNG</span>',
-  '<span lang="en">svyaz-overview-ru.mp4 · svyaz-overview-en.mp4 · PNG posters</span>')
+  '<span lang="ru">strategist-ru.mp4 · strategist-en.mp4 · обложки JPG</span>',
+  '<span lang="en">strategist-ru.mp4 · strategist-en.mp4 · JPG covers</span>')
 u("materials_page", "k070",
   '<span lang="ru">Открыть папку проекта на GitHub</span>',
   '<span lang="en">Open the project folder on GitHub</span>')
@@ -791,12 +788,12 @@ def gh_blob(path: str) -> str:
     return f"{GH_BLOB}/projects/{P}/{path}"
 
 def gh_raw(path: str) -> str:
-    return f"https://raw.githubusercontent.com/Fighter90/product-factory-strategist/main/projects/{P}/{path}"
+    return f"https://raw.githubusercontent.com/Fighter90/product-factory-strategist-agent/main/projects/{P}/{path}"
 
 VIDEO_CARD_RU = (
     '<div class="shot-card">\n'
     '      <div class="shot-bar"><i></i><i></i><i></i><span>{{demo.ru.k026}}{{demo.en.k026}}</span></div>\n'
-    '      <video controls preload="metadata" poster="assets/svyaz-poster-ru.png" src="assets/svyaz-overview-ru.mp4" style="width:100%;display:block;background:#000"></video>\n'
+    '      <video controls preload="metadata" poster="assets/video/strategist-ru-cover.jpg" src="assets/video/strategist-ru.mp4" style="width:100%;display:block;background:#000"></video>\n'
     '      {{demo.ru.k027}}\n'
     '      {{demo.en.k027}}\n'
     '    </div>'
@@ -804,7 +801,7 @@ VIDEO_CARD_RU = (
 VIDEO_CARD_EN = (
     '<div class="shot-card">\n'
     '      <div class="shot-bar"><i></i><i></i><i></i><span>{{demo.ru.k028}}{{demo.en.k028}}</span></div>\n'
-    '      <video controls preload="metadata" poster="assets/svyaz-poster-en.png" src="assets/svyaz-overview-en.mp4" style="width:100%;display:block;background:#000"></video>\n'
+    '      <video controls preload="metadata" poster="assets/video/strategist-en-cover.jpg" src="assets/video/strategist-en.mp4" style="width:100%;display:block;background:#000"></video>\n'
     '      {{demo.ru.k029}}\n'
     '      {{demo.en.k029}}\n'
     '    </div>'
@@ -893,7 +890,7 @@ def demo_template_fixes() -> list:
         (f, '<div><div class="cv-name">CV<em>Start</em></div><div class="cv-tag">open-source AI resume builder · cvstart.org</div></div>',
             '<div><div class="cv-name">{{demo.ru.k134}}{{demo.en.k134}}</div><div class="cv-tag">{{demo.ru.k135}}{{demo.en.k135}}</div></div>'),
         (f, '<p><a href="https://cvstart.org/" target="_blank" rel="noopener">cvstart.org</a> · <a href="https://github.com/Fighter90/career-ops-ui" target="_blank" rel="noopener">github.com/Fighter90/career-ops-ui</a></p>',
-            f'<p><a href="{GH}/tree/main/projects/{P}" target="_blank" rel="noopener">projects/{PROJ}</a> · <a href="{GH}" target="_blank" rel="noopener">github.com/Fighter90/product-factory-strategist</a></p>'),
+            f'<p><a href="{GH}/tree/main/projects/{P}" target="_blank" rel="noopener">projects/{PROJ}</a> · <a href="{GH}" target="_blank" rel="noopener">github.com/Fighter90/product-factory-strategist-agent</a></p>'),
         (f, '<a class="pill pill-a pill-sm" href="https://github.com/Fighter90/product-factory-strategist-agent" data-goal="github_click">',
             f'<a class="pill pill-a pill-sm" href="{GH}" data-goal="github_click">'),
         # PRO-133: секция shots удалена из шаблона demo (пары замен не нужны)
@@ -977,9 +974,9 @@ def demo_template_fixes() -> list:
       </div>
     </div>''', SIXPAGER_EN_NEW),
         # ссылки на six-pager файлы (PDF → DOCX нового демо)
-        (f, '''    <a href="https://raw.githubusercontent.com/Fighter90/product-factory-strategist/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_RU.pdf" target="_blank" rel="noopener" class="pbtn">SIX_PAGER_RU.pdf</a>
+        (f, '''    <a href="https://raw.githubusercontent.com/Fighter90/product-factory-strategist-agent/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_RU.pdf" target="_blank" rel="noopener" class="pbtn">SIX_PAGER_RU.pdf</a>
     <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_RU.docx" target="_blank" rel="noopener" class="pbtn ghost2">SIX_PAGER_RU.docx</a>
-    <a href="https://raw.githubusercontent.com/Fighter90/product-factory-strategist/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_EN.pdf" target="_blank" rel="noopener" class="pbtn">SIX_PAGER_EN.pdf</a>
+    <a href="https://raw.githubusercontent.com/Fighter90/product-factory-strategist-agent/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_EN.pdf" target="_blank" rel="noopener" class="pbtn">SIX_PAGER_EN.pdf</a>
     <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_EN.docx" target="_blank" rel="noopener" class="pbtn ghost2">SIX_PAGER_EN.docx</a>
     <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER.md" target="_blank" rel="noopener" class="pbtn ghost2">{{demo.ru.k103}}{{demo.en.k103}}</a>
     <a href="materials.html?v=9" class="pbtn ghost2">{{demo.ru.k104}}{{demo.en.k104}}</a>''',
@@ -1410,6 +1407,61 @@ def landing_reports_fixes() -> list:
     ]
 
 
+def landing_tutors_fixes() -> list:
+    """«Отчёты»: карточка прогона из видео-обзора — «Репетиторы онлайн» (RU и EN прогоны в Claude Code)."""
+    def card(lang):
+        a = "" if lang == "ru" else "../"
+        if lang == "ru":
+            h, p = ("Репетиторы онлайн — прогон из видео-обзора",
+                    "Реальный прогон в Claude Code: доля повторных записей упала с 46% до 31%. 11 источников, 54 утверждения, "
+                    "6 вариантов; рекомендация — пакет для пары после первого урока. Six-pager Gate 1 на русском и английском.")
+            links = (f'<a href="{a}assets/docs/tutors/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (RU)</a> · '
+                     f'<a href="{a}assets/docs/tutors/SIX_PAGER.docx" target="_blank" rel="noopener">DOCX</a> · '
+                     f'<a href="{a}assets/docs/tutors/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN-прогон)</a> · '
+                     f'<a href="{a}assets/docs/tutors/roadmap.xlsx" target="_blank" rel="noopener">Роудмап (Excel)</a>')
+            anchor = "Детская онлайн-школа программирования — 6 Pager Gate 1"
+        else:
+            h, p = ("Online tutors — the run from the video overview",
+                    "A real run in Claude Code: repeat bookings fell from 46% to 31%. The English run: 10 sources, 46 claims, "
+                    "5 options; the advice is a first-month programme behind a two-week diagnostic gate.")
+            links = (f'<a href="{a}assets/docs/tutors/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a> · '
+                     f'<a href="{a}assets/docs/tutors/SIX_PAGER_EN.docx" target="_blank" rel="noopener">DOCX</a> · '
+                     f'<a href="{a}assets/docs/tutors/REPORT_EN.md" target="_blank" rel="noopener">Full report</a> · '
+                     f'<a href="{a}assets/docs/tutors/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (Russian run)</a>')
+            anchor = "Kids\' online coding school — Gate 1 6 Pager".replace("\\", "")
+        old = f'<div class="grid">\n      <article class="card">\n        <h3>{anchor}</h3>'
+        new = (f'<div class="grid">\n      <article class="card">\n        <h3>{h}</h3>\n        <p>{p}</p>\n'
+               f'        <p style="margin-top:auto">{links}</p>\n      </article>\n      <article class="card">\n        <h3>{anchor}</h3>')
+        return old, new
+    return [("site/index.html",) + card("ru"), ("site/en/index.html",) + card("en")]
+
+
+def landing_video_fixes() -> list:
+    """Лендинг: раздел «Видео-обзор» перед «Отчётами» — реальный прогон агента в Claude Code (RU/EN)."""
+    def sec(lang):
+        a = "" if lang == "ru" else "../"
+        if lang == "ru":
+            label, h2, p, other = ("Видео-обзор", 'Реальный прогон агента <span class="acc">в Claude Code</span>',
+                "Три минуты: установка, запрос руководителя, источники и реестр доказательств, варианты и red team, "
+                "six-pager Gate 1 и полный пакет для комитета. Документы этого прогона — в разделе «Отчёты» ниже.",
+                f'<a href="{a}assets/video/strategist-en.mp4" target="_blank" rel="noopener">Watch in English</a>')
+        else:
+            label, h2, p, other = ("Video overview", 'A real agent run <span class="acc">in Claude Code</span>',
+                "Three minutes: installation, the product lead's request, sources and the evidence register, options and red team, "
+                "the Gate 1 six-pager and the full committee package. The documents of this run are in Reports below.",
+                f'<a href="{a}assets/video/strategist-ru.mp4" target="_blank" rel="noopener">Watch in Russian</a>')
+        return ('<section id="video" aria-labelledby="vid-h">\n  <div class="wrap">\n    <div class="head">\n'
+                f'      <div class="label">{label}</div>\n      <h2 id="vid-h">{h2}</h2>\n      <p>{p} {other}.</p>\n    </div>\n'
+                '    <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000">\n'
+                f'      <video controls preload="metadata" playsinline poster="{a}assets/video/strategist-{lang}-cover.jpg" '
+                f'src="{a}assets/video/strategist-{lang}.mp4" style="width:100%;display:block;aspect-ratio:16/9"></video>\n'
+                '    </div>\n  </div>\n</section>\n\n<section id="reports" aria-labelledby="rep-h">')
+    return [
+        ("site/index.html", '<section id="reports" aria-labelledby="rep-h">', sec("ru")),
+        ("site/en/index.html", '<section id="reports" aria-labelledby="rep-h">', sec("en")),
+    ]
+
+
 def apply_fixes(fixes: list, base: str, superseded_by: list | None = None) -> None:
     """superseded_by — пары, которые позже заменяют результат этих (меморандум → Gate 1):
     если найден итог последующей пары, этот шаг уже пройден."""
@@ -1514,6 +1566,8 @@ def main() -> int:
     apply_fixes(landing_memo_fixes(), "landing-memo", superseded_by=landing_gate_fixes())
     apply_fixes(landing_gate_fixes(), "landing-gate")
     apply_fixes(landing_reports_fixes(), "landing-reports")
+    apply_fixes(landing_video_fixes(), "landing-video")
+    apply_fixes(landing_tutors_fixes(), "landing-tutors")
     out = ROOT / "site"
     written = build_pages(out)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))

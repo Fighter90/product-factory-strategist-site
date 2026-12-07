@@ -444,6 +444,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
   </div>
 </section>
 
+<section id="video" aria-labelledby="vid-h">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Video overview</div>
+      <h2 id="vid-h">A real agent run <span class="acc">in Claude Code</span></h2>
+      <p>Three minutes: installation, the product lead's request, sources and the evidence register, options and red team, the Gate 1 six-pager and the full committee package. The documents of this run are in Reports below. <a href="../assets/video/strategist-ru.mp4" target="_blank" rel="noopener">Watch in Russian</a>.</p>
+    </div>
+    <div style="border-radius:20px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000">
+      <video controls preload="metadata" playsinline poster="../assets/video/strategist-en-cover.jpg" src="../assets/video/strategist-en.mp4" style="width:100%;display:block;aspect-ratio:16/9"></video>
+    </div>
+  </div>
+</section>
+
 <section id="reports" aria-labelledby="rep-h">
   <div class="wrap">
     <div class="head">
@@ -452,6 +465,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
       <p>Everything below is the output of an agent run, with no manual layout. The blank Gate 1 template and Excel models are in the <a href="materials.html#memo">materials</a>.</p>
     </div>
     <div class="grid">
+      <article class="card">
+        <h3>Online tutors — the run from the video overview</h3>
+        <p>A real run in Claude Code: repeat bookings fell from 46% to 31%. The English run: 10 sources, 46 claims, 5 options; the advice is a first-month programme behind a two-week diagnostic gate.</p>
+        <p style="margin-top:auto"><a href="../assets/docs/tutors/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">PDF (EN)</a> · <a href="../assets/docs/tutors/SIX_PAGER_EN.docx" target="_blank" rel="noopener">DOCX</a> · <a href="../assets/docs/tutors/REPORT_EN.md" target="_blank" rel="noopener">Full report</a> · <a href="../assets/docs/tutors/SIX_PAGER.pdf" target="_blank" rel="noopener">PDF (Russian run)</a></p>
+      </article>
       <article class="card">
         <h3>Kids' online coding school — Gate 1 6 Pager</h3>
         <p>A full agent run: 15 open sources, 6 options, the choice — a subscription instead of lesson packages. A Gate 1 defence with five hypotheses before Gate 2.</p>
@@ -476,7 +494,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
     <div class="head" style="margin:0 auto 48px;text-align:center;align-items:center">
       <div class="label">Architecture</div>
       <h2 id="arch-h">The guarantees live <span class="acc">in code and files</span>, not in prompts</h2>
-      <p>CLI automated tests (1004) check the core after every change. The project state lives in files next to the code — work survives breaks and moves between tools.</p>
+      <p>CLI automated tests (999) check the core after every change. The project state lives in files next to the code — work survives breaks and moves between tools.</p>
     </div>
     <div class="stack">
       <div class="layer"><span class="n">1</span><div><b>Environment · AGENTS.md</b><small>rules: a source for every number, synthetics produce hypotheses only, a human decides what matters · skills: 102 · subagents: 10 · hooks: 6</small></div></div>
