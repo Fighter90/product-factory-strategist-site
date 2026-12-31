@@ -317,6 +317,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 .rx.js .rx-r.in{opacity:1;transform:none}
 .rx.js .rx-case .rx-sheet.s1{transform:rotate(-2deg) translateY(40px);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s,opacity .8s ease .15s}
 .rx.js .rx-case.in .rx-sheet.s1{transform:rotate(-2deg);opacity:1}
+.rx.js .rx-case.tilt .rx-sheet,.rx.js .rx-case.tilt .rx-sheet.s1{transition:transform .35s cubic-bezier(.2,.7,.2,1);opacity:1}
 .rx.js .rx-ring .fg{stroke-dashoffset:var(--circ);transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .5s}
 .rx.js .rx-case.in .rx-ring .fg{stroke-dashoffset:var(--off)}
 .rx.js .rx-case .rx-dot{animation:rxPulse 2.4s ease-in-out infinite}
@@ -535,11 +536,12 @@ setTimeout(function(){ document.querySelectorAll('.rv:not(.in)').forEach(functio
   cases.forEach(function(c){
     var vis=c.querySelector('[data-tilt]');var sheets=vis?[].slice.call(vis.querySelectorAll('[data-depth]')):[];
     c.addEventListener('mousemove',function(e){
+      c.classList.add('tilt');
       var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
       c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
       sheets.forEach(function(s){var d=parseFloat(s.getAttribute('data-depth'));
-        var base=s.classList.contains('s1')?' rotate(-2deg)':s.classList.contains('s2')?' rotate(3deg)':' rotate(7deg)';
-        s.style.transform='translate3d('+((x-.5)*d*.5).toFixed(1)+'px,'+((y-.5)*d*.5).toFixed(1)+'px,0) rotateY('+((x-.5)*d*.22).toFixed(1)+'deg) rotateX('+((.5-y)*d*.18).toFixed(1)+'deg)'+base});
+        var base=s.classList.contains('s1')?[0,0,0,-2]:s.classList.contains('s2')?[12,8,-30,3]:[26,18,-60,7];
+        s.style.transform='rotateY('+((x-.5)*9).toFixed(1)+'deg) rotateX('+((.5-y)*7).toFixed(1)+'deg) translate3d('+(base[0]+(x-.5)*d*.3).toFixed(1)+'px,'+(base[1]+(y-.5)*d*.3).toFixed(1)+'px,'+base[2]+'px) rotate('+base[3]+'deg)'});
     });
     c.addEventListener('mouseleave',function(){sheets.forEach(function(s){s.style.transform=''})});
   });
