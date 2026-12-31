@@ -95,8 +95,8 @@ EXCLUDED_DIRS = {"vendor", "projects", "site", "assets", "site_src"}
 
 def iter_pages(root: Path) -> list[Path]:
     return sorted(p for p in root.rglob("*.html")
-                  if not (set(p.parts) & EXCLUDED_DIRS or any(
-                      part.startswith(".") for part in p.parts)))
+                  if not (set(p.relative_to(root).parts) & EXCLUDED_DIRS or any(
+                      part.startswith(".") for part in p.relative_to(root).parts)))
 
 
 def rel(page: Path, root: Path) -> str:
@@ -248,7 +248,7 @@ def run(root: Path, repo: Path | None, strict_demo: bool) -> tuple[dict, int]:
         except (ValueError, OSError):
             pass
 
-    errors = (broken or forbidden or secrets or report["missing_viewport"]
+    errors = (not pages or broken or forbidden or secrets or report["missing_viewport"]
               or css_issues or mismatches or tag_problems
               or (strict_demo and demo_pending))
     return report, (1 if errors else 0)

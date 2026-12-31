@@ -1,7 +1,7 @@
 """Block "Agent runs" (cases) for the landing (section #reports) and the demo page.
 
-Three real runs of the agent in Claude Code: two runs of version 1.5.1 (RU and EN) and the
-earlier run from the video overview. Documents are copied from the runs as they are
+Three runs of the agent: two runs of 7 December 2026 revised on 31 December (RU and EN) and the
+earlier run from the video overview. Documents are copied from the agent repository
 (assets/docs/fitness, assets/docs/invoicing, assets/docs/tutors).
 
 The block is regenerated on every build between markers, so repeated builds are idempotent.
@@ -22,85 +22,89 @@ YT = {"ru": "https://youtu.be/zHs_QFyU0k4", "en": "https://youtu.be/hSKOalYlPNY"
 # pfs check (quality), SIX_PAGER.md. Durations are wall-clock times of the autopilot runs.
 CASES = [
     {
-        "id": "fitness", "dir": "fitness", "lights": ["g", "a", "g", "a", "g"],
-        "score": 78,
+        "id": "fitness", "dir": "fitness", "lights": ["g", "a", "g", "a", "a"],
+        "score": 98,
         "ru": {
-            "tag": "Новый прогон · v1.5.1 · русский",
+            "tag": "Прогон 7 декабря, доработан 31 декабря · русский",
             "scn": "Удержание",
             "title": "Удержание подписки домашних тренировок",
             "ask": "«За последние полгода всё меньше пользователей продлевают подписку после первого месяца. "
                    "Нужно понять, что происходит, что менять в продукте и что сказать пользователям».",
             "find": "Агент честно написал, что внешние данные падение не объясняют. Рекомендация в два шага: "
                     "сначала диагностика по внутренним данным и платёжной механике (вариант B), затем программа "
-                    "«Первые 6 недель» (C), если подтвердится падение активации.",
+                    "«Первые 6 недель» (C), если подтвердится падение активации. Программа окупается к концу 2029 года "
+                    "только при росте продлений от 3,3 п.п.",
             "big": "39–58%", "big_t": "подписчиков рынок теряет на первом продлении месячной подписки — с источником",
-            "stats": [("13", "источников"), ("68", "утверждений"), ("6", "вариантов A–F"), ("25", "минут прогона", "≈")],
+            "stats": [("16", "источников"), ("60", "действующих утверждений"), ("6", "вариантов A–F"), ("118", "критериев из 120")],
             "links": [
                 ("Six-pager PDF", "SIX_PAGER.pdf", "main"), ("PDF (EN)", "SIX_PAGER_EN.pdf", ""),
                 ("DOCX", "SIX_PAGER.docx", ""), ("Полный отчёт DOCX", "REPORT.docx", ""),
                 ("REPORT.md", "REPORT.md", ""), ("Юнит-экономика", "unit_economics.xlsx", "x"),
                 ("Когорты", "cohort_retention.xlsx", "x"), ("Роудмап", "roadmap.xlsx", "x"),
-                ("Презентация", "deck.html", ""),
+                ("Презентация", "deck.html", ""), ("Оценка по критериям", "steps/08_audit.md", ""),
             ],
         },
         "en": {
-            "tag": "New run · v1.5.1 · Russian",
+            "tag": "Run of 7 December, revised 31 December · Russian",
             "scn": "Retention",
             "title": "Home-workout subscription retention",
             "ask": "“Over the last six months fewer users renew after the first month. We need to understand what is "
                    "happening, what to change in the product and what to tell users.”",
             "find": "The agent said plainly that open data does not explain the drop. The advice comes in two steps: "
                     "diagnostics on internal data and payment mechanics first (option B), then a “First 6 weeks” "
-                    "programme (C) if the activation drop is confirmed.",
+                    "programme (C) if the activation drop is confirmed. The programme pays back by the end of 2029 only if "
+                    "renewals rise by 3.3 pp or more.",
             "big": "39–58%", "big_t": "of subscribers lost at the first monthly renewal across the market, with a source",
-            "stats": [("13", "sources"), ("68", "claims"), ("6", "options A–F"), ("25", "minute run", "≈")],
+            "stats": [("16", "sources"), ("60", "active claims"), ("6", "options A–F"), ("118", "criteria of 120")],
             "links": [
                 ("Six-pager PDF (EN)", "SIX_PAGER_EN.pdf", "main"), ("PDF (RU)", "SIX_PAGER.pdf", ""),
                 ("DOCX (EN)", "SIX_PAGER_EN.docx", ""), ("Full report DOCX", "REPORT.docx", ""),
                 ("Unit economics", "unit_economics.xlsx", "x"), ("Cohorts", "cohort_retention.xlsx", "x"),
-                ("Roadmap", "roadmap.xlsx", "x"), ("Deck", "deck.html", ""),
+                ("Roadmap", "roadmap.xlsx", "x"), ("Deck", "deck.html", ""), ("Audit by criteria", "steps/08_audit.md", ""),
             ],
         },
     },
     {
-        "id": "invoicing", "dir": "invoicing", "lights": ["g", "a", "a", "g", "g"],
-        "score": 70,
+        "id": "invoicing", "dir": "invoicing", "lights": ["g", "a", "g", "r", "a"],
+        "score": 98,
         "ru": {
-            "tag": "Новый прогон · v1.5.1 · английский",
+            "tag": "Прогон 7 декабря, доработан 31 декабря · английский",
             "scn": "Конверсия триала",
             "title": "Падение конверсии триала в B2B-сервисе счетов",
             "ask": "«Сервис выставления счетов для небольших креативных агентств: из пробного периода в платные "
                    "тарифы переходит меньше аккаунтов, чем год назад». Весь прогон — на английском.",
             "find": "Версия «мы стали дороже» источниками не подтверждается. Цены не трогать; перестроить триал вокруг "
                     "первого реального счёта агентства — после него триал продлевается с 14 до 30 дней. Перед "
-                    "запуском — двухнедельная диагностика: дело в составе регистраций или в активации.",
+                    "запуском — двухнедельная диагностика: дело в составе регистраций или в активации. На условных цифрах план "
+                    "за три года уверенно не окупается, поэтому сначала собирается только первая часть.",
             "big": "14 → 30", "big_t": "дней триала после первого реального счёта клиенту",
-            "stats": [("16", "источников"), ("54", "утверждения"), ("6", "вариантов A–F"), ("19", "минут прогона", "≈")],
+            "stats": [("17", "источников"), ("49", "действующих утверждений"), ("6", "вариантов A–F"), ("118", "критериев из 120")],
             "links": [
                 ("Six-pager PDF", "SIX_PAGER.pdf", "main"), ("DOCX", "SIX_PAGER.docx", ""),
                 ("Полный отчёт DOCX", "REPORT.docx", ""), ("REPORT.md", "REPORT.md", ""),
                 ("Юнит-экономика", "unit_economics.xlsx", "x"), ("Рынок", "market_sizing.xlsx", "x"),
                 ("Рост", "growth_model.xlsx", "x"), ("Когорты", "cohort_retention.xlsx", "x"),
-                ("Роудмап", "roadmap.xlsx", "x"), ("Презентация", "deck.html", ""),
+                ("Роудмап", "roadmap.xlsx", "x"), ("Презентация", "deck.html", ""), ("Оценка по критериям", "steps/08_audit.md", ""),
             ],
         },
         "en": {
-            "tag": "New run · v1.5.1 · English",
+            "tag": "Run of 7 December, revised 31 December · English",
             "scn": "Trial conversion",
             "title": "Trial-to-paid decline in invoicing SaaS",
             "ask": "“A B2B invoicing SaaS for small creative agencies: fewer trial accounts convert to paid plans "
                    "than a year ago. We need to understand why and decide what to change.”",
             "find": "Open sources do not support “we got too expensive”. Keep pricing; rebuild the trial around "
                     "the agency’s first real invoice, extending it from 14 to 30 days once that invoice is sent. "
-                    "A two-week diagnostic gate first checks whether the cause is signup mix or activation.",
+                    "A two-week diagnostic gate first checks whether the cause is signup mix or activation. On illustrative "
+                    "numbers the plan does not clearly pay back in three years, so only a first slice is built at the start.",
             "big": "14 → 30", "big_t": "trial days once the first real client invoice is sent",
-            "stats": [("16", "sources"), ("54", "claims"), ("6", "options A–F"), ("19", "minute run", "≈")],
+            "stats": [("17", "sources"), ("49", "active claims"), ("6", "options A–F"), ("118", "criteria of 120")],
             "links": [
                 ("Six-pager PDF", "SIX_PAGER.pdf", "main"), ("DOCX", "SIX_PAGER.docx", ""),
                 ("Full report DOCX", "REPORT.docx", ""), ("REPORT.md", "REPORT.md", ""),
                 ("Unit economics", "unit_economics.xlsx", "x"), ("Market", "market_sizing.xlsx", "x"),
                 ("Growth", "growth_model.xlsx", "x"), ("Cohorts", "cohort_retention.xlsx", "x"),
-                ("Roadmap", "roadmap.xlsx", "x"), ("Deck", "deck.html", ""),
+                ("Roadmap", "roadmap.xlsx", "x"), ("Deck", "deck.html", ""), ("Audit by criteria", "steps/08_audit.md", ""),
             ],
         },
     },
@@ -145,10 +149,11 @@ CASES = [
 TXT = {
     "ru": {
         "label": "Прогоны агента",
-        "h2": 'Три настоящих прогона — <span class="acc">документы как есть</span>',
-        "lead": "Не макеты и не ручная вёрстка: каждый файл ниже собран агентом в Claude Code на обычном ноутбуке "
-                "командой <code>pfs finish</code>. Два свежих прогона версии 1.5.1 — на русском и на английском — "
-                "и прогон из видео-обзора. Открывайте PDF, Word, Excel и полный отчёт с реестром доказательств.",
+        "h2": 'Три настоящих прогона&nbsp;— <span class="acc">с документами</span>',
+        "lead": "Два прогона, на русском и на английском, агент сделал 7 декабря в Claude Code. 31 декабря мы их перепроверили "
+                "и доработали: исправили экономику, сроки и источники, список правок есть в файле ревью. Третий прогон — "
+                "из видео-обзора. Компании и их цифры условные, внешние источники настоящие. Оценка по 120 критериям — "
+                "самопроверка по нашему списку, внешнего рецензента не было.",
         "q": "Запрос руководителя", "f": "Что решил агент", "score": "качество", "of": "из 100",
         "lights": "Светофор готовности", "lnames": ["Доказательства", "Расчёты", "Red team", "Пробелы", "Решение"],
         "docs": "Документы прогона", "sheet": "6 Pager · Gate 1",
@@ -159,11 +164,11 @@ TXT = {
     },
     "en": {
         "label": "Agent runs",
-        "h2": 'Three real runs — <span class="acc">documents as they came out</span>',
-        "lead": "No mock-ups and no manual layout: every file below was built by the agent in Claude Code on an "
-                "ordinary laptop with <code>pfs finish</code>. Two fresh runs of version 1.5.1, in Russian and in "
-                "English, and the run from the video overview. Open the PDF, Word, Excel and the full report with "
-                "its evidence register.",
+        "h2": 'Three real runs&nbsp;— <span class="acc">with their documents</span>',
+        "lead": "The agent did two runs, in Russian and in English, on 7 December in Claude Code. On 31 December we rechecked and "
+                "revised them: economics, dates and sources were corrected, and the review file lists the changes. The "
+                "third run is from the video overview. The companies and their numbers are illustrative; the outside "
+                "sources are real. The 120-criteria score is a self-check against our own list; there was no outside reviewer.",
         "q": "The product lead's request", "f": "What the agent concluded", "score": "quality", "of": "of 100",
         "lights": "Readiness traffic light", "lnames": ["Evidence", "Calculations", "Red team", "Gaps", "Decision"],
         "docs": "Run documents", "sheet": "6 Pager · Gate 1",

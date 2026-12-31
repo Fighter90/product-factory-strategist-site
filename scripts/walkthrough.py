@@ -1,4 +1,4 @@
-"""Demo walkthrough: 12 steps of a real agent run (v1.5.1).
+"""Demo walkthrough: 12 steps of a real agent run (7 December 2026, revised 31 December).
 
 RU demo page — the Russian run "Удержание подписки домашних тренировок" (assets/docs/fitness);
 EN demo page — the English run "Trial-to-paid decline in invoicing SaaS" (assets/docs/invoicing).
@@ -22,18 +22,19 @@ RUN = {
         "dir": "fitness",
         "title": "Удержание подписки домашних тренировок",
         "page_title": "Демо-разбор: «Удержание подписки домашних тренировок» — реальный прогон агента",
-        "page_desc": "Пошаговый разбор реального прогона агента версии 1.5.1: 13 источников, 68 утверждений, "
+        "page_desc": "Пошаговый разбор прогона агента: 16 источников, 60 действующих утверждений, "
                      "6 вариантов, решение и six-pager Gate 1 на русском и английском.",
         "label": "Пошаговый разбор прогона",
         "h2": '«Удержание подписки домашних тренировок»: <span class="acc">все 12 шагов</span>',
-        "lead": "Прогон 7 декабря 2026 года, версия 1.5.1, Claude Code на обычном ноутбуке, около 25 минут. "
-                "Паузы на бриф, выбор и решение пройдены в режиме автопрогона: агент принимал свой "
-                "рекомендованный вариант и записывал это в журнал. Каждый шаг ведёт к своему файлу.",
+        "lead": "Прогон 7 декабря 2026 года в Claude Code занял около 25 минут. 31 декабря документы перепроверили и "
+                "исправили, числа ниже — из новой версии. Паузы на бриф, выбор и решение пройдены в режиме "
+                "автопрогона: агент брал свой рекомендованный вариант и записывал это в журнал. Живой руководитель "
+                "решение не утверждал.",
         "file": "Файл шага",
         "kinds_t": "Реестр утверждений",
-        "kinds": [("факты", 27, "#5FBF77"), ("гипотезы", 12, "#E8B34B"), ("выводы", 10, "#EE8A3C"),
-                  ("прогнозы", 10, "#C98BE0"), ("допущения", 9, "#8C877F")],
-        "kinds_note": "68 записей; 12 замещены по ходу работы новыми формулировками — история сохраняется.",
+        "kinds": [("факты", 28, "#5FBF77"), ("выводы", 9, "#EE8A3C"), ("допущения", 9, "#8C877F"),
+                  ("гипотезы", 7, "#E8B34B"), ("прогнозы", 7, "#C98BE0")],
+        "kinds_note": "60 действующих записей. Ещё 21 заменена более точной формулировкой и осталась в истории.",
         "opts_t": "Взвешенная оценка вариантов",
         "opts": [("A", "Оставить как есть", 2.40), ("B", "Сначала диагностика и быстрые шаги", 3.55),
                  ("C", "«Первые 6 недель» — продукт привычки", 3.70), ("D", "Первый платный период под срок привычки", 2.90),
@@ -46,19 +47,19 @@ RUN = {
              "продлений без падения выручки на платящего; контрметрики — возвраты, жалобы, отмены в первые 7 дней.",
              "Пауза: человек подтверждает бриф"),
             ("Источники", "sources", None,
-             "13 открытых источников: отчёты о подписочных приложениях 2025 и 2026 годов, исследования оттока и "
-             "ошибок оплаты, научные работы о формировании привычки, обзор бесплатных фитнес-сервисов. "
+             "16 открытых источников: отчёты о подписочных приложениях 2025 и 2026 годов, исследования оттока и "
+             "ошибок оплаты, правила Google Play и App Store, научные работы о формировании привычки. "
              "Каждый получил карточку, дату и SHA-256.", None),
             ("Исследование", "research", "01_research_plan.md",
-             "План от вопросов, которые могут изменить решение. Из источников — 68 утверждений с типом и силой "
-             "доказательства; синтетика и догадки не записываются как факты.", None),
+             "План от вопросов, которые могут изменить решение. Из источников — утверждения с типом и силой "
+             "доказательства. Догадки не записываются как факты, у каждого допущения указано, откуда оно взялось.", None),
             ("Сегменты", "discovery", "02_situation.md",
              "Три сегмента и их задачи: новички с импульсной мотивацией, возвращающиеся к тренировкам и регулярные "
              "практики. Размеры честно помечены как пробел — внутренних данных нет.", None),
             ("Картина ситуации", "situation", "02_situation.md",
              "Главный вывод неудобный: причина падения за полгода внешними данными не объясняется. Постоянные "
              "факторы известны — рынок теряет 39–58% на первом продлении, привычка складывается в среднем 66 дней, "
-             "то есть дольше первого месяца. Пять пробелов с ценой и сроком их закрытия.", None),
+             "а по обзору 20 исследований — от двух до пяти месяцев. Пять пробелов с ценой и сроком их закрытия.", None),
             ("Варианты и red team", "options", "03_options.md",
              "Шесть содержательно разных вариантов, включая «оставить как есть» и «закрыть». Red team нашёл 7 "
              "возражений, и каждое изменило варианты: например, прогноз «+3–8 п.п.» без опоры убран, добавлена "
@@ -75,23 +76,23 @@ RUN = {
              "Пять гипотез, у каждой — ожидаемое изменение, база сравнения, срок, контрметрики и критерий решения: "
              "от диагностики когорт до программы «Первые 6 недель».", None),
             ("Ревью качества", "review", "07_quality_review.md",
-             "Автопроверка и независимый аудитор доказательств: 78 из 100, ошибок 0, 11 предупреждений с "
-             "объяснением, почему они допустимы.", None),
+             "Автопроверка: 98 из 100, ошибок 0, одно предупреждение с объяснением. Оценка по 120 критериям: выполнено 118, "
+             "ещё два требуют данных и людей заказчика. В файле ревью перечислено, что было неверно в первой версии.", None),
             ("Решение", "decision", None,
-             "Решение D001 принято владельцем: метрика — продление после первого месяца, цель +3 п.п. к базе в A/B "
-             "к 30.09.2027; пересмотр 15.01.2027; четыре обязательства с ответственными и сроками.",
+             "Решение записано как предложенное и ждёт утверждения. Метрика — продление после первого месяца, цель +3,3 п.п. к "
+             "контролю в A/B к 30.09.2027. Пересмотр 04.02.2027, четыре обязательства с ответственными и сроками.",
              "Пауза: человек утверждает решение"),
             ("Финальный пакет", "finish", None,
              "Одна команда pfs finish собрала six-pager Gate 1 на русском и английском (MD, DOCX, PDF), полный "
              "отчёт, Excel-модели, роудмап и презентацию. Мониторинг обязательств — только по команде.", None),
         ],
-        "sources": ["revenuecat.com ×8", "recurly.com ×2", "bps.org.uk", "scientificamerican.com",
-                    "pmc.ncbi.nlm.nih.gov", "techradar.com"],
-        "commit_t": "Обязательства решения D001",
-        "commits": [("K1", "Выгрузки биллинга и аналитики, когорты продлений", "Продуктовый аналитик", "18.12.2026"),
-                    ("K2", "Льготный период и удержание аккаунта в Google Play", "Владелец платежей", "18.12.2026"),
-                    ("K3", "10–12 интервью с ушедшими", "UX-исследователь", "15.01.2027"),
-                    ("K4", "Старт A/B сводки перед списанием", "Продакт-менеджер подписки", "15.01.2027")],
+        "sources": ["revenuecat.com ×7", "recurly.com ×2", "pmc.ncbi.nlm.nih.gov ×2", "developer.android.com",
+                    "developer.apple.com", "bps.org.uk", "scientificamerican.com", "techradar.com"],
+        "commit_t": "Обязательства решения",
+        "commits": [("K1", "Выгрузки биллинга и аналитики, когорты продлений", "Продуктовый аналитик", "22.01.2027"),
+                    ("K2", "Льготный период в Google Play и App Store, сообщение о проблеме оплаты", "Владелец платежей", "22.01.2027"),
+                    ("K3", "10–12 интервью с ушедшими", "UX-исследователь", "29.01.2027"),
+                    ("K4", "Старт A/B сводки перед списанием", "Продакт-менеджер подписки", "01.02.2027")],
         "pkg_t": "Что получил комитет",
         "pkg": [("Six-pager Gate 1 (RU)", "SIX_PAGER.pdf"), ("Six-pager Gate 1 (EN)", "SIX_PAGER_EN.pdf"),
                 ("Полный отчёт", "REPORT.docx"), ("Юнит-экономика", "unit_economics.xlsx"),
@@ -101,29 +102,30 @@ RUN = {
             "label": "Демо-прогон", "h2": '«Удержание подписки домашних тренировок»: <span class="acc">от запроса до решения</span>',
             "p": "Запрос руководителя дословно: «За последние полгода всё меньше пользователей продлевают подписку после "
                  "первого месяца. Нужно понять, что происходит, что менять в продукте и что сказать пользователям». "
-                 "Реальный прогон версии 1.5.1; все числа — из файлов проекта.",
+                 "Компания условная, источники настоящие. Числа — из файлов проекта, версия от 31 декабря.",
             "btn": "Открыть разбор",
-            "stats": [("13", "источников"), ("68", "утверждений, из них факты — 27"), ("A–F", "шесть вариантов, включая «закрыть»"),
+            "stats": [("16", "источников"), ("60", "утверждений, из них факты — 28"), ("A–F", "шесть вариантов, включая «закрыть»"),
                       ("7", "возражений red team изменили варианты"), ("B → C", "выбор: диагностика, затем «Первые 6 недель»"),
-                      ("78/100", "ревью качества, ошибок 0")],
+                      ("98/100", "автопроверка, ошибок 0")],
         },
     },
     "en": {
         "dir": "invoicing",
         "title": "Trial-to-paid decline in invoicing SaaS",
         "page_title": "Demo walkthrough: Trial-to-paid decline in invoicing SaaS — a real agent run",
-        "page_desc": "A step-by-step walkthrough of a real run of agent version 1.5.1: 16 sources, 54 claims, "
+        "page_desc": "A step-by-step walkthrough of an agent run: 17 sources, 49 active claims, "
                      "6 options, a decision and a Gate 1 six-pager in English.",
         "label": "Step-by-step walkthrough",
         "h2": 'Trial-to-paid decline in invoicing SaaS: <span class="acc">all 12 steps</span>',
-        "lead": "Run on 7 December 2026, version 1.5.1, Claude Code on an ordinary laptop, about 19 minutes, entirely "
-                "in English. The brief, choice and decision pauses ran in autopilot mode: the agent accepted its own "
-                "recommended option and logged it. Every step links to its file.",
+        "lead": "The run of 7 December 2026 in Claude Code took about 19 minutes, entirely in English. On 31 December the "
+                "documents were rechecked and corrected, and the numbers below come from the new version. The brief, choice "
+                "and decision pauses ran in autopilot mode: the agent took its own recommended option and logged it. No "
+                "real product lead has approved the decision.",
         "file": "Step file",
         "kinds_t": "Claim register",
-        "kinds": [("facts", 18, "#5FBF77"), ("assumptions", 12, "#8C877F"), ("forecasts", 11, "#C98BE0"),
-                  ("inferences", 8, "#EE8A3C"), ("hypotheses", 5, "#E8B34B")],
-        "kinds_note": "54 records; 9 were superseded by better wording during the run, and the history is kept.",
+        "kinds": [("facts", 16, "#5FBF77"), ("assumptions", 11, "#8C877F"), ("inferences", 9, "#EE8A3C"),
+                  ("forecasts", 8, "#C98BE0"), ("hypotheses", 5, "#E8B34B")],
+        "kinds_note": "49 active records. Another 23 were replaced by more precise wording and stay in the history.",
         "opts_t": "Weighted option scores",
         "opts": [("A", "Keep as is", 2.8), ("B", "Agency billing-cycle trial and positioning", 3.3),
                  ("C", "Reverse trial with a limited free tier", 2.3), ("D", "Card-required (opt-out) trial", 3.1),
@@ -135,52 +137,52 @@ RUN = {
              "what they experience in the trial (activation) or how the price compares (value), and what should "
              "change in product, pricing and messaging.", "Pause: a person confirms the brief"),
             ("Sources", "sources", None,
-             "16 open sources: trial conversion benchmarks, competitor price pages and price-change notes, "
-             "European e-invoicing mandates, agency invoicing guides and reverse-trial case studies. Each got a "
+             "17 open sources: trial conversion benchmarks, competitor price pages and price-change notes, "
+             "European e-invoicing mandates, agency invoicing guides and US Census data on small firms. Each got a "
              "card, a date and a SHA-256 hash.", None),
             ("Research", "research", "01_research_plan.md",
-             "A plan built from the questions that could change the decision. 54 claims with a kind and an evidence "
-             "grade; guesses are never stored as facts.", None),
+             "A plan built from the questions that could change the decision. Every claim has a kind and an evidence "
+             "grade. Guesses are never stored as facts, and each assumption says where it came from.", None),
             ("Segments", "discovery", "02_situation.md",
              "Small creative agencies of about 2–25 people are the core segment; solo freelancers are treated as a "
              "mix effect; EU agencies under e-invoicing mandates are an emerging segment.", None),
             ("Situation", "situation", "02_situation.md",
              "Open sources do not support “we became too expensive”: incumbents raised prices in 2025–2026. "
-             "Free tools now cover basic invoicing, and specialists sell the agency billing job. Six named gaps, "
+             "Free tools now cover basic invoicing, and specialists sell the agency billing job. The US niche is about 48,000 small firms. Six named gaps, "
              "with the cost of closing each.", None),
             ("Options and red team", "options", "03_options.md",
              "Six genuinely different options, including keeping things as they are and winding down. The red team "
-             "raised 10 objections that changed the options: a 14-day trial existed last year too, so a diagnostic "
+             "raised objections that changed the options: a 14-day trial existed last year too, so a diagnostic "
              "gate was added, and success is measured as paid accounts per visitor, not the trial rate.", None),
             ("Choice", "choice", "03_options.md",
              "Option B behind a two-week diagnostic gate that also decides between B and E. The recommendation "
              "names the findings that would switch it to E, C or D.", "Pause: a person picks the option"),
             ("Strategy", "strategy", "04_product_strategy.md",
              "Product strategy with a roadmap, economics and conscious trade-offs; communication strategy with one "
-             "line: “Get paid for every retainer and milestone — without chasing, and without leaving your "
+             "line: “Send every retainer and milestone invoice on time, with reminders handled, without leaving your "
              "accounting software.”", None),
             ("Validation plan", "validation", "06_validation_plan.md",
              "A diagnostic gate and two hypotheses, each with the expected change, baseline, deadline, "
              "counter-metrics and a decision rule, plus 10–15 lost-trial interviews.", None),
             ("Quality review", "review", "07_quality_review.md",
-             "Automatic checks and an independent evidence auditor: 70 of 100, 0 errors, 15 warnings explained "
-             "(brief defaults and hypotheses to test).", None),
+             "Automatic check: 98 of 100, 0 errors, one explained warning. Audit by 120 criteria: 118 met, the other two need "
+             "the customer's data and people. The review file lists what was wrong in the first version.", None),
             ("Decision", "decision", None,
-             "Decision D001 accepted by the CPO: paid agency accounts per 1,000 trial starts from 80 to 91–102 by "
-             "1 July 2027, prices for existing customers unchanged, four commitments with owners and dates.",
+             "The decision is recorded as proposed and awaits approval: paid agency accounts per 1,000 trial starts from 80 to "
+             "91–102 by 31 December 2027, existing prices unchanged, four commitments with owners and dates.",
              "Pause: a person approves the decision"),
             ("Final package", "finish", None,
              "One command, pfs finish, built the Gate 1 six-pager (MD, DOCX, PDF), the full report, Excel models, "
              "a roadmap and a deck. Monitoring of commitments runs only on request.", None),
         ],
-        "sources": ["firstpagesage.com", "userpilot.com", "chartmogul.com", "freshbooks.com ×2", "nerdwallet.com ×2",
+        "sources": ["firstpagesage.com", "userpilot.com", "chartmogul.com", "census.gov", "freshbooks.com ×2", "nerdwallet.com ×2",
                     "xero.com", "fiskaly.com ×2", "toolradar.com", "productive.io", "cxl.com", "elenaverna.com",
                     "lennysnewsletter.com", "lilachbullock.com"],
-        "commit_t": "Decision D001 commitments",
-        "commits": [("K1", "Diagnostic gate: cohort split, paid-invoice funnel, e-invoicing audit, price check", "Head of Analytics", "22 Jan 2027"),
-                    ("K4", "10–15 lost-trial interviews", "Product lead", "29 Jan 2027"),
-                    ("K2", "A/B of agency onboarding and billing-cycle trial", "Product lead, Activation", "1 Mar 2027"),
-                    ("K3", "Agency landing pages; cut free-invoice keywords", "Head of Marketing", "15 Mar 2027")],
+        "commit_t": "Decision commitments",
+        "commits": [("K1", "Diagnostic gate: agency trial volume, cohort split, first-invoice funnel, e-invoicing audit, price check", "Head of Analytics", "29 Jan 2027"),
+                    ("K2", "10–15 lost-trial interviews", "Product lead", "5 Feb 2027"),
+                    ("K3", "A/B test of the guided first invoice and the 30-day extension", "Product lead, Activation", "1 Mar 2027"),
+                    ("K4", "Agency landing pages; cut free-invoice keywords", "Head of Marketing", "15 Mar 2027")],
         "pkg_t": "What the committee got",
         "pkg": [("Gate 1 six-pager", "SIX_PAGER.pdf"), ("Six-pager DOCX", "SIX_PAGER.docx"),
                 ("Full report", "REPORT.docx"), ("Unit economics", "unit_economics.xlsx"),
@@ -191,12 +193,12 @@ RUN = {
             "label": "Demo run", "h2": 'Trial-to-paid decline in invoicing SaaS: <span class="acc">from request to decision</span>',
             "p": "The product lead's request, verbatim: “A B2B invoicing SaaS for small creative agencies: fewer trial "
                  "accounts convert to paid plans than a year ago. We need to understand why, decide what to change in "
-                 "the product and pricing, and what to tell prospects.” A real run of version 1.5.1; every number "
-                 "comes from the project files.",
+                 "the product and pricing, and what to tell prospects.” The company is illustrative, the sources are "
+                 "real, and the numbers come from the project files as of 31 December.",
             "btn": "Open the walkthrough",
-            "stats": [("16", "sources"), ("54", "claims, 18 of them facts"), ("A–F", "six options, including wind down"),
-                      ("10", "red-team objections changed the options"), ("B", "choice: billing-cycle trial behind a gate"),
-                      ("70/100", "quality review, 0 errors")],
+            "stats": [("17", "sources"), ("49", "claims, 16 of them facts"), ("A–F", "six options, including wind down"),
+                      ("48,125", "small US agencies: the size of the niche"), ("B", "choice: billing-cycle trial behind a gate"),
+                      ("98/100", "automatic check, 0 errors")],
         },
     },
 }
@@ -404,18 +406,18 @@ PROOF = {
     "ru": {
         "label": "Цепочка доказательств",
         "h2": 'Фрагменты реальной работы <span class="acc">демо-прогона «Удержание подписки»</span>',
-        "p": "Ниже — данные из реестра прогона 7 декабря 2026 года: идентификаторы, числа и формулировки взяты из "
-             "claims.jsonl и 03_options.md. Сессия сокращена, но ничего не дорисовано.",
+        "p": "Идентификаторы, числа и формулировки взяты из claims.jsonl и 03_options.md. Сессия сокращена и показывает "
+             "итог после доработки 31 декабря.",
         "aria": "Сокращённая сессия демо-прогона",
         "term": [
             ('p', '$', 'pfs new "Удержание подписки домашних тренировок" "Сервис домашних тренировок по подписке: за последние полгода всё меньше пользователей продлевают подписку после первого месяца…"'),
             ('a', 'Шаг 1/12 · intake', ' · бриф подтверждён (автопрогон) · дальше: sources'),
-            ('a', 'Шаг 2/12 · sources', ' · 13 источников · 0 запрещённых доменов'),
+            ('a', 'Шаг 2/12 · sources', ' · 16 источников · 0 запрещённых доменов'),
             ('p', '$', 'pfs claim add "На первом продлении месячные подписки теряют 39–58% подписчиков" --kind fact --source S002 --grade B --quote "monthly drops 39–58%"'),
             ('hi', 'C006 · факт · сила B · цитата сохранена', ''),
             ('p', '$', 'pfs claim supersede "…доля продлений не восстановится сама (прогноз на гипотезе)" --id C041 --reason "red team"'),
             ('hi', 'C051 замещает C041 · история сохранена', ''),
-            ('a', 'Шаг 10/12 · review', ' · 78/100 · ошибок 0'),
+            ('a', 'Шаг 10/12 · review', ' · 98/100 · ошибок 0'),
             ('p', '$', 'pfs finish'),
             ('a', 'готово', ' · six-pager RU и EN · REPORT · Excel · презентация'),
         ],
@@ -425,34 +427,36 @@ PROOF = {
                   ("C026", "вывод: списание раньше привычки"), (None, "six-pager · FAQ 1")],
         "xl_t": "03_options · взвешенная оценка",
         "xl": [("A · Оставить как есть", "2,40"), ("B · Диагностика и быстрые шаги", "3,55"),
-               ("C · «Первые 6 недель»", "3,70"), ("E · Сменить привлечение", "3,05")],
+               ("C · «Первые 6 недель»", "3,70"), ("D · Первый период под срок привычки", "2,90"),
+               ("E · Сменить привлечение", "3,05"), ("F · Закрыть направление", "1,00")],
         "xl_note": "Если активация по когортам стабильна, C падает до 3,35 и первым становится B — чувствительность в документе.",
     },
     "en": {
         "label": "Evidence chain",
         "h2": 'Fragments of the real <span class="acc">trial-to-paid demo run</span>',
-        "p": "Below is data from the register of the 7 December 2026 run: ids, numbers and wording come from "
-             "claims.jsonl and 03_options.md. The session is shortened, but nothing is made up.",
+        "p": "Ids, numbers and wording come from claims.jsonl and 03_options.md. The session is shortened and shows the "
+             "result after the revision of 31 December.",
         "aria": "Shortened session of the demo run",
         "term": [
             ('p', '$', 'pfs new --lang en "Trial-to-paid decline in invoicing SaaS" "A B2B invoicing SaaS for small creative agencies: fewer trial accounts convert to paid plans than a year ago…"'),
             ('a', 'Step 1/12 · intake', ' · brief confirmed (autopilot) · next: sources'),
-            ('a', 'Step 2/12 · sources', ' · 16 sources · 0 denied domains'),
+            ('a', 'Step 2/12 · sources', ' · 17 sources · 0 denied domains'),
             ('p', '$', 'pfs claim add "The most common trial length is 14 days (62% of products)" --kind fact --source S003 --grade B'),
             ('hi', 'C006 · fact · grade B · quote stored', ''),
-            ('p', '$', 'pfs claim supersede "…extend to 30 days once the first real invoice is sent" --id C034 --reason "red team"'),
-            ('hi', 'C048 supersedes C034 · history kept', ''),
-            ('a', 'Step 10/12 · review', ' · 70/100 · 0 errors'),
+            ('p', '$', 'pfs claim supersede "…extend to 30 days once the first real invoice is sent" --id C048 --reason "dates corrected"'),
+            ('hi', 'C071 supersedes C048 · history kept', ''),
+            ('a', 'Step 10/12 · review', ' · 98/100 · 0 errors'),
             ('p', '$', 'pfs finish'),
             ('a', 'done', ' · six-pager · REPORT · Excel · deck'),
         ],
         "tags": ["C006 · fact", "grade B", "source S003"],
         "claim": "The most common trial length is 14 days (62% of products), followed by 7 and 30 days (14% each)",
         "chain": [("C006", "fact · grade B"), ("S003", "SaaS conversion report · 2026-12-07"),
-                  ("C048", "forecast: 14 → 30-day trial"), (None, "six-pager · Press Release")],
+                  ("C071", "forecast: 14 → 30-day trial"), (None, "six-pager · Press Release")],
         "xl_t": "03_options · weighted score",
         "xl": [("A · Keep as is", "2.8"), ("B · Agency billing-cycle trial", "3.3"),
-               ("D · Card-required trial", "3.1"), ("E · Qualify acquisition", "3.1")],
+               ("C · Reverse trial, free tier", "2.3"), ("D · Card-required trial", "3.1"), ("E · Qualify acquisition", "3.1"),
+               ("F · Wind down", "1.6")],
         "xl_note": "Scores are labelled as judgement, not calculation; the diagnostic gate decides between B and E.",
     },
 }
@@ -502,25 +506,25 @@ def apply_landing_proof(path: Path, lang: str) -> None:
 MAT = {
     "ru": {
         "title": "Материалы демо-прогонов — Стратег Фабрики продуктов",
-        "desc": "Все файлы реальных прогонов агента версии 1.5.1: six-pager Gate 1 (PDF, DOCX, MD), полный отчёт, "
+        "desc": "Все файлы прогонов агента: six-pager Gate 1 (PDF, DOCX, MD), полный отчёт, "
                 "Excel-модели, роудмап, презентация, файлы каждого шага и реестры утверждений и источников.",
         "label": "Все файлы", "h2": 'Файлы демо-прогонов <span class="acc">целиком</span>',
-        "p": "Каждый файл — как его собрал агент: документ комитета, полный отчёт, Excel, файлы шагов 00–07 и реестры "
+        "p": "Прогоны 7 декабря, доработанные 31 декабря: документ комитета, полный отчёт, Excel, файлы шагов 00–08 и реестры "
              "в формате JSON Lines. Реестры открываются в любом редакторе: одна строка — одно утверждение или источник.",
-        "groups": ["Документ комитета", "Отчёт и презентация", "Excel", "Шаги 00–07", "Реестры"],
-        "runs": [("fitness", "Удержание подписки домашних тренировок", "прогон на русском · v1.5.1",
+        "groups": ["Документ комитета", "Отчёт и презентация", "Excel", "Шаги 00–08", "Реестры"],
+        "runs": [("fitness", "Удержание подписки домашних тренировок", "прогон на русском",
                   [("Six-pager PDF", "SIX_PAGER.pdf"), ("DOCX", "SIX_PAGER.docx"), ("MD", "SIX_PAGER.md"),
                    ("Six-pager EN · PDF", "SIX_PAGER_EN.pdf"), ("EN · DOCX", "SIX_PAGER_EN.docx"), ("EN · MD", "SIX_PAGER_EN.md")],
                   [("Полный отчёт DOCX", "REPORT.docx"), ("REPORT.md", "REPORT.md"), ("Презентация", "deck.html")],
                   [("Юнит-экономика", "unit_economics.xlsx"), ("Когорты", "cohort_retention.xlsx"), ("Роудмап", "roadmap.xlsx")]),
-                 ("invoicing", "Trial-to-paid decline in invoicing SaaS", "прогон на английском · v1.5.1",
+                 ("invoicing", "Trial-to-paid decline in invoicing SaaS", "прогон на английском",
                   [("Six-pager PDF", "SIX_PAGER.pdf"), ("DOCX", "SIX_PAGER.docx"), ("MD", "SIX_PAGER.md")],
                   [("Полный отчёт DOCX", "REPORT.docx"), ("REPORT.md", "REPORT.md"), ("Презентация", "deck.html")],
                   [("Юнит-экономика", "unit_economics.xlsx"), ("Рынок", "market_sizing.xlsx"), ("Рост", "growth_model.xlsx"),
                    ("Когорты", "cohort_retention.xlsx"), ("Роудмап", "roadmap.xlsx")])],
         "steps": [("00 бриф", "00_brief.md"), ("01 план", "01_research_plan.md"), ("02 ситуация", "02_situation.md"),
                   ("03 варианты", "03_options.md"), ("04 продукт", "04_product_strategy.md"), ("05 коммуникация", "05_comms_strategy.md"),
-                  ("06 проверка", "06_validation_plan.md"), ("07 ревью", "07_quality_review.md")],
+                  ("06 проверка", "06_validation_plan.md"), ("07 ревью", "07_quality_review.md"), ("08 оценка", "08_audit.md")],
         "regs": [("утверждения", "claims.jsonl"), ("источники", "sources.jsonl"), ("решения", "decisions.jsonl")],
         "memo_h": 'Пустой шаблон <span class="acc">6 Pager Gate 1</span>',
         "memo_p": "Каркас, который агент собирает командой <code>pfs export --six-pager</code>: шапка, Executive Summary, "
@@ -532,25 +536,25 @@ MAT = {
     },
     "en": {
         "title": "Demo run materials — Product Factory Strategist",
-        "desc": "Every file of real runs of agent version 1.5.1: the Gate 1 six-pager (PDF, DOCX, MD), the full report, "
+        "desc": "Every file of the agent runs: the Gate 1 six-pager (PDF, DOCX, MD), the full report, "
                 "Excel models, a roadmap, a deck, the file of each step and the claim and source registers.",
         "label": "All files", "h2": 'Demo run files, <span class="acc">in full</span>',
-        "p": "Every file as the agent built it: the committee document, the full report, Excel, step files 00–07 and the "
+        "p": "Runs of 7 December, revised on 31 December: the committee document, the full report, Excel, step files 00–08 and the "
              "registers in JSON Lines. The registers open in any editor: one line is one claim or source.",
-        "groups": ["Committee document", "Report and deck", "Excel", "Steps 00–07", "Registers"],
-        "runs": [("invoicing", "Trial-to-paid decline in invoicing SaaS", "English run · v1.5.1",
+        "groups": ["Committee document", "Report and deck", "Excel", "Steps 00–08", "Registers"],
+        "runs": [("invoicing", "Trial-to-paid decline in invoicing SaaS", "English run",
                   [("Six-pager PDF", "SIX_PAGER.pdf"), ("DOCX", "SIX_PAGER.docx"), ("MD", "SIX_PAGER.md")],
                   [("Full report DOCX", "REPORT.docx"), ("REPORT.md", "REPORT.md"), ("Deck", "deck.html")],
                   [("Unit economics", "unit_economics.xlsx"), ("Market", "market_sizing.xlsx"), ("Growth", "growth_model.xlsx"),
                    ("Cohorts", "cohort_retention.xlsx"), ("Roadmap", "roadmap.xlsx")]),
-                 ("fitness", "Home-workout subscription retention", "Russian run · v1.5.1",
+                 ("fitness", "Home-workout subscription retention", "Russian run",
                   [("Six-pager EN · PDF", "SIX_PAGER_EN.pdf"), ("EN · DOCX", "SIX_PAGER_EN.docx"), ("EN · MD", "SIX_PAGER_EN.md"),
                    ("Russian PDF", "SIX_PAGER.pdf"), ("Russian DOCX", "SIX_PAGER.docx")],
                   [("Full report DOCX", "REPORT.docx"), ("REPORT.md", "REPORT.md"), ("Deck", "deck.html")],
                   [("Unit economics", "unit_economics.xlsx"), ("Cohorts", "cohort_retention.xlsx"), ("Roadmap", "roadmap.xlsx")])],
         "steps": [("00 brief", "00_brief.md"), ("01 plan", "01_research_plan.md"), ("02 situation", "02_situation.md"),
                   ("03 options", "03_options.md"), ("04 product", "04_product_strategy.md"), ("05 comms", "05_comms_strategy.md"),
-                  ("06 validation", "06_validation_plan.md"), ("07 review", "07_quality_review.md")],
+                  ("06 validation", "06_validation_plan.md"), ("07 review", "07_quality_review.md"), ("08 audit", "08_audit.md")],
         "regs": [("claims", "claims.jsonl"), ("sources", "sources.jsonl"), ("decisions", "decisions.jsonl")],
         "memo_h": 'Blank <span class="acc">Gate 1 6 Pager</span> template',
         "memo_p": "The skeleton the agent builds with <code>pfs export --six-pager</code>: the header, Executive Summary, "
@@ -558,7 +562,7 @@ MAT = {
                   "then writes the text slot by slot.",
         "memo_links": [("Download DOCX", "school/SIX_PAGER_TEMPLATE.docx"), ("Markdown", "school/SIX_PAGER_TEMPLATE.md")],
         "excel_note": "Excel workbooks use live formulas: change an input and everything recalculates. Values marked "
-                      "EXAMPLE are placeholders to replace with finance data. Sheet labels are still in Russian, a known gap.",
+                      "EXAMPLE are placeholders to replace with finance data.",
     },
 }
 
@@ -638,17 +642,17 @@ def apply_materials_built(path: Path, lang: str, cases_mod) -> None:
 
 HELP = {
     "ru": {
-        "toc": "Демо-прогоны версии 1.5.1 ★",
+        "toc": "Демо-прогоны ★",
         "h3": "Демо-прогоны: как они сделаны и что посмотреть",
         "body": (
-            '<p>Два свежих прогона версии 1.5.1 в Claude Code на обычном ноутбуке, с нуля после <code>install.sh</code>, '
-            'в режиме автопрогона (<code>PFS_AUTOPILOT=1</code>: на паузах агент принимает свой рекомендованный вариант и пишет это в журнал):</p>'
-            '<ul><li><b>«Удержание подписки домашних тренировок»</b>, на русском: 13 источников, 68 утверждений, 6 вариантов A–F, '
-            '7 возражений red team, решение D001 «сначала диагностика, затем “Первые 6 недель”», ревью 78/100, ошибок 0, около 25 минут. '
+            '<p>Два прогона сделаны 7 декабря в Claude Code на версии 1.5.1, с нуля после <code>install.sh</code>, '
+            'в режиме автопрогона (<code>PFS_AUTOPILOT=1</code>: на паузах агент принимает свой рекомендованный вариант и пишет это в журнал). 31 декабря документы перепроверили и исправили, числа ниже — из новой версии:</p>'
+            '<ul><li><b>«Удержание подписки домашних тренировок»</b>, на русском: 16 источников, 60 действующих утверждений, 6 вариантов A–F, '
+            '7 возражений red team, решение «сначала диагностика, затем “Первые 6 недель”» ждёт утверждения, автопроверка 98/100, 118 критериев из 120. '
             '<a href="demo.html#work">Пошаговый разбор</a> · <a href="assets/docs/fitness/SIX_PAGER.pdf" target="_blank" rel="noopener">six-pager PDF</a> · '
             '<a href="assets/docs/fitness/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">EN</a></li>'
-            '<li><b>«Trial-to-paid decline in invoicing SaaS»</b>, целиком на английском: 16 источников, 54 утверждения, 6 вариантов, '
-            '10 возражений red team, решение D001 «триал под цикл счетов агентства за двухнедельной диагностикой», ревью 70/100, ошибок 0, около 19 минут. '
+            '<li><b>«Trial-to-paid decline in invoicing SaaS»</b>, целиком на английском: 17 источников, 49 действующих утверждений, 6 вариантов, '
+            'решение «триал под цикл счетов агентства после двухнедельной диагностики» ждёт утверждения, автопроверка 98/100, 118 критериев из 120. '
             '<a href="assets/docs/invoicing/SIX_PAGER.pdf" target="_blank" rel="noopener">six-pager PDF</a></li></ul>'
             '<p><b>Что смотреть по порядку:</b> <code>00_brief.md</code> → <code>01_research_plan.md</code> → <code>02_situation.md</code> → '
             '<code>03_options.md</code> → <code>04/05</code> → <code>06_validation_plan.md</code> → <code>07_quality_review.md</code> → '
@@ -656,20 +660,20 @@ HELP = {
             '<p><b>Как повторить у себя:</b></p>'
             '<pre>$ git clone https://github.com/Fighter90/product-factory-strategist-agent\n$ cd product-factory-strategist-agent &amp;&amp; bash scripts/install.sh\n'
             '$ claude          # затем: /strategist и ваш запрос дословно\n# или вручную:\n$ python3 -m tools.pfs new "Название" "Запрос дословно"\n$ python3 -m tools.pfs finish   # после решения — весь пакет одной командой</pre>'
-            '<p><b>Что честно не доделано:</b> листы Excel подписаны по-русски даже в английском проекте; эвристика «мало текста в источнике» '
-            'шумит; часть входов Excel помечена «ПРИМЕР» — их заменяют данными финансов.</p>'),
+            '<p><b>Что честно не доделано:</b> компании в кейсах условные, их внутренних данных нет, поэтому два критерия из 120 не выполнены; '
+            'оценку по критериям ставил сам агент и код, а не внешний рецензент; часть входов Excel помечена «ПРИМЕР» — их заменяют данными финансов.</p>'),
     },
     "en": {
-        "toc": "Version 1.5.1 demo runs ★",
+        "toc": "Demo runs ★",
         "h3": "Demo runs: how they were made and what to look at",
         "body": (
-            '<p>Two fresh runs of version 1.5.1 in Claude Code on an ordinary laptop, from a clean <code>install.sh</code>, in autopilot mode '
-            '(<code>PFS_AUTOPILOT=1</code>: at each pause the agent accepts its own recommended option and logs it):</p>'
-            '<ul><li><b>Trial-to-paid decline in invoicing SaaS</b>, entirely in English: 16 sources, 54 claims, 6 options, 10 red-team objections, '
-            'decision D001 "an agency billing-cycle trial behind a two-week diagnostic gate", review 70/100, 0 errors, about 19 minutes. '
+            '<p>Two runs were done on 7 December in Claude Code on version 1.5.1, from a clean <code>install.sh</code>, in autopilot mode '
+            '(<code>PFS_AUTOPILOT=1</code>: at each pause the agent accepts its own recommended option and logs it). On 31 December the documents were rechecked and corrected; the numbers below are from the new version:</p>'
+            '<ul><li><b>Trial-to-paid decline in invoicing SaaS</b>, entirely in English: 17 sources, 49 active claims, 6 options, '
+            'the decision "an agency billing-cycle trial behind a two-week diagnostic gate" awaits approval, automatic check 98/100, 118 of 120 criteria. '
             '<a href="demo.html#work">Step-by-step walkthrough</a> · <a href="../assets/docs/invoicing/SIX_PAGER.pdf" target="_blank" rel="noopener">six-pager PDF</a></li>'
-            '<li><b>Home-workout subscription retention</b>, in Russian with an English six-pager: 13 sources, 68 claims, 6 options, 7 red-team objections, '
-            'decision D001 "diagnostics first, then a First 6 weeks programme", review 78/100, 0 errors, about 25 minutes. '
+            '<li><b>Home-workout subscription retention</b>, in Russian with an English six-pager: 16 sources, 60 active claims, 6 options, 7 red-team objections, '
+            'the decision "diagnostics first, then a First 6 weeks programme" awaits approval, automatic check 98/100, 118 of 120 criteria. '
             '<a href="../assets/docs/fitness/SIX_PAGER_EN.pdf" target="_blank" rel="noopener">six-pager PDF (EN)</a></li></ul>'
             '<p><b>What to read, in order:</b> <code>00_brief.md</code> → <code>01_research_plan.md</code> → <code>02_situation.md</code> → '
             '<code>03_options.md</code> → <code>04/05</code> → <code>06_validation_plan.md</code> → <code>07_quality_review.md</code> → '
@@ -677,8 +681,8 @@ HELP = {
             '<p><b>How to repeat it:</b></p>'
             '<pre>$ git clone https://github.com/Fighter90/product-factory-strategist-agent\n$ cd product-factory-strategist-agent &amp;&amp; bash scripts/install.sh\n'
             '$ claude          # then: /strategist and your request verbatim\n# or by hand:\n$ python3 -m tools.pfs new --lang en "Title" "Request verbatim"\n$ python3 -m tools.pfs finish   # after the decision, the whole package in one command</pre>'
-            '<p><b>Honest gaps:</b> Excel sheet labels are in Russian even in English projects; the low-content source heuristic is noisy; '
-            'some Excel inputs are marked EXAMPLE and are replaced with finance data.</p>'),
+            '<p><b>Honest gaps:</b> the companies are illustrative and have no internal data, so two criteria of 120 are not met; the audit is done '
+            'by code and by the agent itself, not by an outside reviewer; some Excel inputs are marked EXAMPLE and are replaced with finance data.</p>'),
     },
 }
 

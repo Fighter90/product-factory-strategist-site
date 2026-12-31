@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as bs  # filter_lang, LANGSWITCH, I18N_DIR, SITE_SRC, PAGE_DICT, BuildError
 import cases  # раздел «Прогоны агента» (лендинг и демо)
-import walkthrough  # пошаговый разбор демо-прогона v1.5.1 (демо и блок «Демо» лендинга)
+import walkthrough  # пошаговый разбор демо-прогона (демо и блок «Демо» лендинга)
 
 PROJ = "связь-для-близких-и-собственных-устройств"
 GH = "https://github.com/Fighter90/product-factory-strategist-agent"
@@ -640,7 +640,7 @@ u("help_page", "k152",
   '<h3 lang="en">Subagents ({{N_AGENTS}})</h3>')
 u("help_page", "k153", "<table lang=\"ru\"> <tr><th>Субагент</th><th>Роль</th></tr> <tr><td><code>router</code></td><td>определяет сценарий запроса (удержание, вывод на рынок, коммуникация, монетизация, рост, закрытие) и карты шагов</td></tr> <tr><td><code>researcher</code></td><td>поиск и выписка утверждений из источников по плану исследования</td></tr> <tr><td><code>data-analyst</code></td><td>профили таблиц, когорты, воронки, статистика; воспроизводимые расчёты</td></tr> <tr><td><code>synthetic-respondent</code></td><td>ИИ-респондент в заданной роли; ответы = гипотезы, origin=synthetic</td></tr> <tr><td><code>ux-analyst</code></td><td>разбор интерфейсов и путей строго по тому, что видно в материале</td></tr> <tr><td><code>red-team</code></td><td>атакует каждый вариант: сильные возражения, скрытые допущения</td></tr> <tr><td><code>comms-strategist</code></td><td>черновик коммуникационной стратегии: барьер, сообщение, каналы</td></tr> <tr><td><code>evidence-auditor</code></td><td>независимая оценка по рубрике на шаге review</td></tr> <tr><td><code>six-pager-writer</code></td><td>пишет текст six-pager по слотам каркаса из пакета данных; цикл «написать → pfs check --six-pager → 0 ошибок»</td></tr> <tr><td><code>editor</code></td><td>вычитка документа комитета по стайлгайду: канцелярит, англицизмы, расшифровка сокращений</td></tr> </table>", "<p lang=\"en\">router (request scenario), researcher (source extraction), data-analyst (tables, cohorts, funnels), synthetic-respondent (AI persona, hypotheses only), ux-analyst (interface review, evidence-bound), red-team (attacks each option), comms-strategist (comms draft), evidence-auditor (rubric review), six-pager-writer (writes the six-pager slot by slot from the data pack), editor (style-guide proofreading of the committee document).</p>")
 
-u("help_page", "k167", "<p lang=\"ru\">Откройте папку репозитория в Claude Code — всё подхватится автоматически: навыки ({{N_SKILLS}}), субагенты ({{N_AGENTS}}), хуки (6) (контекст при старте, домены, защита реестров, журнал правок, инъекции, стоимость), команды CLI (<code>pfs …</code>) и MCP-инструменты. Просто напишите задачу — дальше агент ведёт сам.</p>", "<p lang=\"en\">Open the repo folder in Claude Code — everything auto-loads: {{N_SKILLS}} skills, {{N_AGENTS}} subagents, 6 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p>")
+u("help_page", "k167", "<p lang=\"ru\">Откройте папку репозитория в Claude Code — всё подхватится автоматически: навыки ({{N_SKILLS}}), субагенты ({{N_AGENTS}}), хуки ({{N_HOOKS}}) (контекст при старте, домены, защита реестров, журнал правок, инъекции, стоимость), команды CLI (<code>pfs …</code>) и MCP-инструменты. Просто напишите задачу — дальше агент ведёт сам.</p>", "<p lang=\"en\">Open the repo folder in Claude Code — everything auto-loads: {{N_SKILLS}} skills, {{N_AGENTS}} subagents, {{N_HOOKS}} hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p>")
 
 # --- materials_page ---------------------------------------------------------
 u("materials_page", "title",
@@ -1264,8 +1264,8 @@ VALUES = {
     "OPT_COUNT": ("int", 5), "RT_HITS": ("int", 20),
     "D_OBJ": ("int", 15), "D_ASM": ("int", 5),
     "SIX_COUNT": ("int", 4), "XLSX_COUNT": ("int", 4), "SHOTS_COUNT": ("int", 4),
-    "N_MAPS": ("int", 111), "N_SKILLS": ("int", 102), "N_AGENTS": ("int", 10),
-    "N_HOOKS": ("int", 6), "N_TESTS": ("int", json.loads((ROOT / "vendor" / "meta.json").read_text(encoding="utf-8"))["N_TESTS"]), "N_MCP": ("int", 18),
+    "N_MAPS": ("int", json.loads((ROOT / "vendor" / "meta.json").read_text(encoding="utf-8"))["N_MAPS"]), "N_SKILLS": ("int", 102), "N_AGENTS": ("int", 10),
+    "N_HOOKS": ("int", 5), "N_TESTS": ("int", json.loads((ROOT / "vendor" / "meta.json").read_text(encoding="utf-8"))["N_TESTS"]), "N_MCP": ("int", 18),
     "REVIEW_RU": ("str", "2027-04-30"), "REVIEW_EN": ("str", "2027-04-30"),
     "FUNNEL_WEEKS": ("int", 6), "PAID_W12": ("int", 600),
 }
@@ -1587,6 +1587,48 @@ def build_pages(out: Path) -> list:
     return written
 
 
+POLISH_CSS = """
+.stats{align-items:stretch}.stats div{justify-content:flex-end}
+.stats b{overflow-wrap:normal;hyphens:none}h1,h2,h3{hyphens:none;-webkit-hyphens:none}
+.term pre,.cmd code,.cmdrow code,.pbody pre,.mf pre{scrollbar-width:thin;scrollbar-color:rgba(238,138,60,.45) transparent}
+.term pre::-webkit-scrollbar,.cmd code::-webkit-scrollbar,.cmdrow code::-webkit-scrollbar,.pbody pre::-webkit-scrollbar{height:6px}
+.term pre::-webkit-scrollbar-thumb,.cmd code::-webkit-scrollbar-thumb,.cmdrow code::-webkit-scrollbar-thumb,.pbody pre::-webkit-scrollbar-thumb{background:rgba(238,138,60,.45);border-radius:6px}
+.help-art img,picture img[src*="dossier-dark"]{filter:grayscale(1) sepia(1) saturate(2.2) hue-rotate(-14deg) brightness(.92)}
+.term pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.rx-stat>span,.stats span{line-height:1.4}.rx-stat>span{display:block;margin-top:6px}
+table td+td{padding-left:12px}
+@media(max-width:700px){.rx-vis{height:auto;padding:14px 0 30px}.rx-vis>.rx-sheet.s1{position:relative;left:auto;top:auto;height:auto;min-height:430px;margin:0 auto}.rx-vis>.rx-sheet.s2,.rx-vis>.rx-sheet.s3{top:14px;height:calc(100% - 44px);margin-top:0}}
+.pbody .help-hero{padding-top:128px}.pbody .kp span b{display:inline;margin:0;font-size:inherit}
+.pbody:has(.help-hero) li:not(nav li){color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 6px 20px}
+#runs .rx-wrap{padding-top:28px}
+.pill{white-space:nowrap}.pill:not(:has(.arr)){padding-inline:18px}
+.lang [aria-current],.lang .on{color:#F1EEE9;background:rgba(238,138,60,.18);border-radius:999px}
+"""
+
+
+FONT_LINKS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">\n')
+
+
+def polish(path: Path) -> None:
+    """Общие мелкие правки вида для всех страниц и счётчики лендинга из vendor/meta.json (идемпотентно)."""
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r'<style id="polish">.*?</style>\n?', "", text, flags=re.S)
+    text = text.replace("</head>", f'<style id="polish">{POLISH_CSS}</style>\n</head>', 1)
+    if "fonts.googleapis.com" not in text:
+        text = text.replace("</head>", FONT_LINKS + "</head>", 1)
+    if path.name == "index.html":
+        m = json.loads((ROOT / "vendor/meta.json").read_text(encoding="utf-8"))
+        for pat, val in ((r"(<b>)\d+(</b> методических карт)", m["N_MAPS"]), (r"(<b>)\d+(</b> method cards)", m["N_MAPS"]),
+                         (r"(Автотесты CLI \()\d+(\))", m["N_TESTS"]), (r"(CLI automated tests \()\d+(\))", m["N_TESTS"]),
+                         (r"(навыков: )\d+()", m["N_SKILLS"]), (r"(· skills: )\d+()", m["N_SKILLS"]),
+                         (r"(хуков: )\d+()", m["N_HOOKS"]), (r"(hooks: )\d+()", m["N_HOOKS"]),
+                         (r"(<small>)\d+( карт методик на русском)", m["N_MAPS"]), (r"( · )\d+( зеркал на английском)", m["N_MAPS_EN"]),
+                         (r"(<small>)\d+( method cards in Russian)", m["N_MAPS"]), (r"( · )\d+( English mirrors)", m["N_MAPS_EN"])):
+            text = re.sub(pat, lambda x, v=val: f"{x.group(1)}{v}{x.group(2)}", text)
+    path.write_text(text, encoding="utf-8")
+
+
 def main() -> int:
     apply_i18n_updates()
     apply_fixes(demo_template_fixes(), "demo")
@@ -1616,6 +1658,8 @@ def main() -> int:
     walkthrough.apply_materials_built(out / "en/materials.html", "en", cases)
     walkthrough.apply_help_built(out / "help.html", "ru")
     walkthrough.apply_help_built(out / "en/help.html", "en")
+    for p in sorted(out.glob("*.html")) + sorted((out / "en").glob("*.html")):
+        polish(p)
     print("Записано:", ", ".join(str(p.relative_to(ROOT)) for p in written))
     return 0
 
