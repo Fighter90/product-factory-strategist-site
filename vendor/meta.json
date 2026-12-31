@@ -1,9 +1,9 @@
 {
   "N_MAPS": 119,
   "N_MAPS_EN": 119,
-  "N_SKILLS": 102,
+  "N_SKILLS": 98,
   "N_AGENTS": 10,
   "N_HOOKS": 5,
-  "N_TESTS": 1068,
+  "N_TESTS": 1069,
   "N_MCP": 18
 }

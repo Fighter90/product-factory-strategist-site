@@ -289,7 +289,7 @@ table td+td{padding-left:12px}
   <h1 lang="ru">Справка <span class="grad">·</span> агент</h1>
   <p class="sub" lang="ru">Полная документация: как общаться с агентом, все 12 шагов процесса, доказательства S### → C### → D###, Excel-модели и six-pager, инструменты (CLI, MCP, навыки, субагенты, хуки), среды и интеграции, безопасность, глоссарий и частые проблемы.</p>
   
-  <div class="meta" lang="ru">12 шагов · 119 карт знаний на русском и английском · навыков 102 · 10 субагентов · 5 хуков · 18 MCP-инструментов · 0 зависимостей</div>
+  <div class="meta" lang="ru">12 шагов · 119 карт знаний на русском и английском · навыков 98 · 10 субагентов · 5 хуков · 18 MCP-инструментов · 0 зависимостей</div>
   
   <div class="search"><input id="q" type="search" placeholder="Поиск по справке…" aria-label="Поиск по справке"></div>
 </div></div>
@@ -330,7 +330,7 @@ table td+td{padding-left:12px}
     <div class="cap" lang="ru">Инструменты</div>
     <a href="#h-cli" lang="ru">CLI: все группы</a>
     <a href="#h-mcp" lang="ru">MCP: 18 инструментов</a>
-    <a href="#h-skills" lang="ru">Навыки (102)</a>
+    <a href="#h-skills" lang="ru">Навыки (98)</a>
     <a href="#h-subagents" lang="ru">Субагенты (10)</a>
     <a href="#h-hooks" lang="ru">Хуки (5)</a>
     <a href="#h-models" lang="ru">Модели и маршрутизация</a>
@@ -383,7 +383,7 @@ table td+td{padding-left:12px}
       <pre lang="ru">$ git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 $ cd product-factory-strategist-agent
 $ python3 -m tools.pfs doctor      # проверка окружения
-$ python3 -m unittest discover -s tests          # 1068 тестов, опционально
+$ python3 -m unittest discover -s tests          # 1069 тестов, опционально
 $ pfs new "Почему падает удержание" "запрос дословно"</pre>
       
       <p lang="ru">Требования: Python 3.9+ и любая поддерживаемая среда. Пакеты не устанавливаются — только стандартная библиотека. Секреты (ключи Linear и других MCP) кладутся в <code>.env</code> — он не коммитится и не обязателен для базового цикла.</p><div class="cmdrow"><code>git clone https://github.com/Fighter90/product-factory-strategist-agent.git</code><button class="copy" type="button" data-copy="0" data-ok="Скопировано">Копировать</button></div><div class="cmdrow"><code>cd product-factory-strategist-agent &amp;&amp; ./scripts/install.sh</code><button class="copy" type="button" data-copy="1" data-ok="Скопировано">Копировать</button></div><div class="cmdrow"><code>pfs doctor</code><button class="copy" type="button" data-copy="2" data-ok="Скопировано">Копировать</button></div><div class="cmdrow"><code>opencode</code><button class="copy" type="button" data-copy="3" data-ok="Скопировано">Копировать</button></div>
@@ -555,8 +555,8 @@ pfs decision rebase --id D001 --note "основания обновлены"</pr
       
     </div>
 
-    <div class="faq rv" id="h-skills"><h3 lang="ru">Навыки (102): структура и три способа вызова</h3>
-      <p lang="ru"><b>Структура:</b> базовые по шагам процесса (13) · product-skills, процедуры методов (27) · личная библиотека ~57 (дизайн, маркетинг, наука, документы и медиа, мета) · интеграции. Каждая папка <code>.claude/skills/&lt;имя&gt;/SKILL.md</code> — инструкции + скрипты + референсы.</p>
+    <div class="faq rv" id="h-skills"><h3 lang="ru">Навыки (98): структура и три способа вызова</h3>
+      <p lang="ru"><b>Структура:</b> базовые по шагам процесса (13) · product-skills, процедуры методов (27) · личная библиотека 54 (дизайн, маркетинг, наука, документы и медиа, мета) · интеграции. Каждая папка <code>.claude/skills/&lt;имя&gt;/SKILL.md</code> — инструкции + скрипты + референсы.</p>
       
       <p lang="ru"><b>Вызов:</b> 1) автоматически — по триггерам в описании (агент сам подключит skill при совпадении задачи); 2) явно — «используй skill <code>&lt;имя&gt;</code>: <code>&lt;задача&gt;</code>»; 3) по шагам процесса — <code>pfs step</code> печатает обязательные карты и подсказывает навык шага. Правило приоритета: методология проекта (карты БЗ) важнее общего навыка. Примеры интеграций: <code>premortem</code> — предразбор провала перед утверждением решения, <code>sdd</code> — дисциплина разработки, <code>deck</code> — презентация из six-pager, <code>deep-research</code> — литобзор через Feynman. Полный реестр: <a href="https://github.com/Fighter90/product-factory-strategist-agent/blob/main/docs/SKILLS.md">docs/SKILLS.md</a>.</p>
       </div>
@@ -594,7 +594,7 @@ pfs data stats file.csv --col revenue --group seg              # статист�
       </div>
 
     <div class="faq rv" id="h-env-claude"><h3 lang="ru">Среда: Claude Code — полный опыт</h3>
-      <p lang="ru">Откройте папку репозитория в Claude Code — всё подхватится автоматически: навыки (102), субагенты (10), хуки (5) (контекст при старте, домены, защита реестров, журнал правок, инъекции, стоимость), команды CLI (<code>pfs …</code>) и MCP-инструменты. Просто напишите задачу — дальше агент ведёт сам.</p>
+      <p lang="ru">Откройте папку репозитория в Claude Code — всё подхватится автоматически: навыки (98), субагенты (10), хуки (5) (контекст при старте, домены, защита реестров, журнал правок, инъекции, стоимость), команды CLI (<code>pfs …</code>) и MCP-инструменты. Просто напишите задачу — дальше агент ведёт сам.</p>
       </div>
 
     <div class="faq rv" id="h-env-others"><h3 lang="ru">Среды: Cursor, Codex, OpenCode, Windsurf, Copilot</h3>

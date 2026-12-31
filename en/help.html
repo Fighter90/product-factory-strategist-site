@@ -290,7 +290,7 @@ table td+td{padding-left:12px}
   
   <p class="sub" lang="en">Full documentation: talking to the agent, all 12 process steps, evidence S### → C### → D###, Excel models and the six-pager, tooling (CLI, MCP, skills, subagents, hooks), environments and integrations, security, glossary and troubleshooting.</p>
   
-  <div class="meta" lang="en">12 steps · 119 knowledge cards · 102 skills · 10 subagents · 5 hooks · 18 MCP tools · 0 dependencies</div>
+  <div class="meta" lang="en">12 steps · 119 knowledge cards · 98 skills · 10 subagents · 5 hooks · 18 MCP tools · 0 dependencies</div>
   <div class="search"><input id="q" type="search" placeholder="Search the help…" aria-label="Search the help"></div>
 </div></div>
 
@@ -330,7 +330,7 @@ table td+td{padding-left:12px}
     <div class="cap" lang="en">Tooling</div>
     <a href="#h-cli" lang="en">CLI: all groups</a>
     <a href="#h-mcp" lang="en">MCP: 18 tools</a>
-    <a href="#h-skills" lang="en">Skills (102)</a>
+    <a href="#h-skills" lang="en">Skills (98)</a>
     <a href="#h-subagents" lang="en">Subagents (10)</a>
     <a href="#h-hooks" lang="en">Hooks (5)</a>
     <a href="#h-models" lang="en">Models &amp; routing</a>
@@ -384,7 +384,7 @@ table td+td{padding-left:12px}
       <pre lang="en">$ git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 $ cd product-factory-strategist-agent
 $ python3 -m tools.pfs doctor      # environment check
-$ python3 -m unittest discover -s tests          # 1068 tests, optional
+$ python3 -m unittest discover -s tests          # 1069 tests, optional
 $ pfs new "Why is retention dropping" "the request verbatim"</pre>
       <div class="cmdrow"><code>git clone https://github.com/Fighter90/product-factory-strategist-agent.git</code><button class="copy" type="button" data-copy="0" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>cd product-factory-strategist-agent &amp;&amp; ./scripts/install.sh</code><button class="copy" type="button" data-copy="1" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>pfs doctor</code><button class="copy" type="button" data-copy="2" data-ok="Copied">Copy</button></div><div class="cmdrow"><code>opencode</code><button class="copy" type="button" data-copy="3" data-ok="Copied">Copy</button></div>
       <p lang="en">Requirements: Python 3.9+ and any supported environment. No packages to install — standard library only. Secrets (Linear and other MCP keys) go to <code>.env</code> — it is git-ignored and not required for the basic loop.</p></div>
@@ -541,9 +541,9 @@ $ python3 -m tools.pfs finish   # after the decision, the whole package in one c
       <table lang="en"> <tr><th>Tool</th><th>Purpose</th></tr> <tr><td><code>pfs_status</code></td><td>project state: steps, the next step, open questions</td></tr> <tr><td><code>pfs_route</code></td><td>request scenario → knowledge cards and models per step</td></tr> <tr><td><code>pfs_kb_search</code></td><td>search across the knowledge-base cards</td></tr> <tr><td><code>pfs_source_add</code></td><td>register a source (URL / file / text)</td></tr> <tr><td><code>pfs_claim_add</code></td><td>register a claim with a type, sources and a grade</td></tr> <tr><td><code>pfs_step</code></td><td>mark a step; mandatory cards and the step gates</td></tr> <tr><td><code>pfs_ask</code> / <code>pfs_answer</code></td><td>a question with options and the human answer</td></tr> <tr><td><code>pfs_check</code></td><td>registry and document quality gates</td></tr> <tr><td><code>pfs_next</code></td><td>step + expectations + commitments + reviews in one call</td></tr> <tr><td><code>pfs_data_profile</code> / <code>_cohort</code> / <code>_funnel</code> / <code>_stats</code></td><td>table profile, cohorts, funnels, statistics from csv/xlsx</td></tr> <tr><td><code>pfs_calc</code> / <code>pfs_export</code></td><td>Excel workbooks and the REPORT/six-pager assembly</td></tr> <tr><td><code>pfs_decision_add</code> / <code>pfs_decision_due</code></td><td>record a decision; due reviews and commitments</td></tr> </table>
     </div>
 
-    <div class="faq rv" id="h-skills"><h3 lang="en">Skills (102): structure and three ways to invoke</h3>
+    <div class="faq rv" id="h-skills"><h3 lang="en">Skills (98): structure and three ways to invoke</h3>
       
-      <p lang="en"><b>Structure:</b> base per-step skills (13) · product-skills, method procedures (27) · a personal library of ~57 (design, marketing, science, documents &amp; media, meta) · integrations. Each folder <code>.claude/skills/&lt;name&gt;/SKILL.md</code> holds instructions + scripts + references.</p>
+      <p lang="en"><b>Structure:</b> base per-step skills (13) · product-skills, method procedures (27) · a personal library of 54 (design, marketing, science, documents &amp; media, meta) · integrations. Each folder <code>.claude/skills/&lt;name&gt;/SKILL.md</code> holds instructions + scripts + references.</p>
       
       <p lang="en"><b>Invocation:</b> 1) automatic — description triggers; 2) explicit — "use skill <code>&lt;name&gt;</code>: <code>&lt;task&gt;</code>"; 3) per step — <code>pfs step</code> prints mandatory cards. Priority rule: project methodology (KB maps) outranks generic skills. Integration examples: premortem (failure pre-mortem before approval), sdd (development discipline), deck (six-pager presentation), deep-research (literature review via Feynman). Full registry: docs/SKILLS.md.</p></div>
 
@@ -578,7 +578,7 @@ $ python3 -m tools.pfs finish   # after the decision, the whole package in one c
 
     <div class="faq rv" id="h-env-claude"><h3 lang="en">Environment: Claude Code — the full experience</h3>
       
-      <p lang="en">Open the repo folder in Claude Code — everything auto-loads: 102 skills, 10 subagents, 5 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p></div>
+      <p lang="en">Open the repo folder in Claude Code — everything auto-loads: 98 skills, 10 subagents, 5 hooks, the CLI (<code>pfs …</code>) and MCP tools. Just state the task — the agent takes it from there.</p></div>
 
     <div class="faq rv" id="h-env-others"><h3 lang="en">Environments: Cursor, Codex, OpenCode, Windsurf, Copilot</h3>
       
